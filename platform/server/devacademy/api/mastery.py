@@ -100,7 +100,8 @@ def diagnostic_recommendation(track: str, track_units: list[str], per_unit: list
             reason = (f"첫 단원 {start} {unit_titles.get(start, '')}의 정답률이 {round(ratio[start] * 100)}%로 "
                       f"{CLASS_LABEL[cls[start]]} 단계라 처음부터 학습한다.").replace("  ", " ")
     else:
-        if per_unit and all(c == "mastered" for c in cls.values()):
+        later = track_units[track_units.index(start) + 1:]
+        if per_unit and all(c == "mastered" for c in cls.values()) and not any(u in cls for u in later):
             reason = f"진단 범위의 단원을 모두 이해한 것으로 나타나 다음 단원 {start}부터 시작한다."
         else:
             reason = f"{start} 단원은 진단 문항이 없어 신규 학습 단원으로 보고 여기서 시작한다."

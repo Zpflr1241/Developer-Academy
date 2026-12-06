@@ -20,7 +20,7 @@ fn main() {
         println!("start = {:>2}, len = {:>3}, 마지막 값 = {}", start, seq.len(), seq[seq.len() - 1]);
     }
 
-    // 용량을 미리 정하면 그 용량은 정확히 지켜진다
+    // 용량을 미리 정하면 최소 그만큼은 재할당 없이 담을 수 있다 (문서가 약속하는 것은 "이상")
     let mut buf: Vec<u64> = Vec::with_capacity(2);
     println!("처음: len = {}, capacity = {}", buf.len(), buf.capacity());
     buf.push(10);

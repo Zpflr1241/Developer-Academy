@@ -18,6 +18,12 @@ fn describe_ignores_uppercase_vowels() {
     assert_eq!(describe(String::from("Apple")), "Apple: 모음 1개");
 }
 
+/// y는 모음으로 세지 않는다
+#[test]
+fn describe_does_not_count_y() {
+    assert_eq!(describe(String::from("yummy")), "yummy: 모음 1개");
+}
+
 /// 빈 단어는 모음이 0개다
 #[test]
 fn describe_empty_word() {

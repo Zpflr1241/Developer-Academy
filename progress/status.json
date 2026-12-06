@@ -1,0 +1,392 @@
+{
+  "project": "Developer Academy",
+  "updated": "2026-12-07",
+  "goal": {
+    "final": "외부 AI 없이 26주 독학이 가능한 Java·Rust 교육과정(정규 실습 문제 300개, 단원 44개, 프로젝트 12개)과 개인용 웹 학습 플랫폼",
+    "current_milestone": "M1",
+    "milestone_definition": "명세 확정, 저장소 구조와 스키마, 플랫폼 P0, Java·Rust 채점기, 대표 단원 J04·R04, 실제 콘텐츠 통합 테스트, 백업·복원 검증",
+    "completion_rule": "scripts/verify_milestone.py 12개 게이트 전부 통과 (progress/milestone1.json)"
+  },
+  "decisions": [
+    {
+      "id": "D01",
+      "topic": "프런트엔드",
+      "decision": "Next.js 16.5.0, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5, Monaco 0.58.0(로컬 제공), Mermaid 12.4.1, KaTeX 0.19.1"
+    },
+    {
+      "id": "D02",
+      "topic": "백엔드",
+      "decision": "FastAPI 0.136.0, Python 3.13, SQLite(표준 라이브러리), 127.0.0.1 바인딩"
+    },
+    {
+      "id": "D03",
+      "topic": "채점 환경",
+      "decision": "작업마다 Docker 컨테이너 1개. 네트워크 없음, 읽기 전용 루트, 비특권, 자원 제한. 호스트 마운트 없음"
+    },
+    {
+      "id": "D04",
+      "topic": "Java 채점",
+      "decision": "javac + JUnit Platform Console Standalone 6.1.3. Gradle은 Spring 단원과 프로젝트에서 도입"
+    },
+    {
+      "id": "D05",
+      "topic": "Rust 채점",
+      "decision": "Rust 1.96.0, 에디션 2024, cargo 오프라인, 통합 테스트 실행 파일 직접 실행"
+    },
+    {
+      "id": "D06",
+      "topic": "콘텐츠 형식",
+      "decision": "YAML + Markdown 파일, JSON Schema 검증, 예제는 {{example:ID}} 지시문으로 참조. MDX 미사용"
+    },
+    {
+      "id": "D07",
+      "topic": "대표 단원",
+      "decision": "Java J04(배열, 문자열, 메모리 구조), Rust R04(스택, 힙, 소유권, Move, Copy)"
+    },
+    {
+      "id": "D08",
+      "topic": "문제 배분",
+      "decision": "유형 Java 60/24/22/18/14/12, Rust 60/24/23/18/13/12. 난이도 Java 30/45/45/23/7, Rust 30/45/45/22/8. 단원별 배분은 units.yaml의 allocation"
+    },
+    {
+      "id": "D09",
+      "topic": "배포",
+      "decision": "Milestone 1은 호스트 실행. Docker Compose는 실행 관리자 분리 후 제공"
+    },
+    {
+      "id": "D10",
+      "topic": "검증 분리",
+      "decision": "제작 에이전트와 독립 검증 에이전트 분리. 완료 판정은 스크립트의 실제 실행 결과만 인정"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M1",
+      "title": "수직 슬라이스",
+      "status": "in_progress",
+      "verified": false
+    },
+    {
+      "id": "M2",
+      "title": "Java 기초·핵심 (J01~J03, J05~J12)",
+      "status": "not_started",
+      "verified": false
+    },
+    {
+      "id": "M3",
+      "title": "Java 심화·Spring (J13~J24)",
+      "status": "not_started",
+      "verified": false
+    },
+    {
+      "id": "M4",
+      "title": "Rust 전체 (R01~R03, R05~R20)",
+      "status": "not_started",
+      "verified": false
+    },
+    {
+      "id": "M5",
+      "title": "평가·보충 교재·프로젝트·P1 기능",
+      "status": "not_started",
+      "verified": false
+    },
+    {
+      "id": "M6",
+      "title": "전체 통합 검증과 마무리",
+      "status": "not_started",
+      "verified": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "milestone": "M1",
+      "title": "제작 명세 문서와 규격 작성",
+      "gate": "G01",
+      "owner": "총괄",
+      "status": "done"
+    },
+    {
+      "id": "T02",
+      "milestone": "M1",
+      "title": "교육과정 계획과 300문제 제작 계획 확정",
+      "gate": "G02",
+      "owner": "교육과정 설계 에이전트(Opus) 2 + 총괄",
+      "status": "done"
+    },
+    {
+      "id": "T03",
+      "milestone": "M1",
+      "title": "콘텐츠 스키마와 정적 검증기",
+      "gate": "G03",
+      "owner": "총괄",
+      "status": "done"
+    },
+    {
+      "id": "T04",
+      "milestone": "M1",
+      "title": "채점기와 Docker 샌드박스, 보안 테스트",
+      "gate": "G04",
+      "owner": "총괄",
+      "status": "done"
+    },
+    {
+      "id": "T05",
+      "milestone": "M1",
+      "title": "Java 대표 단원 J04 제작 (강의 6, 문제 8, 평가 2)",
+      "gate": "G05",
+      "owner": "제작 에이전트(Sonnet) 4",
+      "status": "done"
+    },
+    {
+      "id": "T06",
+      "milestone": "M1",
+      "title": "Rust 대표 단원 R04 제작 (강의 6, 문제 12, 평가 2)",
+      "gate": "G06",
+      "owner": "제작 에이전트(Opus 1, Sonnet 2)",
+      "status": "done"
+    },
+    {
+      "id": "T07",
+      "milestone": "M1",
+      "title": "진단 평가 DIAG-JAVA, DIAG-RUST",
+      "gate": "G03",
+      "owner": "제작 에이전트(Sonnet)",
+      "status": "done"
+    },
+    {
+      "id": "T08",
+      "milestone": "M1",
+      "title": "대표 단원과 진단 평가의 독립 검증",
+      "gate": "G05,G06",
+      "owner": "독립 검증 에이전트(Opus) 5",
+      "status": "done"
+    },
+    {
+      "id": "T09",
+      "milestone": "M1",
+      "title": "API 서버와 학습자 데이터 저장소, 백업·복원",
+      "gate": "G07,G10",
+      "owner": "백엔드 에이전트(Opus)",
+      "status": "done"
+    },
+    {
+      "id": "T10",
+      "milestone": "M1",
+      "title": "웹 프런트엔드 P0 화면과 브라우저 E2E",
+      "gate": "G08,G11",
+      "owner": "프런트엔드 에이전트(Opus)",
+      "status": "done"
+    },
+    {
+      "id": "T11",
+      "milestone": "M1",
+      "title": "실제 콘텐츠 통합 테스트",
+      "gate": "G09",
+      "owner": "총괄",
+      "status": "done"
+    },
+    {
+      "id": "T12",
+      "milestone": "M1",
+      "title": "마일스톤 판정 스크립트와 전체 판정",
+      "gate": "G01~G12",
+      "owner": "총괄",
+      "status": "done"
+    },
+    {
+      "id": "T20",
+      "milestone": "M2",
+      "title": "J01~J03 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T21",
+      "milestone": "M2",
+      "title": "J05~J08 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T22",
+      "milestone": "M2",
+      "title": "J09~J12 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T30",
+      "milestone": "M3",
+      "title": "integration 채점 방식과 Spring 의존성 샌드박스 이미지",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T31",
+      "milestone": "M3",
+      "title": "J13~J24 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T40",
+      "milestone": "M4",
+      "title": "R01~R03 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T41",
+      "milestone": "M4",
+      "title": "외부 크레이트 벤더링 샌드박스 이미지",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T42",
+      "milestone": "M4",
+      "title": "R05~R20 제작",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T50",
+      "milestone": "M5",
+      "title": "중간·최종 종합 평가 10회",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T51",
+      "milestone": "M5",
+      "title": "보충 교재 11종",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T52",
+      "milestone": "M5",
+      "title": "프로젝트 12개",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T53",
+      "milestone": "M5",
+      "title": "P1 기능 (오답 노트, 누적 복습, 학습 시간 통계, 종합 평가 모드, 프로젝트 진행 관리)",
+      "owner": "미배정",
+      "status": "todo"
+    },
+    {
+      "id": "T60",
+      "milestone": "M6",
+      "title": "전체 통합 검증, Docker Compose 배포, 설치·유지보수 문서",
+      "owner": "미배정",
+      "status": "todo"
+    }
+  ],
+  "completed": [
+    "명세 문서 14종 (CLAUDE.md, AGENTS.md, README.md, docs/*)",
+    "교육과정 계획: 단원 44, 강의 205, 문제 300, 프로젝트 12, 평가 12, 보충 교재 11",
+    "스키마 9종, 콘텐츠 로더와 정적 검증기",
+    "채점기: Docker 샌드박스, stdio·unit_test·test_quality·quiz 채점, 정적 검사, 검증 CLI",
+    "대표 단원 J04 (강의 6, 문제 8, 평가 2), R04 (강의 6, 문제 12, 평가 2)",
+    "진단 평가 DIAG-JAVA(36문항), DIAG-RUST(21문항)",
+    "API 서버, 학습자 데이터 저장소, 백업·복원(API, CLI)",
+    "웹 프런트엔드 P0 화면, 브라우저 E2E",
+    "검증 스크립트: check_curriculum_plan, validate_content, integration_test, verify_milestone"
+  ],
+  "verified": "evidence.gates에서 passed인 게이트에 대응하는 산출물 (docs/PROGRESS.md 4절의 대응표)",
+  "incomplete": [
+    {
+      "item": "Java 단원 22개, Rust 단원 19개의 강의·문제·평가 (문제 280개)",
+      "reason": "M2~M4 범위",
+      "next": "T20부터"
+    },
+    {
+      "item": "프로젝트 12개, 중간·최종 평가 10회, 보충 교재 11종",
+      "reason": "M5 범위",
+      "next": "T50~T52"
+    },
+    {
+      "item": "integration 채점 방식",
+      "reason": "J16·R17 이후 단원에서만 필요",
+      "next": "T30"
+    },
+    {
+      "item": "P1 기능 5종, Docker Compose 배포",
+      "reason": "M5·M6 범위",
+      "next": "T53, T60"
+    }
+  ],
+  "tech_debt": [
+    "외부 크레이트·라이브러리가 필요한 단원을 현재 샌드박스로 채점할 수 없다 (이미지에 의존성 사전 탑재 필요)",
+    "채점 지연: 작업마다 컨테이너 생성, 테스트 품질 문제의 변이별 재컴파일",
+    "시간 기준 테스트(J04-E06, J04-E07)의 하드웨어 의존",
+    "Rust 테스트 결과를 libtest 기본 출력으로 해석",
+    "강의의 설명용 코드 조각과 참고 URL은 자동 검증 대상이 아님"
+  ],
+  "next_actions": [
+    "M1 판정이 완료가 아니면 실패 게이트 해결",
+    "J01~J03 제작 배치 (문제 17, 강의 13)",
+    "R01~R03 제작 배치 (문제 17, 강의 13)",
+    "integration 채점 방식과 외부 의존성 이미지 설계"
+  ],
+  "subagents": [
+    {
+      "role": "교육과정 설계 (Java)",
+      "model": "opus",
+      "scope": "content/curriculum/java/*"
+    },
+    {
+      "role": "교육과정 설계 (Rust)",
+      "model": "opus",
+      "scope": "content/curriculum/rust/*"
+    },
+    {
+      "role": "J04 강의 L01~L03 / L04~L06",
+      "model": "sonnet",
+      "scope": "content/units/java/J04/lessons/*"
+    },
+    {
+      "role": "J04 문제 E01~E04 / E05~E08 + 단원 평가",
+      "model": "sonnet",
+      "scope": "content/units/java/J04/exercises/*, assessments/*"
+    },
+    {
+      "role": "R04 강의 L01~L06",
+      "model": "opus",
+      "scope": "content/units/rust/R04/lessons/*"
+    },
+    {
+      "role": "R04 문제 E01~E06 / E07~E12 + 단원 평가",
+      "model": "sonnet",
+      "scope": "content/units/rust/R04/exercises/*, assessments/*"
+    },
+    {
+      "role": "진단 평가",
+      "model": "sonnet",
+      "scope": "content/assessments/*"
+    },
+    {
+      "role": "백엔드",
+      "model": "opus",
+      "scope": "platform/server/devacademy/api, store, scripts/backup.py"
+    },
+    {
+      "role": "프런트엔드",
+      "model": "opus",
+      "scope": "platform/web"
+    },
+    {
+      "role": "독립 검증 5개 (J04 강의+진단, J04 문제+평가, R04 강의+진단, R04 문제 2개 묶음)",
+      "model": "opus",
+      "scope": "해당 콘텐츠 검토와 결함 수정"
+    }
+  ],
+  "evidence": {
+    "verdict": "미실행",
+    "note": "scripts/verify_milestone.py 전체 실행 후 scripts/update_progress.py가 갱신한다"
+  }
+}

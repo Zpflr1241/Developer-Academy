@@ -177,6 +177,8 @@ def g_curriculum_plan(ctx: Context) -> list[dict]:
     check(c, "예제 계획 Java 150~200·Rust 120~180",
           150 <= st.get("java", {}).get("planned_examples", 0) <= 200 and 120 <= st.get("rust", {}).get("planned_examples", 0) <= 180,
           f"Java {st.get('java', {}).get('planned_examples')}, Rust {st.get('rust', {}).get('planned_examples')}")
+    code, out = ctx.run("G02-curriculum_doc_sync", [str(PYTHON), "scripts/gen_curriculum_doc.py", "--check"])
+    check(c, "docs/CURRICULUM.md가 계획 데이터와 일치 (생성 문서 최신)", code == 0, tail(out, 1))
     return c
 
 

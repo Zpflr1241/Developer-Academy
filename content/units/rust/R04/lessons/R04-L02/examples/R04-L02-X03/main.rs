@@ -20,7 +20,7 @@ fn main() {
     // 튜플의 원소는 앞에서부터 차례로 해제된다
     let _pair = (Tracer { label: 'p' }, Tracer { label: 'q' });
 
-    // 이름 없는 패턴 _ 에 묶은 값은 그 문장이 끝나자마자 해제된다
+    // _ 패턴은 값을 어떤 이름에도 묶지 않는다: 새로 만든 값은 그 문장이 끝나자마자 해제된다
     let _ = Tracer { label: 'u' };
     println!("let _ 다음 줄");
 

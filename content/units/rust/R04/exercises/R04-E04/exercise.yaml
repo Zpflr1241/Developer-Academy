@@ -15,7 +15,8 @@ grading:
   mode: unit_test
   static_checks:
     - {id: clone-budget, type: max_count, pattern: "\\.clone\\(\\)", max: 1, description: "clone 호출은 전체에서 1회 이하여야 한다"}
-    - {id: no-copy-workaround, type: forbid_regex, pattern: "\\.(to_owned|to_string)\\(\\)", description: "to_owned와 to_string으로 복제를 흉내 내지 않는다"}
+    - {id: no-copy-workaround, type: forbid_regex, pattern: "\\.(to_owned|to_string|to_vec|as_str|as_slice|repeat)\\s*\\(", description: "to_owned, to_string, to_vec, as_str, as_slice, repeat로 사본을 만들지 않는다"}
+    - {id: no-format-copy, type: forbid_regex, pattern: "format!\\s*\\(\\s*\"\\{[A-Za-z0-9_]*\\}\"\\s*(,\\s*[A-Za-z_][A-Za-z0-9_]*\\s*)?,?\\s*\\)", description: "값 하나를 그대로 옮겨 적는 format!(\"{}\", x)로 사본을 만들지 않는다"}
 environment:
   runtime: rust1.96
 files:

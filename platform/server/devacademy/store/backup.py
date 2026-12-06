@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from .db import Store, utcnow
-from .migrations import LEARNER_TABLES, SCHEMA_VERSION
+from .migrations import LEARNER_TABLES, SCHEMA_VERSION, schema_columns
 
 FORMAT = "devacademy-backup"
 MIN_SCHEMA_VERSION = 1
@@ -84,7 +84,7 @@ def read_backup_file(path: Path) -> dict:
 
 
 def validate_backup(doc, columns: dict[str, list[str]] | None = None) -> dict[str, list[dict]]:
-    """백업 문서를 검증하고 복원할 data를 돌려준다. columns를 주면 행의 열 이름까지 검사한다."""
+    """백업 문서를 검증하고 복원할 data를 돌려준다. columns(테이블별 열 이름)를 생략하면 현재 스키마 기준으로 검사한다."""
     if not isinstance(doc, dict):
         raise BackupError("백업 문서는 JSON 객체여야 한다")
     if doc.get("format") != FORMAT:
@@ -112,16 +112,17 @@ def validate_backup(doc, columns: dict[str, list[str]] | None = None) -> dict[st
     counts = doc.get("counts")
     if counts is not None and not isinstance(counts, dict):
         raise BackupError("counts가 객체가 아니다")
+    columns = columns or schema_columns()
     for table in LEARNER_TABLES:
         rows = data.get(table, [])
         if not isinstance(rows, list) or any(not isinstance(r, dict) for r in rows):
             raise BackupError(f"{table}: 행 목록 형식이 아니다")
         if counts is not None and table in counts and counts[table] != len(rows):
             raise BackupError(f"{table}: counts({counts[table]})와 실제 행 수({len(rows)})가 다르다")
-        allowed = set(columns[table]) if columns else None
+        allowed = set(columns[table])
         for r in rows:
             for key, value in r.items():
-                if allowed is not None and key not in allowed:
+                if key not in allowed:
                     raise BackupError(f"{table}: 알 수 없는 열 {key!r}")
                 if value is not None and not isinstance(value, (str, int, float)):
                     raise BackupError(f"{table}.{key}: 값은 문자열·숫자·null이어야 한다")

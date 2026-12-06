@@ -1,6 +1,6 @@
 # Developer Academy 채점 샌드박스: Rust 1.96 (표준 라이브러리만, 오프라인 빌드)
 # 빌드: docker build -f images/rust/Dockerfile -t devacademy-runner-rust:1.96 platform/runner
-FROM rust:1.96.0-slim-bookworm
+FROM rust:1.96.0-slim-bookworm@sha256:4732ca96fd086cb9be682050c3f0176288eebaac2b80aa2bcefccfaf198e1950
 COPY images/limited-run /opt/runner/bin/limited-run
 RUN chmod 0755 /opt/runner/bin/limited-run \
  && groupadd -g 10001 runner \

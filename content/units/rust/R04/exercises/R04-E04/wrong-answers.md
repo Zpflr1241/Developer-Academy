@@ -1,5 +1,5 @@
 ## M1: 대문자 모음까지 센다
-**코드**: `describe`의 `match`에 `'A' | 'E' | 'I' | 'O' | 'U'`를 추가한다.
+**코드**: 도우미 `count_vowels`의 `match`에 `'A' | 'E' | 'I' | 'O' | 'U'`를 추가한다.
 **드러나는 테스트**: `describe_ignores_uppercase_vowels`. `"Apple"`은 모음 1개가 기대되지만 2개가 나온다.
 **왜 틀렸나**: 요구사항 2번은 소문자 모음만 세도록 정했다.
 **고치기**: 소문자 `a`, `e`, `i`, `o`, `u`만 매칭한다.
@@ -23,4 +23,4 @@
 **고치기**: `name.len()`을 쓴다.
 
 ## 정적 검사에 걸리는 풀이
-모든 이동 오류를 `.clone()`으로 덮거나 `to_owned()`, `to_string()`으로 복제하면 컴파일은 되어도 `clone-budget`과 `no-copy-workaround` 검사에서 탈락한다. 복제는 `make_backup`에서만 쓴다.
+모든 이동 오류를 `.clone()`으로 덮으면 컴파일은 되어도 `clone-budget` 검사에서 탈락한다. `.clone()` 대신 `to_owned()`, `to_string()`, `to_vec()`, `String::from(s.as_str())`로 사본을 만들면 `no-copy-workaround`, `let owner = format!("{}", name);`처럼 값 하나를 그대로 옮겨 적으면 `no-format-copy` 검사에서 탈락한다. 이름만 다를 뿐 모두 힙 데이터를 복사하는 복제이기 때문이다. 복제는 `make_backup`에서 `.clone()` 한 번으로만 쓴다.

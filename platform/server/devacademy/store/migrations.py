@@ -111,6 +111,16 @@ def current_version(conn: sqlite3.Connection) -> int:
     return int(row[0]) if row else 0
 
 
+def schema_columns() -> dict[str, list[str]]:
+    """현재 스키마의 학습자 테이블별 열 이름 (메모리 DB에 마이그레이션을 적용해 구한다)."""
+    conn = sqlite3.connect(":memory:")
+    try:
+        migrate(conn)
+        return {t: [r[1] for r in conn.execute(f"PRAGMA table_info({t})")] for t in LEARNER_TABLES}
+    finally:
+        conn.close()
+
+
 def migrate(conn: sqlite3.Connection) -> int:
     """트랜잭션 안에서 호출한다. 반환: 마이그레이션 후 버전."""
     conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")

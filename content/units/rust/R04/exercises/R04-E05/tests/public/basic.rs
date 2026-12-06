@@ -22,7 +22,7 @@ fn returned_vec_can_be_passed_on() {
     assert_eq!(v, vec![4, 5, 6]);
 }
 
-/// Copy 타입인 value와 times는 호출 뒤에도 계속 쓸 수 있다
+/// 호출 뒤에도 쓸 수 있는 value와 times로 다시 추가하면 벡터와 길이가 이어진다
 #[test]
 fn copy_arguments_remain_usable_after_call() {
     let value = 7;
