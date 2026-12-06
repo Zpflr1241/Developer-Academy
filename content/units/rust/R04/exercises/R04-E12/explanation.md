@@ -13,9 +13,9 @@
 
 ## 모범 답안 해설
 
-대부분은 단순 삭제다. `build_report`의 마지막 clone이 이 문제의 핵심이다. 시작 코드는 `merge_sections(errors.clone(), others)` 뒤에 `errors.len()`을 호출하려고 `errors`를 복제해 넘겼다. 원본을 되살려 두려는 선택이다. 그러나 필요한 것은 `errors`의 길이뿐이고 길이는 `usize`(Copy)다. 소비하기 전에 `let error_count = errors.len();`로 구해 두면 `errors`를 그대로 넘겨도 된다. 즉 clone은 소비 순서를 잘못 잡은 증상이었다.
+대부분은 단순 삭제다. 그러나 `.clone()` 글자만 기계적으로 지우면 두 곳에서 E0382가 난다. `add_prefix`의 `let p = prefix;`는 반복마다 `prefix`를 `p`로 이동하므로 두 번째 반복에서 "이전 반복에서 이동됨" 오류가 나고, `build_report`는 `errors`를 넘긴 뒤 `errors.len()`을 부른다. 두 곳 모두 소유권 흐름을 다시 봐야 풀린다. `build_report`의 마지막 clone이 이 문제의 핵심이다. 시작 코드는 `merge_sections(errors.clone(), others)` 뒤에 `errors.len()`을 호출하려고 `errors`를 복제해 넘겼다. 원본을 되살려 두려는 선택이다. 그러나 필요한 것은 `errors`의 길이뿐이고 길이는 `usize`(Copy)다. 소비하기 전에 `let error_count = errors.len();`로 구해 두면 `errors`를 그대로 넘겨도 된다. 즉 clone은 소비 순서를 잘못 잡은 증상이었다.
 
-`add_prefix`에서 `format!("{}{}", prefix, line)`은 `prefix`와 `line`을 읽기만 하고 새 문자열을 만든다. 따라서 `prefix`를 반복마다 복제하지 않아도 된다. 새 문자열이 만들어지는 곳은 여기뿐이다.
+`add_prefix`에서 `format!("{}{}", prefix, line)`은 `prefix`와 `line`을 읽기만 하고 새 문자열을 만든다. 따라서 `prefix`를 반복마다 복제하거나 `p` 같은 변수로 옮길 필요 없이 `format!`에 바로 넘기면 된다. 새 문자열이 만들어지는 곳은 여기뿐이다.
 
 `split_errors`와 `merge_sections`는 입력 문자열을 한 번도 새로 만들지 않는다. 결과의 `String`은 입력의 그 `String`이다. 평가 테스트가 힙 버퍼 주소로 이를 확인하므로 `push_str`로 새로 베끼는 우회는 통과하지 못한다.
 

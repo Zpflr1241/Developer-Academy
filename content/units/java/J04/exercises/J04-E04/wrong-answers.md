@@ -7,7 +7,7 @@ Q1에서 `a == c`를 true로, Q2에서 `y == z`를 true로 답하는 경우다. 
 Q2의 `h + "va"`나 Q4의 `q + "va"`를 리터럴과 같은 객체로 보는 경우다. 접힘은 피연산자가 모두 상수식일 때만 일어난다. 일반 변수 `h`, `q`가 끼면 실행 중에 새 객체가 만들어진다.
 
 ### 3. final을 붙여도 접히지 않는다
-Q4에서 `true true`나 `false false`를 답하는 경우다. `final String p = "ja"`처럼 리터럴로 초기화한 final 변수는 상수 변수이므로 `p + "va"`는 컴파일 시점에 "java"가 된다. 반면 `final`이 없는 `q`는 접히지 않는다.
+Q4에서 `false false`를 답하는 경우다(`true true`는 2번 오개념에서 나온다). `final String p = "ja"`처럼 리터럴로 초기화한 final 변수는 상수 변수이므로 `p + "va"`는 컴파일 시점에 "java"가 된다. 반면 `final`이 없는 `q`는 접히지 않는다.
 
 ### 4. 메서드를 호출하면 문자열 자체가 바뀐다
 Q3에서 `JAVA Jovo`나 `Jovo Jovo`를 답하는 경우다. String은 불변이어서 `toUpperCase`, `concat`, `replace`는 새 문자열을 반환할 뿐이다. 반환값을 변수에 담지 않으면 결과가 사라진다.

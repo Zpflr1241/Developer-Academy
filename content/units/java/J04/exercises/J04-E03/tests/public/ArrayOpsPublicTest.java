@@ -33,4 +33,11 @@ class ArrayOpsPublicTest {
     void rotatedByZero() {
         assertArrayEquals(new int[]{7, 8, 9}, ArrayOps.rotatedLeft(new int[]{7, 8, 9}, 0));
     }
+
+    @Test
+    @DisplayName("rotatedLeft: 빈 배열은 어떤 k에서도 예외 없이 빈 배열을 반환한다")
+    void rotatedEmpty() {
+        assertArrayEquals(new int[0], ArrayOps.rotatedLeft(new int[0], 0));
+        assertArrayEquals(new int[0], ArrayOps.rotatedLeft(new int[0], 5));
+    }
 }

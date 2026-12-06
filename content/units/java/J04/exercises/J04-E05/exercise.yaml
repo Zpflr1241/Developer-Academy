@@ -14,6 +14,9 @@ prerequisites: [J03, J04-L04, J04-L05]
 related_lessons: [J04-L04, J04-L05]
 grading:
   mode: stdio
+  static_checks:
+    - {id: uses-string-builder, type: require_regex, pattern: 'new\s+StringBuilder\s*\(',
+       description: "압축 결과를 StringBuilder로 모은다"}
 environment:
   runtime: java17
 files:

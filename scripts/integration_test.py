@@ -242,10 +242,29 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
                     if content.strip() and content != starter.get(path) and len(content) > 80:
                         assert json.dumps(content, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 모범 답안 노출 ({path})"
                 for path, content in ex.test_files("hidden").items():
-                    assert json.dumps(content, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 평가 테스트 노출 ({path})"
+                    # 한두 글자짜리 입력 파일은 어떤 응답에도 우연히 포함되므로 테스트 소스만 비교한다
+                    if path.endswith((".java", ".rs")) and len(content.strip()) > 40:
+                        assert json.dumps(content, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 평가 테스트 노출 ({path})"
+                for m in ex.mutants():
+                    for path, content in m["files"].items():
+                        if len(content.strip()) > 80 and content != starter.get(path):
+                            assert json.dumps(content, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 변이 구현 노출 ({m['id']})"
+                for path, content in ex.reference_files().items():
+                    if len(content.strip()) > 80:
+                        assert json.dumps(content, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 기준 구현 노출 ({path})"
+                # 공개 테스트 목록은 공개 테스트와 정확히 같아야 한다 (평가 테스트가 섞여 들어가면 안 된다)
+                listed = doc["public_tests"]
+                if ex.mode == "stdio":
+                    assert sorted(t["name"] for t in listed) == sorted(c2.name for c2 in ex.stdio_cases("public")), f"{ex.id}: 공개 케이스 목록 불일치"
+                elif ex.mode == "unit_test":
+                    assert sorted(t["path"] for t in listed) == sorted(ex.test_files("public")), f"{ex.id}: 공개 테스트 목록 불일치"
+                else:
+                    assert listed == [], f"{ex.id}: 공개 테스트가 없어야 하는 채점 방식"
+                # 평가 케이스의 입출력은 명세의 예시와 우연히 같을 수 있으므로, 명세와 공개 테스트를 뺀 나머지 필드에서 찾는다
+                rest = json.dumps({k: v for k, v in doc.items() if k not in ("statement_markdown", "public_tests")}, ensure_ascii=False)
                 for case in ex.stdio_cases("hidden"):
                     if len(case.expected.strip()) > 20:
-                        assert json.dumps(case.expected, ensure_ascii=False)[1:-1] not in text, f"{ex.id}: 평가 케이스 노출"
+                        assert json.dumps(case.expected, ensure_ascii=False)[1:-1] not in rest, f"{ex.id}: 평가 케이스 노출 ({case.name})"
                 if ex.mode == "quiz":
                     for q in doc["quiz"]["questions"]:
                         assert "answer" not in q and "explanation" not in q, f"{ex.id}: 퀴즈 정답 노출"
@@ -451,6 +470,16 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
 
         # ── P0-9 백업 ──
         with t.step("P0-9", "학습 데이터 백업 내보내기") as s:
+            # 강의 조회는 마지막 열람 시각을 기록한다(쓰기). 스냅숏은 "쓰기가 있는 조회 → 읽기 전용 조회 → 내보내기" 순서로 찍는다.
+            snapshot["lesson"] = ok(c.get("/api/lessons/J04-L02"))["completed_at"]
+            snapshot.update(
+                exercise=ok(c.get(f"/api/exercises/{java_ex.id}")),
+                gate=ok(c.get(f"/api/exercises/{gate_ex.id}")),
+                history=ok(c.get(f"/api/exercises/{java_ex.id}/submissions")),
+                note=ok(c.get("/api/notes/J04-L02")),
+                diag=ok(c.get("/api/assessments/DIAG-JAVA/latest")),
+            )
+            snapshot["progress"] = ok(c.get("/api/progress"))
             r = c.get("/api/backup/export")
             assert r.status_code == 200 and "attachment" in r.headers.get("content-disposition", "")
             export_doc = r.json()
@@ -458,16 +487,7 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
             assert sum(export_doc["counts"].values()) > 0 and set(export_doc["counts"]) == set(export_doc["data"])
             for table, rows in export_doc["data"].items():
                 assert len(rows) == export_doc["counts"][table], table
-            snapshot.update(
-                progress=ok(c.get("/api/progress")),
-                exercise=ok(c.get(f"/api/exercises/{java_ex.id}")),
-                gate=ok(c.get(f"/api/exercises/{gate_ex.id}")),
-                history=ok(c.get(f"/api/exercises/{java_ex.id}/submissions")),
-                lesson=ok(c.get("/api/lessons/J04-L02"))["completed_at"],
-                note=ok(c.get("/api/notes/J04-L02")),
-                diag=ok(c.get("/api/assessments/DIAG-JAVA/latest")),
-                status=ok(c.get("/api/backup/status"))["counts"],
-            )
+            assert ok(c.get("/api/backup/status"))["counts"] == export_doc["counts"], "status와 export의 건수가 다르다"
             (workdir / "backup.json").write_text(r.text, encoding="utf-8")
             s.detail = json.dumps(export_doc["counts"], ensure_ascii=False)
     finally:
@@ -499,19 +519,28 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
             assert export_doc is not None and snapshot, "백업 내보내기가 실패해 복원을 검증할 수 없다"
             res = ok(c.post("/api/backup/restore", json=export_doc))
             assert res["checksum_ok"] is True and res["restored"] == export_doc["counts"], res
-            assert res["safety_backup"] and (data2 / "backups" / res["safety_backup"]).is_file()
-            assert ok(c.get("/api/backup/status"))["counts"] == snapshot["status"]
-            assert ok(c.get("/api/progress")) == snapshot["progress"]
-            assert ok(c.get(f"/api/exercises/{java_ex.id}")) == snapshot["exercise"]
-            assert ok(c.get(f"/api/exercises/{gate_ex.id}")) == snapshot["gate"]
-            assert ok(c.get(f"/api/exercises/{java_ex.id}/submissions")) == snapshot["history"]
-            assert ok(c.get("/api/lessons/J04-L02"))["completed_at"] == snapshot["lesson"]
-            assert ok(c.get("/api/notes/J04-L02")) == snapshot["note"]
-            assert ok(c.get("/api/assessments/DIAG-JAVA/latest")) == snapshot["diag"]
-            assert ok(c.get("/api/notes/R04-L01"))["body"] == ""   # 복원은 기존 데이터를 대체한다
+            assert res["safety_backup"] and (data2 / "backups" / res["safety_backup"]).is_file(), "복원 전 안전 백업 파일이 없다"
+            assert ok(c.get("/api/backup/status"))["counts"] == export_doc["counts"], "복원 후 테이블별 건수가 백업과 다르다"
+            # 가장 강한 확인: 복원 직후 다시 내보낸 데이터가 원본 백업과 모든 테이블에서 같다
             again = c.get("/api/backup/export").json()
-            assert again["data"] == export_doc["data"] and again["checksum"] == export_doc["checksum"]
+            diff = [tn for tn in export_doc["data"] if again["data"].get(tn) != export_doc["data"][tn]]
+            assert not diff, f"복원 후 내용이 다른 테이블: {diff}"
+            assert again["checksum"] == export_doc["checksum"], "복원 후 체크섬이 다르다"
+            # 화면이 쓰는 조회 결과도 원본 환경과 같다 (스냅숏을 찍은 순서의 역순으로 비교)
+            for name, url in (("progress", "/api/progress"), ("exercise", f"/api/exercises/{java_ex.id}"),
+                              ("gate", f"/api/exercises/{gate_ex.id}"), ("history", f"/api/exercises/{java_ex.id}/submissions"),
+                              ("note", "/api/notes/J04-L02"), ("diag", "/api/assessments/DIAG-JAVA/latest")):
+                got = ok(c.get(url))
+                if got != snapshot[name]:
+                    keys = [k for k in snapshot[name] if got.get(k) != snapshot[name][k]] if isinstance(got, dict) else []
+                    raise AssertionError(f"복원 후 {url} 응답이 원본과 다르다 (다른 항목: {keys})")
+            assert ok(c.get("/api/notes/R04-L01"))["body"] == "", "복원이 기존 데이터를 대체하지 않았다"
+            assert ok(c.get("/api/lessons/J04-L02"))["completed_at"] == snapshot["lesson"], "강의 완료 시각이 다르다"
             s.detail = json.dumps(res["restored"], ensure_ascii=False)
+        try:
+            final_doc = c.get("/api/backup/export").json()   # 서버 종료 직전의 상태 (CLI 내보내기와 비교할 기준)
+        except Exception:
+            final_doc = None
     finally:
         srv2.stop()
 
@@ -524,7 +553,10 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
         p = subprocess.run([*cli, "export", "--out", str(out_file)], env=env2, capture_output=True, text=True, encoding="utf-8", timeout=120)
         assert p.returncode == 0, p.stderr[-500:]
         cli_doc = json.loads(out_file.read_text(encoding="utf-8"))
-        assert cli_doc["data"] == export_doc["data"] and cli_doc["checksum"] == export_doc["checksum"]
+        assert final_doc is not None, "복원 서버의 최종 내보내기를 얻지 못했다"
+        diff = [tn for tn in final_doc["data"] if cli_doc["data"].get(tn) != final_doc["data"][tn]]
+        assert not diff, f"CLI 내보내기와 API 내보내기의 내용이 다른 테이블: {diff}"
+        assert cli_doc["checksum"] == final_doc["checksum"], "CLI와 API의 체크섬 계산이 다르다"
         p = subprocess.run([*cli, "verify", str(out_file)], env=env2, capture_output=True, text=True, encoding="utf-8", timeout=120)
         assert p.returncode == 0, p.stdout[-300:] + p.stderr[-300:]
         broken = workdir / "cli-broken.json"
@@ -541,7 +573,10 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
         out3 = workdir / "cli-export3.json"
         p = subprocess.run([*cli, "export", "--out", str(out3)], env=env3, capture_output=True, text=True, encoding="utf-8", timeout=120)
         assert p.returncode == 0, p.stderr[-500:]
-        assert json.loads(out3.read_text(encoding="utf-8"))["data"] == export_doc["data"]
+        doc3 = json.loads(out3.read_text(encoding="utf-8"))
+        diff = [tn for tn in final_doc["data"] if doc3["data"].get(tn) != final_doc["data"][tn]]
+        assert not diff, f"CLI 복원 후 내용이 다른 테이블: {diff}"
+        assert doc3["checksum"] == final_doc["checksum"], "CLI 복원 후 체크섬이 다르다"
         s.detail = "export → verify → restore(새 디렉터리) → export 결과 동일"
 
 

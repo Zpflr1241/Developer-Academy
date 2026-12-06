@@ -109,6 +109,10 @@ export type Health = {
     available: boolean;
     isolated: boolean;
     images: Record<string, boolean>;
+    // 서버가 추가로 보낼 수 있는 키
+    docker?: string | null;
+    warning?: string | null;
+    error?: string | null;
   };
   content: ContentStats;
 };

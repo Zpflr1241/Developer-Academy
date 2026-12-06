@@ -208,6 +208,12 @@ def g_content_schema(ctx: Context) -> list[dict]:
     errs = result["errors"]
     check(c, "콘텐츠 정적 검증 오류 0건 (스키마, ID 중복, 선수 학습, 내부 링크, 필수 파일, 자리 표시자)",
           code == 0 and not errs, "; ".join(f"{e['path']}: {e['message']}" for e in errs[:5]) + (f" 외 {len(errs) - 5}건" if len(errs) > 5 else ""))
+    # 검증기의 검증: 실제 콘텐츠 사본에 결함을 심어 정적 검증기와 계획 검증기가 잡아내는지 확인한다
+    code, out = ctx.run("G03-pytest_validators", [str(PYTHON), "-m", "pytest", "tests/test_content_validate.py", "-q", "-p", "no:cacheprovider"],
+                        cwd=SERVER, timeout=1800)
+    m = re.search(r"(\d+) passed", out)
+    check(c, "검증기가 심어 둔 결함을 잡아낸다 (스키마 위반, 깨진 링크, 순환, 계획 불일치, 자리 표시자, 민감 정보 등)",
+          code == 0 and m is not None and int(m.group(1)) >= 30 and not re.search(r"\d+ (failed|error)", out), tail(out, 1))
     check(c, "학습자 데이터와 콘텐츠 분리 (.gitignore에 /data/)", "/data/" in (ROOT / ".gitignore").read_text(encoding="utf-8"))
     tracked = subprocess.run(["git", "ls-files", "data"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     check(c, "학습자 데이터가 저장소에 추적되지 않음", not tracked, tracked[:200])
@@ -473,10 +479,17 @@ def g_hygiene(ctx: Context) -> list[dict]:
             text = path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
             continue
+        # 한 줄이 매우 긴 파일(축소된 스크립트 등)에서 정규식이 느려지지 않도록 줄 단위로, 2,000자 이하의 줄만 검사한다
+        lines = [ln for ln in text.splitlines() if len(ln) <= 2000]
         for pattern, label in SECRET_PATTERNS:
-            m = pattern.search(text)
-            if m:
-                hits.append(f"{rel}: {label} ({m.group(0)[:24]}…)")
+            needs_at = label == "이메일 주소"
+            for ln in lines:
+                if needs_at and "@" not in ln:
+                    continue
+                m = pattern.search(ln)
+                if m:
+                    hits.append(f"{rel}: {label} ({m.group(0)[:24]}…)")
+                    break
     check(c, "개인정보·자격증명으로 보이는 문자열 없음 (추적 파일 전체)", not hits, hits[:6])
     forbidden = [f for f in files if f.startswith("data/") or f.endswith(".env") or "/.env." in f or f.endswith(".db") or f.endswith(".sqlite")]
     check(c, "학습자 데이터·환경 파일·DB 파일이 추적되지 않음", not forbidden, forbidden[:5])

@@ -2,7 +2,7 @@
 
 어떤 코드인가: `if fallback.is_empty() { (fallback, primary) } else { (primary, fallback) }`처럼 단일 `if` 구조는 맞게 만들었지만 검사 대상을 잘못 골랐다. 컴파일은 된다.
 
-어떤 테스트에서 드러나는가: `swaps_when_primary_empty`(primary만 비어 있음)와 `empty_fallback_keeps_order`(fallback만 비어 있음), `does_not_swap_two_non_empty_values`에서 실패한다.
+어떤 테스트에서 드러나는가: `swaps_when_primary_empty`(primary만 비어 있음)와 `empty_fallback_keeps_order`(fallback만 비어 있음)에서 실패한다. 두 값이 모두 비어 있지 않거나 모두 비어 있으면 두 조건의 결과가 같으므로 `does_not_swap_two_non_empty_values`, `both_empty_gives_two_empty_strings`는 통과한다. 한쪽만 비어 있는 입력이 있어야 드러나는 결함이다.
 
 왜 틀렸는가: 요구사항 2는 `primary`가 비어 있는지로 판단한다. 오류를 없애려고 코드를 다시 쓰다 조건을 잘못 옮겼다.
 

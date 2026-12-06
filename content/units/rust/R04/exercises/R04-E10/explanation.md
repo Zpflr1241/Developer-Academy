@@ -14,7 +14,7 @@
 
 ## 복잡도와 대안
 
-`split_by_len`과 `flatten_groups`는 $O(n)$이다. `interleave`는 `remove(0)` 때문에 $O(n^2)$이지만 소유권만으로 해결하는 가장 단순한 방법이다. 두 벡터를 먼저 뒤집은 뒤 맨 끝에서 `pop`하면 $O(n)$이 되는데, `pop`은 `Option`을 돌려주므로 R07에서 `match`와 `if let`을 배운 뒤에 자연스럽게 쓸 수 있다. 반복자(`into_iter`, `zip`, `chain`)를 쓰면 훨씬 간결하다(R11).
+`split_by_len`과 `flatten_groups`는 $O(n)$이다. `interleave`는 `remove(0)` 때문에 $O(n^2)$이지만 소유권만으로 해결하는 가장 단순한 방법이다. 두 벡터를 먼저 뒤집은 뒤 맨 끝에서 `pop`하면 $O(n)$이 되는데, `pop`은 `Option`을 돌려주므로 R07에서 `match`와 `if let`을 배운 뒤에 자연스럽게 쓸 수 있다. 지금 범위에서도 뒤집은 벡터의 마지막 원소를 `remove(len - 1)`로 꺼내면 당길 원소가 없으므로 $O(1)$이고, `Option` 없이 `String`을 바로 돌려받는다. 반복자(`into_iter`, `zip`, `chain`)를 쓰면 훨씬 간결하다(R11).
 
 ## 배운 점
 

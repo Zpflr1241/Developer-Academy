@@ -50,7 +50,7 @@ questions:
     level: 2
     type: single
     prompt: |
-      다음 코드의 출력은?
+      다음 코드의 출력은? (메서드 선언 문법은 J05에서 배운다. main에서 reset을 호출하면 reset의 본문이 실행된다고 보고 순서대로 따라간다)
 
       ```java
       static void reset(int[] x) {
@@ -116,7 +116,7 @@ questions:
       ```java
       System.out.println("Java".substring(1, 3));
       ```
-    answer: ["av"]
+    answer: ["av", "\"av\""]
     explanation: substring(begin, end)는 begin 인덱스의 글자부터 end 인덱스 직전까지를 돌려준다. "Java"에서 인덱스 1은 'a', 2는 'v'이고 3은 포함하지 않으므로 "av"다.
   - id: J04-PRE-Q07
     unit: J04

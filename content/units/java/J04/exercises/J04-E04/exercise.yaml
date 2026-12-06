@@ -12,7 +12,7 @@ objectives:
   - 컴파일 타임 상수 연결과 런타임 연결의 차이를 구분한다
 prerequisites: [J04-L02, J04-L04]
 related_lessons: [J04-L04]
-grading: {mode: quiz, pass_score: 100}
+grading: {mode: quiz, pass_score: 80}
 environment: {runtime: none}
 files: {editable: []}
 starter: {state: none}

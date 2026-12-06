@@ -362,3 +362,41 @@ type DiagnosticRecommendation = {
 
 ### `POST /api/admin/reload-content`
 콘텐츠 디렉터리를 다시 읽는다. 응답은 `/api/health`의 `content`와 같다.
+
+## 구현 세부 (계약의 보완)
+
+위 계약을 구현하면서 확정한 해석이다. 본문과 어긋나 보이면 이 절이 우선한다.
+
+### 값의 범위와 표기
+- `UnitProgress.mastery_parts`의 각 값은 0~1의 비율이고 미측정은 `null`이다. `mastery`는 0~100이며 소수 한 자리로 반올림한다.
+- 제출 응답과 문제 조회의 `best_score`는 집계된 제출이 없으면 0(조회에서는 `null`)이다.
+- 검색 결과의 `score`는 정렬용 상대 가중치다(제목 10, 요약 4, 본문 1). 검색 대상에는 계획만 있는 단원·강의·문제도 `available: false`로 포함되고, 문제는 명세와 함께 학습 목표도 검색한다.
+
+### 목록의 구성
+- 제작된 단원의 `GET /api/units/{id}`는 제작된 강의·문제를 먼저, 계획에만 있는 항목을 `available: false`로 뒤에 나열한다.
+- 프로젝트와 보충 교재의 `available`은 `content/projects/<ID>`, `content/supplements/<ID>` 디렉터리가 있을 때만 `true`다(Milestone 1에서는 모두 `false`).
+
+### 문제
+- 실행·제출 요청의 파일 중 편집 대상이 아닌 경로는 무시하고 읽기 전용 제공 파일은 원본으로 대체한다. 초안 저장(`PUT /draft`)은 편집 대상이 아닌 경로에 400을 돌려준다. 경로 중복, `..`·절대 경로, 파일 40개 초과, 파일 256KB 초과도 400이다.
+- `GET /api/submissions/{id}`의 `files`에는 편집 대상 파일만 들어 있다.
+- 채점 결과가 `internal_error`인 제출은 이력에 남지만 `status`, `attempts`, `best_score`에 반영하지 않는다.
+- 가림 규칙 추가: 평가 테스트와 함께 컴파일하다 실패한 경우(`compile.stage: "tests"`) 컴파일러 출력 중 평가 테스트 파일을 가리키는 진단 블록은 안내 문구 한 줄로 대체한다. 평가 테스트의 소스 줄이 오류 메시지에 인용되어 새어 나가는 것을 막기 위해서다. `message`에도 같은 처리를 한다.
+- 힌트: `level`이 1~3 밖이면 400, 문제의 힌트 수를 넘으면 404, 앞 단계를 열지 않았으면 409.
+- 해설(`GET /solution`): 퀴즈의 `quiz_answers[]`는 정답 열람용이므로 `given`은 `null`, `correct`는 항상 `false`다. `mutants`는 채점 방식과 무관하게 문제의 모든 변이를 담는다.
+- `rubric` 방식: 제출은 시도로 집계한다. 루브릭 항목을 모두 체크하면 `passed`이고 점수는 체크 비율이다. 첫 제출 뒤 해설이 열린다.
+
+### 강의, 메모, 상태
+- `POST /api/lessons/{id}/complete`에 `{"completed": false}`를 보내면 완료를 취소한다.
+- `POST /api/examples/{id}/run`은 본문 없이 호출할 수 있다.
+- 메모는 알려진 단원·강의·문제 ID에만 붙일 수 있다(그 외 404). `PUT` 응답에도 `target_id`와 `body`가 들어 있다.
+- `/api/health`의 `runner`에는 `docker`(데몬 버전), `warning`, `error` 같은 추가 키가 올 수 있다.
+- 실행 환경 가용성 확인은 10초간 캐시한다. 그 사이 Docker가 내려가면 503 대신 200과 `internal_error` 결과가 올 수 있다.
+
+### 진단과 추천
+- 진단 결과의 `mastered`, `review`, `new` 목록에는 문항이 있었던 단원만 들어간다. 대상 단원이 모두 `mastered`이면 진단 범위 다음 단원이, 다음 단원이 없으면 트랙의 마지막 단원이 `start_unit`이다.
+- 추천 순서: 단원은 권장 주차, Java 우선, 트랙 내 순서로 정렬한다. 트랙의 진단 시작 단원보다 앞선 단원은 건너뛴다. 시작 단원이 아직 제작되지 않았으면 그 뒤의 제작된 단원에서, 없으면 제작된 단원 전체에서 첫 미완료 항목을 권한다. "완료"는 강의는 완료 표시, 문제는 통과, 단원 학습 후 평가는 1회 이상 응시다.
+
+### 백업
+- `checksum`은 `json.dumps(data, sort_keys=True, ensure_ascii=False, separators=(",", ":"))`를 UTF-8로 인코딩한 바이트의 SHA-256(16진수 소문자)이다.
+- 복원 본문은 원시 JSON으로 읽으므로 모든 검증 실패가 422가 아니라 400이다. 알 수 없는 테이블·열, `counts` 불일치도 거부한다.
+- `learner.db`의 스키마 버전이 프로그램이 지원하는 버전보다 높으면 서버는 시작을 거부한다(데이터 손상 방지).

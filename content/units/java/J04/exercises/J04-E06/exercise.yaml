@@ -22,7 +22,7 @@ environment:
 files:
   editable: [Main.java]
 starter:
-  state: none
+  state: incomplete
 tests:
   public: tests/public
   hidden: tests/hidden

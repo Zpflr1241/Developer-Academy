@@ -27,7 +27,7 @@ pub fn order_by_priority(primary: String, fallback: String) -> (String, String)
 pub fn chunk_words(words: Vec<String>, limit: usize) -> Vec<String>
 ```
 
-튜플 필드 접근(`record.0`)은 이미 배운 문법이다. 구조체는 R06에서 배우므로 이 문제는 튜플만 쓴다. 참조(`&`)는 R05에서 배우며 이 문제에 필요하지 않다. 값을 이동하지 않고 읽는 방법으로 `record.0.len()`처럼 메서드를 바로 호출하는 형태를 쓸 수 있다.
+튜플 필드 접근(`record.0`)은 이미 배운 문법이다. 구조체는 R06에서 배우므로 이 문제는 튜플만 쓴다. 참조(`&`)는 R05에서 배우며 이 문제에 필요하지 않다. `len()`, `is_empty()` 같은 메서드 호출과 `format!`은 값을 이동하지 않는다([R04-L03](lesson:R04-L03)).
 
 ## 예시
 

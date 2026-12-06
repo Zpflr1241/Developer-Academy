@@ -252,7 +252,7 @@ exercises:
   type: algorithm
   level: 3
   grading_mode: stdio
-  starter: none
+  starter: partial
   estimated_minutes: 45
   objective: 누적 합 배열을 설계해 다수의 구간 합 질의를 질의당 상수 시간에 처리하고 오버플로를 고려한 자료형을 선택한다
   concepts: [누적 합, 시간복잡도, long 오버플로]

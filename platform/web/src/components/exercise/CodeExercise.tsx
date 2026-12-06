@@ -101,8 +101,9 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
     }
   }, [ex.id]);
 
+  const [syncKey, setSyncKey] = useState(0);
   const updateFile = useCallback(
-    (path: string, content: string) => {
+    (path: string, content: string, external = false) => {
       const cur = filesRef.current;
       const idx = cur.findIndex((f) => f.path === path);
       if (idx < 0 || cur[idx].content === content) return idx >= 0;
@@ -110,6 +111,7 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
       filesRef.current = next;
       dirtyRef.current = true;
       setFiles(next);
+      if (external) setSyncKey((k) => k + 1);
       setSave({ kind: "dirty" });
       if (saveTimer.current) clearTimeout(saveTimer.current);
       saveTimer.current = setTimeout(() => void doSave(), AUTOSAVE_MS);
@@ -175,7 +177,12 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
     try {
       const r = await api.submitCode(ex.id, snapshot);
       setResult({ source: "submit", grade: r.result, submissionId: r.submission_id, firstPass: r.first_pass, createdAt: r.created_at });
-      setLive((l) => ({ status: r.status, best_score: r.best_score, attempts: l.attempts + 1, solution_unlocked: r.solution_unlocked }));
+      // internal_error 제출은 이력에만 남고 상태·시도 수·최고 점수를 바꾸지 않는다.
+      if (r.result?.status === "internal_error") {
+        setLive((l) => ({ ...l, solution_unlocked: r.solution_unlocked }));
+      } else {
+        setLive((l) => ({ status: r.status, best_score: r.best_score, attempts: l.attempts + 1, solution_unlocked: r.solution_unlocked }));
+      }
       if (filesRef.current === snapshot) {
         dirtyRef.current = false;
         setSave({ kind: "saved", at: r.created_at });
@@ -206,6 +213,7 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
       filesRef.current = starter;
       dirtyRef.current = false;
       setFiles(starter);
+      setSyncKey((k) => k + 1);
       setSave({ kind: "clean", at: null, note: "시작 코드" });
     } catch (e) {
       setError(e instanceof ApiError ? e : new ApiError(0, "unknown", String(e)));
@@ -240,7 +248,7 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
     window.__daEditor = {
       paths: () => filesRef.current.map((f) => f.path),
       getValue: (path) => filesRef.current.find((f) => f.path === path)?.content ?? null,
-      setValue: (path, text) => updateFile(path, text),
+      setValue: (path, text) => updateFile(path, text, true),
       save: () => doSave(),
     };
     return () => {
@@ -253,7 +261,7 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
     setError(null);
   };
   const restoreSubmissionFiles = (d: SubmissionDetail) => {
-    for (const f of d.files) if (editablePaths.has(f.path)) updateFile(f.path, f.content);
+    for (const f of d.files) if (editablePaths.has(f.path)) updateFile(f.path, f.content, true);
   };
 
   // ---------- 화면 ----------
@@ -375,6 +383,7 @@ export function CodeExercise({ ex }: { ex: Exercise }) {
                 onChange={activeReadonly ? undefined : (v) => updateFile(active, v)}
                 onSave={() => void doSave()}
                 onRun={() => void run()}
+                syncKey={syncKey}
               />
             ) : (
               <p className="p-4 text-sm text-muted">편집할 파일이 없다.</p>

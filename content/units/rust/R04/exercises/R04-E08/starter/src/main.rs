@@ -26,7 +26,7 @@ fn to_uppercase_lines(lines: Vec<String>) -> Vec<String> {
     todo!("구현하세요")
 }
 
-/// 단계 3: 각 줄 앞에 "1: ", "2: " 처럼 1부터 시작하는 번호를 붙인다.
+/// 단계 3: 각 줄을 "1: [내용]", "2: [내용]" 처럼 1부터 시작하는 번호를 붙이고 내용을 대괄호로 감싼다.
 fn add_line_numbers(lines: Vec<String>) -> Vec<String> {
     todo!("구현하세요")
 }

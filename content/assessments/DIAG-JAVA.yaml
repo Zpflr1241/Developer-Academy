@@ -18,19 +18,19 @@ questions:
       ```java
       public class Main {
           public static void main(String[] args) {
-              int[] arr = new int[2];
+              int zero = 0;
               System.out.println("start");
-              System.out.println(arr[2]);
+              System.out.println(10 / zero);
           }
       }
       ```
     options:
-      - {id: A, text: "javac가 인덱스 범위를 검사하므로 컴파일 오류가 발생해 아무것도 실행되지 않는다"}
-      - {id: B, text: "컴파일은 성공하고, start를 출력한 뒤 실행 중에 ArrayIndexOutOfBoundsException이 발생한다"}
+      - {id: A, text: "javac가 0으로 나누는 식을 찾아내므로 컴파일 오류가 발생해 아무것도 실행되지 않는다"}
+      - {id: B, text: "컴파일은 성공하고, start를 출력한 뒤 실행 중에 ArithmeticException이 발생한다"}
       - {id: C, text: "컴파일은 성공하지만 예외가 첫 줄 실행 전에 발생해 start도 출력되지 않는다"}
-      - {id: D, text: "컴파일은 성공하고 start 다음 줄에 0을 출력한다"}
+      - {id: D, text: "컴파일은 성공하고 start 다음 줄에 Infinity를 출력한다"}
     answer: [B]
-    explanation: "배열 인덱스 범위는 실행 시점의 값으로 검사되므로 javac는 통과시키고, 실행 중 해당 줄에서 예외가 난다. 그 앞의 println은 이미 실행되어 start가 출력된다. 컴파일 오류는 .class 생성 자체를 막지만 런타임 오류는 프로그램이 실행되고 난 뒤에 일어난다."
+    explanation: "변수 zero의 값은 실행 중에 정해지므로 javac는 타입만 검사하고 통과시키며, 정수를 0으로 나누는 순간 실행 중에 ArithmeticException이 발생한다. 그 앞의 println은 이미 실행되어 start가 출력된다. Infinity는 부동소수점 나눗셈의 결과이고 정수 나눗셈에는 없다. 컴파일 오류는 .class 생성 자체를 막지만 런타임 오류는 프로그램이 실행되고 난 뒤에 일어난다."
   - id: DIAG-JAVA-Q02
     unit: J01
     concept: "public 클래스와 파일 이름"
@@ -80,7 +80,7 @@ questions:
       }
       ```
     answer: ["Main init\nstart\nend", "Main init start end"]
-    explanation: "java 명령은 Main 클래스를 먼저 적재하고 초기화하므로 static 블록이 main보다 먼저 실행된다. 클래스 로딩은 지연되어 Helper는 처음 사용되는 순간에야 적재되는데, 이 실행에서는 조건이 거짓이라 한 번도 사용되지 않아 Helper loaded가 출력되지 않는다."
+    explanation: "java 명령은 main을 호출하기 전에 Main 클래스를 적재하고 초기화하므로 Main의 static 블록이 main보다 먼저 실행된다. static 블록은 클래스 초기화 때 실행되고, 언어 명세(JLS 12.4.1)는 클래스를 처음 능동적으로 사용하는 순간(이 코드에서는 Helper.hi() 호출)에 초기화하도록 정한다. 이 실행에서는 조건이 거짓이라 Helper를 한 번도 사용하지 않으므로 Helper loaded가 출력되지 않는다. 클래스 파일을 읽어 들이는 적재 자체는 JVM 구현이 앞당길 수 있지만 초기화 시점은 명세로 정해져 있어 출력이 달라지지 않는다."
   - id: DIAG-JAVA-Q04
     unit: J02
     concept: "정수 나눗셈과 음수 나머지"
@@ -251,7 +251,7 @@ questions:
     explanation: "같은 내용의 리터럴은 문자열 풀의 한 객체를 공유하므로 a == b는 true다. new로 만든 c와, 컴파일 시점 상수가 아닌 변수 d를 이용해 실행 중에 연결한 e는 별도 객체라서 ==가 false이다. equals만 내용을 비교한다."
   - id: DIAG-JAVA-Q12
     unit: J04
-    concept: "얕은 복사와 2차원 배열"
+    concept: "향상된 for의 반복 변수와 2차원 배열"
     level: 3
     type: text
     prompt: |
@@ -259,13 +259,17 @@ questions:
 
       ```java
       int[][] g = { {1, 2}, {3, 4} };
-      int[][] h = g.clone();
-      h[0][0] = 9;
-      h[1] = new int[] {7, 7};
-      System.out.println(g[0][0] + " " + g[1][0]);
+      for (int[] row : g) {
+          row[0] = 0;
+          row = new int[] {9, 9};
+      }
+      for (int v : g[1]) {
+          v = 5;
+      }
+      System.out.println(java.util.Arrays.deepToString(g));
       ```
-    answer: ["9 3"]
-    explanation: "2차원 배열은 배열의 배열이고, clone은 바깥 배열만 새로 만드는 얕은 복사다. 그래서 g와 h는 같은 행 배열 객체를 공유하며 h[0][0] = 9가 g에도 보인다. 반면 `h[1] = ...`은 h의 바깥 배열 칸만 바꾸므로 g[1]은 그대로 {3, 4}이다."
+    answer: ["[[0, 2], [0, 4]]"]
+    explanation: "향상된 for의 반복 변수는 원소의 복사본이다. 2차원 배열의 원소는 행 배열을 가리키는 참조이므로 row에는 참조 값이 복사되고, row[0] = 0은 그 참조가 가리키는 실제 행을 바꾼다. 그러나 row = new int[]{9, 9}는 복사본 변수 row만 새 배열을 가리키게 할 뿐 g의 칸은 바꾸지 못한다. 두 번째 반복의 v는 int 값의 복사본이어서 v = 5는 배열에 아무 영향이 없다."
   - id: DIAG-JAVA-Q13
     unit: J05
     concept: "값에 의한 전달"
@@ -459,32 +463,27 @@ questions:
     level: 2
     type: single
     prompt: |
-      main 메서드 안에서 다음 코드를 실행한다. 출력은? (객체 해시코드는 서로 다르다고 가정한다)
+      다음 클래스에 대한 설명으로 옳은 것은?
 
       ```java
       class P {
-          int x;
+          final int x;
           P(int x) { this.x = x; }
 
           @Override
           public boolean equals(Object o) {
               return o instanceof P p && p.x == x;
           }
+          // hashCode는 재정의하지 않았다
       }
-
-      // main 안에서
-      Set<P> s = new HashSet<>();
-      s.add(new P(1));
-      s.add(new P(1));
-      System.out.println(s.size() + " " + new P(1).equals(new P(1)));
       ```
     options:
-      - {id: A, text: "1 true"}
-      - {id: B, text: "2 true"}
-      - {id: C, text: "2 false"}
-      - {id: D, text: "1 false"}
+      - {id: A, text: "Object.hashCode가 재정의된 equals를 참고해 값을 만들므로 new P(1)과 new P(1)의 hashCode는 항상 같다"}
+      - {id: B, text: "new P(1).equals(new P(1))은 true인데 두 객체의 hashCode가 같다는 보장이 없으므로 Object의 계약을 어긴다"}
+      - {id: C, text: "hashCode를 재정의하지 않으면 재정의한 equals도 쓰이지 않으므로 new P(1).equals(new P(1))은 false다"}
+      - {id: D, text: "equals를 재정의한 클래스가 hashCode를 재정의하지 않으면 javac가 컴파일 오류로 거부한다"}
     answer: [B]
-    explanation: "equals만 재정의하고 hashCode를 재정의하지 않으면 Object의 해시코드가 쓰여 같은 값의 두 객체도 서로 다른 해시를 갖는다. HashSet은 해시로 버킷을 찾은 뒤에야 equals를 호출하므로 두 객체를 같은 원소로 알아보지 못해 크기가 2가 된다. equals 자체는 정의한 대로 true를 돌려준다."
+    explanation: "Object의 계약은 equals가 true인 두 객체가 반드시 같은 hashCode를 돌려줄 것을 요구한다. 이 클래스의 equals는 x가 같으면 true지만 hashCode는 Object의 구현을 그대로 쓰며, 그 구현은 equals를 보지 않으므로 서로 다른 두 객체에 같은 값을 준다는 보장이 없다. 따라서 계약 위반이고, 해시 기반 컬렉션에서 같은 값의 객체를 찾지 못하는 결함으로 이어진다. 재정의한 equals는 정상적으로 호출되어 true를 돌려주며, 계약 위반을 컴파일러가 검사하지는 않는다."
   - id: DIAG-JAVA-Q21
     unit: J07
     concept: "오버로딩과 재정의의 결합"
@@ -695,26 +694,26 @@ questions:
       main 메서드 안에서 다음 코드를 실행한다. 결과는?
 
       ```java
-      List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4));
-      for (Integer x : l) {
-          if (x == 3) l.remove(x);
+      List<Integer> l = new ArrayList<>(List.of(2, 4, 5, 6));
+      for (int i = 0; i < l.size(); i++) {
+          if (l.get(i) % 2 == 0) l.remove(i);
       }
       System.out.println(l);
       ```
     options:
-      - {id: A, text: "ConcurrentModificationException이 발생한다"}
-      - {id: B, text: "예외 없이 [1, 2, 4]를 출력한다"}
-      - {id: C, text: "[1, 2, 3]을 출력한다"}
-      - {id: D, text: "[1, 2, 3, 4]를 그대로 출력한다"}
+      - {id: A, text: "짝수가 모두 지워져 [5]를 출력한다"}
+      - {id: B, text: "[4, 5]를 출력한다"}
+      - {id: C, text: "순회 중에 목록을 바꾸었으므로 ConcurrentModificationException이 발생한다"}
+      - {id: D, text: "[4, 5, 6]을 출력한다"}
     answer: [B]
-    explanation: "향상된 for는 Iterator를 쓰고, hasNext()는 modCount가 아니라 커서가 크기에 도달했는지만 확인한다. 3을 지운 시점에 커서가 3, 크기가 3이 되어 hasNext()가 false가 되므로 fail-fast 검사(next 안에서 수행)에 도달하기 전에 반복이 끝난다. 끝에서 두 번째 원소를 지울 때만 일어나는 우연이며 일반적으로는 예외가 난다."
+    explanation: "l.remove(i)는 int 인자이므로 remove(int index)가 선택되고, List 명세대로 뒤의 원소를 한 칸씩 앞으로 당긴다. i = 0에서 2를 지우면 4가 인덱스 0으로 오지만 i가 1로 증가해 4를 건너뛴다. i = 1의 5는 홀수이고, i = 2의 6을 지운 뒤 크기가 2가 되어 반복이 끝나므로 [4, 5]다. 인덱스 반복은 Iterator를 쓰지 않으므로 ConcurrentModificationException과 무관하다. 순회 중 삭제는 Iterator.remove를 쓰거나 인덱스를 뒤에서부터 줄여 가며 처리한다."
   - id: DIAG-JAVA-Q30
     unit: J10
     concept: "가변 키와 해시 조회"
     level: 3
-    type: text
+    type: single
     prompt: |
-      main 메서드 안에서 다음 코드를 실행한다. 출력되는 한 줄을 쓰시오.
+      main 메서드 안에서 다음 코드를 실행한다. 마지막 줄 이후의 맵 `m`에 대한 설명으로 옳은 것은?
 
       ```java
       class K {
@@ -729,10 +728,14 @@ questions:
       K k = new K(1);
       m.put(k, "a");
       k.v = 2;
-      System.out.println(m.get(k) + " " + m.get(new K(1)) + " " + m.get(new K(2)) + " " + m.size());
       ```
-    answer: ["null null null 1"]
-    explanation: "항목은 키의 해시 1에 해당하는 버킷에 들어갔지만 키 객체의 v를 2로 바꾸어 이제 해시가 2다. k로 조회하면 해시 2의 버킷을 찾으므로 비어 있고, new K(1)은 해시 1의 버킷에서 저장된 키(v=2)와 equals가 false이며, new K(2)는 해시 2의 버킷에 항목이 없다. 항목은 맵에 남아 크기는 1이지만 어떤 키로도 찾을 수 없다."
+    options:
+      - {id: A, text: "m.get(k)는 맵에 넣었던 바로 그 객체로 조회하므로 명세상 항상 \"a\"를 돌려준다"}
+      - {id: B, text: "k.v = 2가 실행되는 순간 HashMap이 변경을 감지해 항목을 해시 2에 맞는 버킷으로 옮긴다"}
+      - {id: C, text: "키로 쓰는 동안 equals와 hashCode에 쓰이는 필드를 바꿨으므로 Map 명세는 이후 동작을 정하지 않는다"}
+      - {id: D, text: "equals와 hashCode가 같은 필드를 쓰므로 계약이 지켜져 m.get(new K(2))가 \"a\"를 돌려준다"}
+    answer: [C]
+    explanation: "Map 명세는 키로 쓰이는 동안 equals 비교에 영향을 주도록 키 객체의 값을 바꾸면 맵의 동작을 정하지 않는다고 밝힌다. HashMap은 넣을 때 계산한 해시로 항목의 위치를 정해 두고 키의 변경을 감지하지 않으므로, OpenJDK 구현에서는 항목이 해시 1의 위치에 남아 k, new K(1), new K(2) 어느 것으로 조회해도 null이 나온다. 이 결과에 기대지 말고, 해시 기반 컬렉션의 키는 불변 객체로 만든다. equals와 hashCode가 서로 일관된 것만으로는 충분하지 않고, 키로 쓰는 동안 그 값이 바뀌지 않아야 한다."
   - id: DIAG-JAVA-Q31
     unit: J11
     concept: "Deque의 방향"
@@ -767,7 +770,7 @@ questions:
     explanation: "루트 5의 왼쪽 서브트리는 3(왼쪽 1, 오른쪽 4), 오른쪽 서브트리는 8(왼쪽 7, 오른쪽 9)이다. 후위 순회는 각 서브트리를 왼쪽, 오른쪽 순으로 먼저 끝낸 뒤 자신을 방문하므로 1 4 3, 7 9 8, 5가 이어진다. 5 3 1 4 8 7 9는 전위, 1 3 4 5 7 8 9는 중위 순회다."
   - id: DIAG-JAVA-Q33
     unit: J11
-    concept: "PriorityQueue의 내부 배열"
+    concept: "PriorityQueue가 보장하는 순서"
     level: 3
     type: single
     prompt: |
@@ -776,15 +779,22 @@ questions:
       ```java
       PriorityQueue<Integer> pq = new PriorityQueue<>();
       for (int x : new int[] {5, 3, 8, 1}) pq.add(x);
-      System.out.println(pq.peek() + " " + pq);
+      int first = pq.poll();
+      pq.add(2);
+      StringBuilder out = new StringBuilder();
+      out.append(first);
+      while (!pq.isEmpty()) {
+          out.append(' ').append(pq.poll());
+      }
+      System.out.println(out);
       ```
     options:
-      - {id: A, text: "1 [1, 3, 5, 8]"}
-      - {id: B, text: "1 [1, 3, 8, 5]"}
-      - {id: C, text: "5 [5, 3, 8, 1]"}
-      - {id: D, text: "1 [5, 3, 8, 1]"}
-    answer: [B]
-    explanation: "PriorityQueue는 정렬된 목록이 아니라 배열로 표현한 이진 힙이고 peek는 루트(최솟값)만 보장한다. 5, 3, 8을 넣으면 [3, 5, 8]이고, 1을 인덱스 3에 넣은 뒤 부모 5, 다시 부모 3과 교환하는 sift-up으로 [1, 3, 8, 5]가 된다. toString은 이 배열을 그대로 순회하므로 정렬 순서가 아니다."
+      - {id: A, text: "1 2 3 5 8"}
+      - {id: B, text: "1 3 5 8 2"}
+      - {id: C, text: "5 3 8 1 2"}
+      - {id: D, text: "1 3 8 5 2"}
+    answer: [A]
+    explanation: "PriorityQueue의 poll은 넣은 순서와 관계없이 그 시점의 최솟값(자연 순서의 머리)을 꺼낸다고 명세가 보장한다. 첫 poll은 1이고, 뒤에 넣은 2도 남은 3, 5, 8보다 작으므로 다음 poll에서 바로 나온다. 나중에 넣은 값이 맨 뒤에 나오는 FIFO도 아니고, 내부 힙 배열의 순서(OpenJDK에서 [1, 3, 8, 5])를 따라 나오는 것도 아니다. 반대로 순회나 toString은 순서를 보장하지 않으므로 정렬된 결과가 필요하면 poll을 반복한다."
   - id: DIAG-JAVA-Q34
     unit: J12
     concept: "이분 탐색 중간값 오버플로"
@@ -815,7 +825,12 @@ questions:
 
       ```java
       String[] w = {"bb", "a", "cc", "d", "aa"};
-      Arrays.sort(w, Comparator.comparingInt(String::length));
+      Arrays.sort(w, new Comparator<String>() {
+          @Override
+          public int compare(String x, String y) {
+              return Integer.compare(x.length(), y.length());   // 길이만 비교한다
+          }
+      });
       System.out.println(Arrays.toString(w));
       ```
     options:

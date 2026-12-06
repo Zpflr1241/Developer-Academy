@@ -23,6 +23,16 @@ export function HealthPanel({ compact }: { compact?: boolean }) {
           현재 실행 모드({r.mode ?? "알 수 없음"})는 컨테이너 격리를 쓰지 않는다. 신뢰할 수 있는 코드만 실행한다.
         </Notice>
       ) : null}
+      {r.error ? (
+        <Notice tone="warning" title="실행 환경 오류">
+          {r.error}
+        </Notice>
+      ) : null}
+      {r.warning ? (
+        <Notice tone="warning" title="실행 환경 경고">
+          {r.warning}
+        </Notice>
+      ) : null}
       {data.content.load_errors > 0 ? (
         <Notice tone="warning" title={`콘텐츠 불러오기 오류 ${data.content.load_errors}건`}>
           일부 콘텐츠를 읽지 못했다. 서버 로그를 확인한다.
@@ -35,6 +45,7 @@ export function HealthPanel({ compact }: { compact?: boolean }) {
             <span key="r" className="inline-flex flex-wrap items-center gap-1.5">
               <Badge tone={r.available ? "success" : "warning"}>{r.available ? "사용 가능" : "사용 불가"}</Badge>
               <span className="text-muted">{r.mode ?? "-"}</span>
+              {r.docker ? <span className="text-xs text-subtle">Docker {r.docker}</span> : null}
               {r.isolated ? <Badge tone="neutral">격리됨</Badge> : null}
             </span>,
           ],

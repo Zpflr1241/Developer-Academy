@@ -8,7 +8,7 @@
 2. `interleave(a, b)`: `a[0], b[0], a[1], b[1], ...` 순서로 번갈아 합친 벡터를 돌려준다. 한쪽이 먼저 끝나면 다른 쪽의 남은 원소를 순서대로 뒤에 이어 붙인다. 한쪽이 비어 있으면 다른 쪽이 그대로 나온다.
 3. `flatten_groups(groups)`: `Vec<Vec<String>>`을 앞 그룹부터 차례로 이어 붙인 하나의 벡터로 돌려준다. 그룹 안의 순서와 그룹 사이의 순서를 유지하고 빈 그룹은 건너뛴다.
 4. 세 함수 모두 문자열을 복제하지 않는다. 다음은 **정적 검사로 금지**된다: `.clone`(`.cloned()` 포함), `.to_owned(`, `.to_string(`, `.to_vec(`, `String::from`, `format!`, `.into()`.
-5. 복사본을 다른 방법(새 `String`을 만들어 내용을 옮겨 적기 등)으로 만드는 우회도 안 된다. 평가 테스트는 결과의 각 문자열이 입력과 같은 힙 버퍼를 쓰는지 확인한다.
+5. 복사본을 다른 방법(새 `String`을 만들어 내용을 옮겨 적기 등)으로 만드는 우회도 안 된다. 평가 테스트는 결과의 각 문자열이 입력과 같은 힙 버퍼를 쓰는지 확인한다([R04-L03](lesson:R04-L03) 예제처럼 `as_ptr()`로 얻은 힙 버퍼 시작 주소를 호출 전후에 비교한다. 이동은 주소를 바꾸지 않고, 복제는 새 버퍼를 만들어 주소가 달라진다).
 6. 함수 시그니처는 바꾸지 않는다. `mut` 키워드를 매개변수 앞에 붙이는 것은 시그니처 변경으로 보지 않는다.
 
 ## 구현할 API
@@ -19,7 +19,7 @@ pub fn interleave(a: Vec<String>, b: Vec<String>) -> Vec<String>
 pub fn flatten_groups(groups: Vec<Vec<String>>) -> Vec<String>
 ```
 
-사용할 수 있는 `Vec` 메서드: `new`, `push`, `len`, `is_empty`, `remove`, `swap_remove`, `insert`. `for x in v`는 원소를 하나씩 소유권째 꺼낸다. 참조(`&`)와 Option 처리는 이후 단원에서 배우므로 필요하지 않다.
+이 문제에 필요한 `Vec` 메서드는 `new`, `push`, `len`, `is_empty`, `remove`, `swap_remove`, `insert` 정도다. 그 밖의 메서드도 4번의 금지 목록에 없으면 써도 된다. `for x in v`는 원소를 하나씩 소유권째 꺼낸다. 참조(`&`)와 Option 처리는 이후 단원에서 배우므로 필요하지 않다.
 
 ## 예시
 

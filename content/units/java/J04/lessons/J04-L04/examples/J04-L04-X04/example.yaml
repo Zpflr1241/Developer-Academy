@@ -10,7 +10,8 @@ expected:
     charAt(0)     : 55357
     high surrogate: true
     codePointAt(0): 128512
-    reverse 길이  : 2
+    reverse 보존  : true
+    charAt 뒤집기 : false
     hangul length : 2
     'A' + 1       : 66
     (char)('A'+1) : B

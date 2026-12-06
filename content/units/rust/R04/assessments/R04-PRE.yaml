@@ -35,10 +35,10 @@ questions:
       Rust의 소유권 규칙에 대한 설명으로 올바른 것은?
     options:
       - {id: A, text: "하나의 값은 동시에 여러 변수가 소유할 수 있다"}
-      - {id: B, text: "소유자인 변수가 스코프를 벗어나면 값이 drop되어 자원이 해제된다"}
-      - {id: C, text: "힙에 할당된 값은 스코프를 벗어나도 가비지 컬렉터가 나중에 회수한다"}
-      - {id: D, text: "값은 처음 만들어진 변수만 평생 소유한다"}
-    answer: [B]
+      - {id: B, text: "힙에 할당된 값은 스코프를 벗어나도 가비지 컬렉터가 나중에 회수한다"}
+      - {id: C, text: "값은 처음 만들어진 변수만 평생 소유한다"}
+      - {id: D, text: "소유자인 변수가 스코프를 벗어나면 값이 drop되어 자원이 해제된다"}
+    answer: [D]
     explanation: 값에는 한 시점에 소유자가 하나뿐이고, 소유자가 스코프를 벗어나면 값이 drop된다. 소유권은 이동(Move)으로 다른 변수나 함수에 넘어갈 수 있으므로 처음 변수가 평생 소유하지 않는다. Rust에는 가비지 컬렉터가 없고 해제 시점이 컴파일 시점에 정해진다.
   - id: R04-PRE-Q03
     unit: R04
@@ -73,11 +73,11 @@ questions:
     prompt: |
       다음 중 **모든 타입이 Copy**인 묶음은?
     options:
-      - {id: A, text: "i32, f64, char, (u8, bool)"}
-      - {id: B, text: "i32, String, bool"}
-      - {id: C, text: "(i32, String), char"}
+      - {id: A, text: "i32, String, bool"}
+      - {id: B, text: "(i32, String), char"}
+      - {id: C, text: "i32, f64, char, (u8, bool)"}
       - {id: D, text: "Vec<u8>, bool"}
-    answer: [A]
+    answer: [C]
     explanation: 스택에만 데이터가 있고 소유한 힙 자원이 없는 기본 타입과, 그런 타입만으로 이루어진 튜플은 Copy다. String과 Vec<u8>은 힙 버퍼를 소유하므로 Copy가 아니고, String이 들어 있는 튜플(i32, String)도 Copy가 아니다.
   - id: R04-PRE-Q05
     unit: R04
@@ -99,11 +99,11 @@ questions:
       }
       ```
     options:
-      - {id: A, text: "컴파일되고 2가 두 번 출력된다"}
-      - {id: B, text: "E0382 컴파일 오류. archive 호출로 list의 소유권이 넘어가 이후 list를 쓸 수 없다"}
+      - {id: A, text: "E0382 컴파일 오류. archive 호출로 list의 소유권이 넘어가 이후 list를 쓸 수 없다"}
+      - {id: B, text: "컴파일되고 2가 두 번 출력된다"}
       - {id: C, text: "벡터는 힙에 있으므로 스택 값만 복사되어 list를 계속 쓸 수 있다"}
       - {id: D, text: "컴파일되지만 두 번째 출력에서 패닉이 발생한다"}
-    answer: [B]
+    answer: [A]
     explanation: 함수에 Vec을 값으로 넘기면 소유권이 이동하고 호출한 쪽의 list는 무효가 된다. 이후 list.len()은 이동된 값을 쓰는 것이라 컴파일러가 E0382로 막는다. 런타임까지 가지 않으며, 계속 쓰려면 함수가 소유권을 반환하도록 설계하거나(R04) 빌림(R05)을 써야 한다.
   - id: R04-PRE-Q06
     unit: R04

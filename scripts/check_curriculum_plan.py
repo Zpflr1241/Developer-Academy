@@ -293,7 +293,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--track", choices=["java", "rust"], help="한 트랙만 검사 (전체 합계·DAG·program 검사는 생략)")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--content-dir", help="content 디렉터리 (기본: 저장소의 content/). 검증기 자체를 시험할 때 쓴다")
     args = ap.parse_args()
+    if args.content_dir:
+        global CURR, SCHEMAS
+        CURR = Path(args.content_dir).resolve() / "curriculum"
+        SCHEMAS = Path(args.content_dir).resolve() / "schemas"
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     result = run([args.track] if args.track else ["java", "rust"])

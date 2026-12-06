@@ -1,6 +1,7 @@
 "use client";
 
 import Editor, { loader, type OnMount } from "@monaco-editor/react";
+import type { editor as MonacoEditorNs } from "monaco-editor";
 import { useEffect, useRef } from "react";
 import { usePrefersDark } from "@/lib/hooks";
 import { Loading } from "./ui";
@@ -29,19 +30,36 @@ export type CodeEditorProps = {
   onSave?: () => void;
   onRun?: () => void;
   height?: string;
+  /** 바깥에서 내용을 바꿨을 때(되돌리기, 제출 코드 불러오기, 테스트 훅) 증가시킨다. 이때만 value를 편집기에 반영한다. */
+  syncKey?: number;
 };
 
 /** Monaco 편집기. Ctrl+S(저장), Ctrl+Enter(실행) 단축키를 편집기 안에서도 처리한다. */
-export default function CodeEditor({ modelPath, filePath, value, readOnly, onChange, onSave, onRun, height = "100%" }: CodeEditorProps) {
+export default function CodeEditor({ modelPath, filePath, value, readOnly, onChange, onSave, onRun, height = "100%", syncKey = 0 }: CodeEditorProps) {
   const dark = usePrefersDark();
   const saveRef = useRef(onSave);
   const runRef = useRef(onRun);
+  const valueRef = useRef(value);
+  const editorRef = useRef<MonacoEditorNs.IStandaloneCodeEditor | null>(null);
   useEffect(() => {
     saveRef.current = onSave;
     runRef.current = onRun;
-  }, [onSave, onRun]);
+    valueRef.current = value;
+  }, [onSave, onRun, value]);
+
+  // 편집기는 비제어(defaultValue)로 쓴다. value를 매 입력마다 되먹이면 빠른 입력 중 늦게 도착한 값이
+  // 모델을 덮어써 글자가 사라진다. 바깥에서 바꾼 경우(syncKey 증가)와 파일 전환 때만 모델과 맞춘다.
+  useEffect(() => {
+    const model = editorRef.current?.getModel();
+    if (!model) return;
+    const next = valueRef.current;
+    if (model.getValue() !== next) {
+      model.pushEditOperations([], [{ range: model.getFullModelRange(), text: next }], () => null);
+    }
+  }, [syncKey, modelPath]);
 
   const onMount: OnMount = (editor, monaco) => {
+    editorRef.current = editor;
     editor.addAction({
       id: "devacademy.save",
       label: "저장",
@@ -61,7 +79,7 @@ export default function CodeEditor({ modelPath, filePath, value, readOnly, onCha
       height={height}
       path={modelPath}
       language={monacoLanguage(filePath)}
-      value={value}
+      defaultValue={value}
       theme={dark ? "vs-dark" : "vs"}
       onChange={(v) => onChange?.(v ?? "")}
       onMount={onMount}

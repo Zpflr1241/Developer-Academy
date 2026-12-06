@@ -28,5 +28,6 @@ mutants:
   - {id: M1, path: mutants/M1, description: "번호 붙이기를 가장 먼저 실행해 빈 줄에도 번호가 붙고 번호가 밀린다"}
   - {id: M2, path: mutants/M2, description: "공백만 있는 줄을 지우기 전에 비어 있는지 검사해 공백 줄이 남는다"}
   - {id: M3, path: mutants/M3, description: "줄 번호를 0부터 붙인다"}
+  - {id: M4, path: mutants/M4, description: "앞쪽 공백만 지우고(trim_start) 줄 끝 공백을 남긴다"}
 version: 1.0.0
 status: published

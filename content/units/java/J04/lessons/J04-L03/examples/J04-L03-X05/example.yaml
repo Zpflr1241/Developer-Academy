@@ -1,0 +1,12 @@
+id: J04-L03-X05
+title: 누적 합 배열로 구간 합을 뺄셈 한 번에 구한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    prefix = [0, 3, 2, 6, 7, 12, 21, 23, 29]
+    a[2..5] = 19 (직접 합 19)
+    a[0..0] = 3
+    a[0..7] = 29
+    int 누적 = -1294967296, long 누적 = 3000000000

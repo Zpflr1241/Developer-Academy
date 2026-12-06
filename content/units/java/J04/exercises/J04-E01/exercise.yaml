@@ -12,7 +12,7 @@ objectives:
   - Arrays.copyOf와 clone으로 만든 배열이 원본과 독립적임을 예측한다
 prerequisites: [J04-L01, J04-L02]
 related_lessons: [J04-L01, J04-L02]
-grading: {mode: quiz, pass_score: 100}
+grading: {mode: quiz, pass_score: 80}
 environment: {runtime: none}
 files: {editable: []}
 starter: {state: none}

@@ -131,6 +131,16 @@ export function GradeResultView({ result, passScore }: { result: GradeResult; pa
           testId="compile-output"
         />
       ) : null}
+      {!result.compile.ok && result.compile.stage === "tests" ? (
+        <p className="text-sm text-warning" data-testid="compile-stage-tests">
+          제출 코드는 컴파일되지만 테스트가 요구하는 이름·시그니처와 맞지 않는다. 문제 명세의 클래스·메서드(함수) 이름, 매개변수와 반환 타입을 확인한다.
+        </p>
+      ) : null}
+      {result.status === "internal_error" ? (
+        <p className="text-sm text-warning" data-testid="internal-error-hint">
+          실행 환경 오류로 채점하지 못했다. 이 결과는 진도와 점수에 반영되지 않는다. 잠시 뒤 다시 시도한다.
+        </p>
+      ) : null}
       {result.tests.length ? (
         <div>
           <div className="mb-1 text-xs font-medium text-muted">
