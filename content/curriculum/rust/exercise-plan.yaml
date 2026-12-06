@@ -1,0 +1,135 @@
+track: rust
+exercises:
+# ── R04 스택, 힙, 소유권, Move, Copy (대표 단원, 제작 완료 대상) ──
+- id: R04-E01
+  unit: R04
+  title: 스택과 힙에 놓이는 값 구분하기
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 주어진 값이 스택과 힙 중 어디에 놓이는지 판별하고 String과 Vec의 (포인터, 길이, 용량) 구조를 설명한다
+  concepts: [스택, 힙, String 구조, Vec 구조]
+  lesson: R04-L01
+- id: R04-E02
+  unit: R04
+  title: Move 이후 사용 가능 여부 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 대입과 함수 호출 이후 어떤 변수가 유효한지 판단해 컴파일 여부와 출력 결과를 예측한다
+  concepts: [Move, E0382, 소유권 규칙]
+  lesson: R04-L03
+- id: R04-E03
+  unit: R04
+  title: 소유권을 받고 돌려주는 함수 구현
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: String과 Vec의 소유권을 인자로 받아 변환한 뒤 반환하는 함수를 구현한다
+  concepts: [소유권 이동, 반환, String, Vec]
+  lesson: R04-L03
+- id: R04-E04
+  unit: R04
+  title: 이동된 값 사용 오류 수정
+  type: debugging
+  level: 1
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 20
+  objective: E0382 오류 메시지에서 이동 지점과 사용 지점을 찾아 함수 설계를 바꾸거나 필요한 곳에만 복제해 수정한다
+  concepts: [E0382, Move, clone]
+  lesson: R04-L03
+- id: R04-E05
+  unit: R04
+  title: 튜플로 소유권과 계산 결과 함께 반환하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: 컬렉션의 소유권을 호출자에게 되돌려 주면서 계산 결과를 함께 반환하는 함수를 구현하고 Copy 타입 인자와의 차이를 활용한다
+  concepts: [튜플 반환, Copy 타입, 소유권 반환]
+  lesson: R04-L05
+- id: R04-E06
+  unit: R04
+  title: Copy 여부와 Drop 순서 예측
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 타입이 Copy인지 판별하고 스코프 종료와 이동에 따른 drop 호출 순서를 예측한다
+  concepts: [Copy, Clone, Drop 순서, 스코프]
+  lesson: R04-L04
+- id: R04-E07
+  unit: R04
+  title: 반복문과 인덱스 접근의 이동 오류 수정
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 30
+  objective: for 반복이 컬렉션을 소비하는 문제와 인덱스로 원소를 꺼내려는 E0507 오류를 원인에 맞는 방법으로 수정한다
+  concepts: [E0382, E0507, into_iter, 컬렉션 소비]
+  lesson: R04-L06
+- id: R04-E08
+  unit: R04
+  title: 소유권이 흐르는 텍스트 변환 파이프라인
+  type: implementation
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 40
+  objective: 각 단계가 줄 목록의 소유권을 받아 변환해 넘기는 파이프라인을 구성해 표준 입력을 가공한다
+  concepts: [소유권 흐름, Vec<String>, 표준 입출력]
+  lesson: R04-L05
+- id: R04-E09
+  unit: R04
+  title: 벡터 분할 함수의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: partial
+  estimated_minutes: 40
+  objective: 소유권을 받아 두 벡터로 나누어 반환하는 함수의 명세에서 경계 입력을 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [경계값, cargo test, 변이 검출]
+  lesson: R04-L05
+- id: R04-E10
+  unit: R04
+  title: 복제 없이 문자열 벡터 재배치하기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 45
+  objective: clone을 사용하지 않고 원소의 소유권을 옮기는 방식으로 벡터를 분할하고 교차 병합한다
+  concepts: [원소 이동, into_iter, 복제 회피]
+  lesson: R04-L06
+- id: R04-E11
+  unit: R04
+  title: 부분 이동과 조건부 이동 오류 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 40
+  objective: 튜플과 구조체 필드의 부분 이동, 분기와 반복문 안에서의 조건부 이동으로 생긴 오류를 소유권 흐름을 다시 설계해 수정한다
+  concepts: [부분 이동, 조건부 이동, E0382]
+  lesson: R04-L06
+- id: R04-E12
+  unit: R04
+  title: 불필요한 clone 제거 리팩터링
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 50
+  objective: 동작은 하지만 clone으로 오류를 덮은 코드를 소유권 흐름을 분석해 복제 없이 동작하도록 재구성한다
+  concepts: [clone 비용, 소유권 설계, 리팩터링]
+  lesson: R04-L04

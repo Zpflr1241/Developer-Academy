@@ -1,0 +1,9 @@
+id: J99-L01-X01
+title: 배열 대입은 참조를 복사한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    [9, 2, 3]
+    한글 출력

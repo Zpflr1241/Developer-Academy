@@ -1,0 +1,10 @@
+id: R99-L01-X01
+title: Move 이후에는 새 소유자만 유효하다
+language: rust
+kind: runnable
+files: [main.rs]
+stdin: "입력 한 줄\n"
+expected:
+  stdout: |
+    hello
+    입력 한 줄

@@ -1,0 +1,17 @@
+id: J99-E04
+title: 채점기 검증용 퀴즈
+language: java
+unit: J99
+type: concept
+level: 1
+estimated_minutes: 5
+objectives: [채점기의 quiz 경로를 검증한다]
+prerequisites: []
+related_lessons: [J99-L01]
+grading: {mode: quiz, pass_score: 100}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

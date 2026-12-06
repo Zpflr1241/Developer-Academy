@@ -1,0 +1,23 @@
+id: R99-E01
+title: 채점기 검증용 Rust 단위 테스트
+language: rust
+unit: R99
+type: debugging
+level: 1
+estimated_minutes: 5
+objectives: [채점기의 Rust unit_test 경로와 의도적 컴파일 오류 시작 코드를 검증한다]
+prerequisites: []
+related_lessons: [R99-L01]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-clone, type: forbid_regex, pattern: "\\.clone\\(\\)", description: "clone을 사용하지 않는다"}
+environment: {runtime: rust1.96}
+files: {editable: [src/lib.rs]}
+starter: {state: compile_error, expected_errors: [E0382]}
+tests: {public: tests/public, hidden: tests/hidden}
+mutants:
+  - {id: M1, path: mutants/M1, description: "소문자로 바꾼다"}
+  - {id: M2, path: mutants/M2, description: "길이를 붙이지 않는다"}
+version: 1.0.0
+status: published

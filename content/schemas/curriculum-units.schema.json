@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "curriculum-units.schema.json",
+  "title": "트랙별 교육과정 단원 계획 (content/curriculum/<track>/units.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["track", "title", "description", "units"],
+  "properties": {
+    "track": { "enum": ["java", "rust"] },
+    "title": { "type": "string" },
+    "description": { "type": "string", "minLength": 20 },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "title", "summary", "objectives", "prerequisites", "weeks", "exercise_count", "allocation", "lessons", "planned_examples"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[JR][0-9]{2}$" },
+          "order": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string", "minLength": 2 },
+          "summary": { "type": "string", "minLength": 20 },
+          "objectives": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 5 } },
+          "prerequisites": {
+            "description": "선수 단원 ID (다른 트랙 포함 가능)",
+            "type": "array", "items": { "type": "string", "pattern": "^[JR][0-9]{2}$" }, "uniqueItems": true
+          },
+          "weeks": { "description": "26주 기준 권장 학습 주차", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1, "maximum": 26 } },
+          "exercise_count": { "type": "integer", "minimum": 1 },
+          "allocation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["types", "levels"],
+            "properties": {
+              "types": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["implementation", "concept", "debugging", "algorithm", "review", "testing"],
+                "properties": {
+                  "implementation": { "type": "integer", "minimum": 0 },
+                  "concept": { "type": "integer", "minimum": 0 },
+                  "debugging": { "type": "integer", "minimum": 0 },
+                  "algorithm": { "type": "integer", "minimum": 0 },
+                  "review": { "type": "integer", "minimum": 0 },
+                  "testing": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "levels": {
+                "description": "난이도 Lv.1~Lv.5 문제 수 (순서대로 5개)",
+                "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "lessons": {
+            "type": "array", "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title", "summary"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[JR][0-9]{2}-L[0-9]{2}$" },
+                "title": { "type": "string", "minLength": 2 },
+                "summary": { "type": "string", "minLength": 10 }
+              }
+            }
+          },
+          "planned_examples": { "description": "이 단원에서 제작할 실행 가능한 예제 수 목표", "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

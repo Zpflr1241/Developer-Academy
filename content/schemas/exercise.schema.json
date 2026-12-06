@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exercise.schema.json",
+  "title": "정규 실습 문제 메타데이터 (exercise.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "title", "language", "unit", "type", "level", "estimated_minutes",
+    "objectives", "prerequisites", "related_lessons", "grading", "environment",
+    "files", "starter", "tests", "version", "status"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[JR][0-9]{2}-E[0-9]{2}$" },
+    "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "language": { "enum": ["java", "rust"] },
+    "unit": { "type": "string", "pattern": "^[JR][0-9]{2}$" },
+    "type": {
+      "description": "주 유형. MASTER_SPEC 9장의 6개 유형 중 하나",
+      "enum": ["implementation", "concept", "debugging", "algorithm", "review", "testing"]
+    },
+    "tags": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "estimated_minutes": { "type": "integer", "minimum": 5, "maximum": 240 },
+    "objectives": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 5 } },
+    "prerequisites": {
+      "description": "선수 학습 ID (단원, 강의, 문제)",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[JR][0-9]{2}(-[LE][0-9]{2})?$" },
+      "uniqueItems": true
+    },
+    "related_lessons": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "pattern": "^[JR][0-9]{2}-L[0-9]{2}$" },
+      "uniqueItems": true
+    },
+    "grading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": {
+        "mode": { "enum": ["stdio", "unit_test", "test_quality", "quiz", "rubric"] },
+        "compare": { "description": "stdio 비교 방식", "enum": ["lines", "tokens"] },
+        "pass_score": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "min_killed": { "description": "test_quality: 통과에 필요한 최소 변이 검출 수 (기본: 전체)", "type": "integer", "minimum": 1 },
+        "static_checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "description", "type", "pattern"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "description": { "type": "string", "minLength": 5 },
+              "type": { "enum": ["forbid_regex", "require_regex", "max_count"] },
+              "pattern": { "type": "string", "minLength": 1 },
+              "max": { "type": "integer", "minimum": 0 },
+              "files": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "rubric": {
+          "description": "객관적 체크리스트 / 수동 평가 루브릭 (자가 점검)",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "description"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+              "description": { "type": "string", "minLength": 5 }
+            }
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtime"],
+      "properties": {
+        "runtime": { "enum": ["java17", "rust1.96", "none"] },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "compile_timeout_s": { "type": "integer", "minimum": 5, "maximum": 300 },
+            "run_timeout_s": { "type": "integer", "minimum": 1, "maximum": 120 },
+            "memory_mb": { "type": "integer", "minimum": 64, "maximum": 2048 }
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["editable"],
+      "properties": {
+        "editable": { "description": "학습자가 편집·제출하는 파일 경로", "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "readonly": { "description": "제공되지만 제출 시 원본으로 고정되는 파일", "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "starter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state"],
+      "properties": {
+        "state": {
+          "description": "시작 코드 상태. incomplete=컴파일되나 미완성, compile_error=의도적 컴파일 오류, buggy=컴파일되나 결함 포함, passing=동작은 하나 품질 개선 대상, none=시작 코드 없음",
+          "enum": ["incomplete", "compile_error", "buggy", "passing", "none"]
+        },
+        "expected_errors": { "description": "compile_error 상태에서 컴파일러 출력에 포함되어야 하는 문자열(오류 코드 등)", "type": "array", "items": { "type": "string", "minLength": 2 } }
+      }
+    },
+    "tests": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "public": { "type": "string" },
+        "hidden": { "type": "string" }
+      }
+    },
+    "mutants": {
+      "description": "결함 검출 능력 확인용 대표 오답/변이 구현",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "path", "description"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^M[0-9]{1,2}$" },
+          "path": { "type": "string" },
+          "description": { "type": "string", "minLength": 5 }
+        }
+      }
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["draft", "review", "published"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "starter": { "properties": { "state": { "const": "compile_error" } } } } },
+      "then": { "properties": { "starter": { "required": ["state", "expected_errors"] } } }
+    },
+    {
+      "if": { "properties": { "grading": { "properties": { "mode": { "enum": ["stdio", "unit_test"] } } } } },
+      "then": { "properties": { "tests": { "required": ["public", "hidden"] } } }
+    },
+    {
+      "if": { "properties": { "grading": { "properties": { "mode": { "const": "test_quality" } } } } },
+      "then": { "required": ["mutants"], "properties": { "mutants": { "minItems": 3 } } }
+    }
+  ]
+}

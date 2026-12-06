@@ -1,0 +1,7 @@
+id: R99-L01-X02
+title: 이동된 값을 다시 사용할 수 없다
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0382", "borrow of moved value"]

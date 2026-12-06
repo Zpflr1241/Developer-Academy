@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "assessment.schema.json",
+  "title": "평가 (진단, 단원 사전/사후, 중간, 최종)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "title", "description", "questions", "version", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^([JR][0-9]{2}-(PRE|POST)|DIAG-[A-Z0-9-]+|[JR]-MID[1-4]|[JR]-FINAL)$" },
+    "kind": { "enum": ["diagnostic", "unit_pre", "unit_post", "midterm", "final"] },
+    "title": { "type": "string", "minLength": 2 },
+    "description": { "type": "string", "minLength": 10 },
+    "track": { "enum": ["java", "rust", "all"] },
+    "unit": { "type": "string", "pattern": "^[JR][0-9]{2}$" },
+    "covers": { "description": "측정 대상 단원 목록", "type": "array", "items": { "type": "string", "pattern": "^[JR][0-9]{2}$" }, "uniqueItems": true },
+    "time_limit_minutes": { "type": "integer", "minimum": 1 },
+    "exam_mode": { "description": "true면 힌트·해설을 제출 전까지 숨긴다", "type": "boolean" },
+    "thresholds": {
+      "description": "단원별 정답률 분류 기준. ratio >= mastered: 이미 이해, >= review: 복습 필요, 그 미만: 신규 학습",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mastered", "review"],
+      "properties": {
+        "mastered": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "review": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "quiz.schema.json#/$defs/question" }
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["draft", "review", "published"] }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "enum": ["unit_pre", "unit_post"] } } },
+      "then": { "required": ["unit"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "diagnostic" } } },
+      "then": { "required": ["covers", "thresholds", "track"] }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "example.schema.json",
+  "title": "검증 대상 코드 예제 (example.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "language", "kind", "files", "expected"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[JR][0-9]{2}-L[0-9]{2}-X[0-9]{2}$" },
+    "title": { "type": "string", "minLength": 2 },
+    "language": { "enum": ["java", "rust"] },
+    "kind": {
+      "description": "runnable=정상 실행 예제, compile_error=의도적 컴파일 오류, runtime_error=의도적 런타임 오류(예외/패닉)",
+      "enum": ["runnable", "compile_error", "runtime_error"]
+    },
+    "description": { "type": "string" },
+    "files": {
+      "description": "표시 순서대로 나열한 소스 파일 경로. Java: Main.java(진입점) 포함, Rust: main.rs(진입점) 포함",
+      "type": "array", "minItems": 1, "items": { "type": "string" }, "uniqueItems": true
+    },
+    "stdin": { "type": "string" },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stdout": { "description": "runnable: 정규화(줄 끝 공백·끝 빈 줄 제거) 후 정확히 일치해야 하는 표준 출력", "type": "string" },
+        "stdout_contains": { "description": "runtime_error: 오류 발생 전까지의 출력에 포함되어야 하는 문자열", "type": "array", "items": { "type": "string" } },
+        "error_contains": {
+          "description": "compile_error: 컴파일러 출력에, runtime_error: 표준 오류에 포함되어야 하는 문자열 (예: E0382, ArrayIndexOutOfBoundsException)",
+          "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 2 }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "runnable" } } },
+      "then": { "properties": { "expected": { "required": ["stdout"] } } }
+    },
+    {
+      "if": { "properties": { "kind": { "enum": ["compile_error", "runtime_error"] } } },
+      "then": { "properties": { "expected": { "required": ["error_contains"] } } }
+    }
+  ]
+}

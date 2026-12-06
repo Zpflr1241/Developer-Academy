@@ -1,0 +1,7 @@
+id: J99-L01-X02
+title: int에 문자열을 대입할 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types"]

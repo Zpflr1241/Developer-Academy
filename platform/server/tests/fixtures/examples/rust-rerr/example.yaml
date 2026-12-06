@@ -1,0 +1,7 @@
+id: R99-L01-X03
+title: 범위를 벗어난 인덱스는 패닉한다
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  error_contains: ["panicked at", "index out of bounds"]

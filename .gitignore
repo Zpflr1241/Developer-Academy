@@ -1,0 +1,26 @@
+# 학습자 데이터 (원본 교육 콘텐츠와 분리, 저장소에 포함하지 않음)
+/data/
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Node
+node_modules/
+.next/
+/platform/web/out/
+/platform/web/test-results/
+/platform/web/playwright-report/
+# 채점기 런타임 산출물
+/platform/runner/lib/*.jar
+# 빌드 산출물
+target/
+*.class
+# 검증 로그 (요약 JSON은 추적, 대용량 로그는 제외)
+/progress/verification/*/logs/
+# OS/IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log

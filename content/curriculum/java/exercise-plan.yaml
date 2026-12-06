@@ -1,0 +1,91 @@
+track: java
+exercises:
+# ── J04 배열, 문자열, 메모리 구조 (대표 단원, 제작 완료 대상) ──
+- id: J04-E01
+  unit: J04
+  title: 배열 참조와 별칭의 실행 결과 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 배열 변수의 대입과 메서드 인자 전달에서 별칭이 생기는 과정을 추적해 출력 결과를 예측한다
+  concepts: [배열 참조, 별칭, 기본값, 인자 전달]
+  lesson: J04-L02
+- id: J04-E02
+  unit: J04
+  title: 성적 배열 통계 메서드 구현
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: 배열을 순회해 최댓값, 평균, 조건을 만족하는 원소 수를 구하고 빈 배열 입력을 명세대로 처리한다
+  concepts: [배열 순회, 누적, 빈 배열 처리]
+  lesson: J04-L01
+- id: J04-E03
+  unit: J04
+  title: 배열 뒤집기와 회전의 결함 수정
+  type: debugging
+  level: 1
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 25
+  objective: 인덱스 경계 오류와 원본 배열을 의도치 않게 변경하는 별칭 결함을 실패한 테스트에서 추적해 수정한다
+  concepts: [off-by-one, 별칭, 방어적 복사]
+  lesson: J04-L02
+- id: J04-E04
+  unit: J04
+  title: String 동등성과 불변성 판별
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 문자열 풀과 불변성을 근거로 ==와 equals의 결과, 문자열 메서드 호출 후의 상태를 예측한다
+  concepts: [String 불변성, 문자열 풀, equals]
+  lesson: J04-L04
+- id: J04-E05
+  unit: J04
+  title: 런 길이 압축기 구현
+  type: implementation
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 35
+  objective: 표준 입력으로 받은 문자열을 StringBuilder로 런 길이 압축하고 경계 입력을 올바르게 처리한다
+  concepts: [StringBuilder, charAt, 표준 입출력]
+  lesson: J04-L05
+- id: J04-E06
+  unit: J04
+  title: 누적 합으로 구간 합 질의 처리
+  type: algorithm
+  level: 3
+  grading_mode: stdio
+  starter: none
+  estimated_minutes: 45
+  objective: 누적 합 배열을 설계해 다수의 구간 합 질의를 질의당 상수 시간에 처리하고 오버플로를 고려한 자료형을 선택한다
+  concepts: [누적 합, 시간복잡도, long 오버플로]
+  lesson: J04-L03
+- id: J04-E07
+  unit: J04
+  title: 문자열 연결 코드 리팩터링
+  type: review
+  level: 2
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 35
+  objective: 동작은 하지만 반복 연결과 중복으로 느리고 읽기 어려운 코드를 동작을 보존하며 StringBuilder 기반으로 개선한다
+  concepts: [StringBuilder, 리팩터링, 성능 회귀 테스트]
+  lesson: J04-L05
+- id: J04-E08
+  unit: J04
+  title: 정렬된 배열 병합 메서드의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: partial
+  estimated_minutes: 40
+  objective: 명세에서 경계 입력을 도출해 올바른 구현은 통과시키고 결함이 있는 구현은 검출하는 JUnit 테스트를 작성한다
+  concepts: [경계값, JUnit, 변이 검출]
+  lesson: J04-L06

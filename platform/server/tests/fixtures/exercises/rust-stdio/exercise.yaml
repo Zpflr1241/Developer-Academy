@@ -1,0 +1,20 @@
+id: R99-E02
+title: 채점기 검증용 Rust 표준 입출력
+language: rust
+unit: R99
+type: implementation
+level: 1
+estimated_minutes: 5
+objectives: [채점기의 Rust stdio 경로를 검증한다]
+prerequisites: []
+related_lessons: [R99-L01]
+grading: {mode: stdio, compare: tokens}
+environment: {runtime: rust1.96}
+files: {editable: [src/main.rs]}
+starter: {state: incomplete}
+tests: {public: tests/public, hidden: tests/hidden}
+mutants:
+  - {id: M1, path: mutants/M1, description: "음수를 건너뛴다"}
+  - {id: M2, path: mutants/M2, description: "i32로 합을 구해 오버플로로 패닉한다"}
+version: 1.0.0
+status: published

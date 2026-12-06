@@ -1,0 +1,20 @@
+id: J99-E01
+title: 채점기 검증용 Java 단위 테스트
+language: java
+unit: J99
+type: implementation
+level: 1
+estimated_minutes: 5
+objectives: [채점기의 unit_test 경로를 검증한다]
+prerequisites: []
+related_lessons: [J99-L01]
+grading: {mode: unit_test}
+environment: {runtime: java17}
+files: {editable: [Calc.java]}
+starter: {state: incomplete}
+tests: {public: tests/public, hidden: tests/hidden}
+mutants:
+  - {id: M1, path: mutants/M1, description: "add가 뺄셈을 한다"}
+  - {id: M2, path: mutants/M2, description: "0으로 나눌 때 예외를 던지지 않는다"}
+version: 1.0.0
+status: published

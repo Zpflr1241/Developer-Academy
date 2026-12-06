@@ -1,0 +1,21 @@
+id: R99-E03
+title: 채점기 검증용 Rust 테스트 작성
+language: rust
+unit: R99
+type: testing
+level: 1
+estimated_minutes: 5
+objectives: [채점기의 Rust test_quality 경로를 검증한다]
+prerequisites: []
+related_lessons: [R99-L01]
+grading: {mode: test_quality}
+environment: {runtime: rust1.96}
+files: {editable: [tests/learner.rs]}
+starter: {state: incomplete}
+tests: {}
+mutants:
+  - {id: M1, path: mutants/M1, description: "하한을 적용하지 않는다"}
+  - {id: M2, path: mutants/M2, description: "상한을 hi - 1로 적용한다"}
+  - {id: M3, path: mutants/M3, description: "마지막 원소를 버린다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,929 @@
+track: rust
+title: Rust 시스템·백엔드 트랙
+description: 소유권과 타입 시스템을 중심으로 Rust의 사고방식을 익힌 뒤 CLI, 시스템 프로그램, 비동기 네트워크 서버와 백엔드 서비스 개발까지 도달하는 20개 단원 과정.
+units:
+- id: R01
+  order: 1
+  title: Rust, Cargo, 컴파일 과정
+  summary: Rust 툴체인(rustup, rustc, cargo)과 Cargo 프로젝트 구조를 익히고 소스 코드가 네이티브 실행 파일이 되기까지의 과정을 JVM 바이트코드 실행 모델과 비교한다. 컴파일러 진단 메시지와 cargo test 결과를 읽는 법을 익혀 이후 모든 단원의 실습 문제를 스스로 검증할 수 있게 한다.
+  objectives:
+  - rustup, rustc, cargo의 역할을 구분하고 cargo new, build, run, check, test 명령을 상황에 맞게 실행한다
+  - Cargo.toml, Cargo.lock, src/main.rs, src/lib.rs, target 디렉터리의 역할을 설명한다
+  - Rust의 AOT 컴파일 단계와 Java의 바이트코드·JIT 실행 모델의 차이를 설명한다
+  - 컴파일 오류 메시지에서 오류 코드, 위치, help 제안을 찾아 원인을 수정한다
+  - cargo test의 실패 출력에서 실패한 테스트와 기대값·실제값을 읽고 코드를 고친다
+  prerequisites:
+  - J06
+  weeks:
+  - 5
+  exercise_count: 4
+  allocation:
+    types:
+      implementation: 1
+      concept: 2
+      debugging: 1
+      algorithm: 0
+      review: 0
+      testing: 0
+    levels:
+    - 3
+    - 1
+    - 0
+    - 0
+    - 0
+  lessons:
+  - id: R01-L01
+    title: Rust의 설계 목표와 툴체인
+    summary: 메모리 안전성·성능·동시성을 동시에 노리는 Rust의 설계 목표, rustup으로 설치하는 툴체인(stable 1.96)과 에디션 2024의 의미, rustc와 cargo의 관계, JDK·JVM 구성과의 대비
+  - id: R01-L02
+    title: Cargo 프로젝트 구조와 명령
+    summary: cargo new로 만드는 바이너리·라이브러리 패키지, Cargo.toml의 [package]와 [dependencies], 의존성 한 줄 추가와 Cargo.lock, cargo build·run·check의 차이, debug와 release 프로필, target 디렉터리
+  - id: R01-L03
+    title: 소스 코드가 실행 파일이 되기까지
+    summary: rustc의 단계(파싱, 매크로 확장, HIR, 타입 검사, MIR과 빌림 검사, LLVM 코드 생성, 링크), 네이티브 실행 파일과 Java 바이트코드·JIT의 대비, 런타임과 GC가 없다는 의미, 컴파일 시점 오류와 실행 시점 panic의 구분
+  - id: R01-L04
+    title: 서식 출력, 표준 입력, 컴파일러 진단 읽기
+    summary: println!과 format!의 서식 지정자(너비, 정렬, 소수점, {:?}), 매크로 호출의 느낌표, 표준 입력 한 줄과 전체를 읽는 관용구(원리는 R05에서 회수), error[E0425] 형식 진단의 구조와 help 제안, rustc --explain 사용법
+  - id: R01-L05
+    title: cargo test로 테스트 실행하고 결과 읽기
+    summary: "#[test] 함수와 assert!·assert_eq!·assert_ne!, tests 디렉터리의 통합 테스트와 use 크레이트이름::함수 형태의 가져오기, 실패 출력의 left·right와 panic 메시지 읽기, 이름 필터로 일부 테스트만 실행하기, --nocapture, 플랫폼의 공개 테스트를 읽고 요구사항을 역추적하는 법"
+  planned_examples: 5
+- id: R02
+  order: 2
+  title: 변수, 자료형, 함수, 표현식
+  summary: 기본 불변 변수와 섀도잉, 정수·부동소수점·char·튜플·배열 같은 기본 자료형, 그리고 거의 모든 것이 표현식인 Rust의 함수 문법을 익힌다. 암묵적 형변환이 없는 이유와 정수 오버플로가 빌드 프로필에 따라 다르게 처리되는 원리를 Java와 비교해 이해한다.
+  objectives:
+  - let, mut, 섀도잉, const의 차이를 설명하고 상황에 맞는 선언을 선택한다
+  - 정수 타입의 범위와 usize의 용도를 설명하고 문제의 값 범위에 맞는 타입을 고른다
+  - as 캐스팅의 절단·부호 확장 결과와 debug·release 빌드의 오버플로 동작을 예측한다
+  - 문과 표현식을 구분하고 블록의 마지막 표현식으로 값을 반환하는 함수를 구현한다
+  - 튜플로 여러 값을 반환하고 구조 분해로 받는 함수를 작성한다
+  - E0384, E0308 같은 기본 컴파일 오류를 메시지에 근거해 수정한다
+  prerequisites:
+  - R01
+  weeks:
+  - 6
+  exercise_count: 6
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 1
+      algorithm: 1
+      review: 0
+      testing: 0
+    levels:
+    - 4
+    - 2
+    - 0
+    - 0
+    - 0
+  lessons:
+  - id: R02-L01
+    title: 변수, 불변성, 섀도잉
+    summary: 기본 불변인 let과 mut, 불변 변수 재대입 오류 E0384, 섀도잉으로 타입까지 바꾸는 재선언과 mut의 차이, const와 static, 블록 스코프, Java final과의 대비
+  - id: R02-L02
+    title: 스칼라와 복합 자료형
+    summary: 정수 i8~i128·u8~u128과 isize·usize, f32·f64, bool, 4바이트 유니코드 스칼라 값인 char(Java의 2바이트 char와 대비), 튜플과 고정 길이 배열 [T; N], 리터럴 접미사와 타입 추론
+  - id: R02-L03
+    title: 정수 표현, 오버플로, 형변환
+    summary: 2의 보수 표현, debug 빌드의 오버플로 panic과 release 빌드의 래핑, wrapping_·saturating_·overflowing_ 메서드, as 캐스팅의 절단과 부호 확장, 암묵적 확장 변환이 없는 이유(Java 자동 형변환과 대비), 부동소수점 비교의 함정
+  - id: R02-L04
+    title: 함수와 표현식
+    summary: 매개변수와 반환 타입을 명시하는 fn 시그니처, 문과 표현식의 구분, 세미콜론이 값을 ()로 바꾸는 원리, 블록 표현식, 마지막 표현식 반환과 이른 return, 유닛 타입 (), 오버로딩이 없는 이유
+  planned_examples: 7
+- id: R03
+  order: 3
+  title: 제어문과 패턴 매칭
+  summary: 표현식으로 동작하는 if와 loop·while·for, 그리고 리터럴·범위·튜플 패턴을 쓰는 기본 match를 익힌다. 컴파일러의 철저성 검사가 빠진 경우를 잡아 주는 원리를 이해하고 Java switch와의 차이를 비교한다. 사용자 정의 열거형 패턴은 R06에서 정식으로 다룬다.
+  objectives:
+  - if와 loop를 값을 내는 표현식으로 사용하고 break 값과 루프 레이블을 활용한다
+  - 범위 a..b와 a..=b, rev, step_by를 이용한 for 반복의 반복 횟수와 경계를 예측한다
+  - 리터럴, 범위, 다중 패턴, 가드, 튜플 패턴으로 분기를 구현한다
+  - E0004 철저성 오류와 분기 타입 불일치 오류의 원인을 설명하고 수정한다
+  - 반복과 분기를 조합해 수 계산과 격자 순회 문제를 해결한다
+  prerequisites:
+  - R02
+  weeks:
+  - 6
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 1
+      algorithm: 2
+      review: 0
+      testing: 0
+    levels:
+    - 4
+    - 2
+    - 1
+    - 0
+    - 0
+  lessons:
+  - id: R03-L01
+    title: if 표현식과 반복문
+    summary: bool만 받는 조건식(Java처럼 정수를 조건으로 쓸 수 없음), let x = if 형태의 값 반환, loop·while·for, 범위 a..b와 a..=b, rev와 step_by, break 값 반환, 'outer 같은 루프 레이블과 중첩 탈출
+  - id: R03-L02
+    title: match 기초
+    summary: 리터럴·범위·| 다중 패턴, 와일드카드 _, 매치 가드 if, 철저성 검사와 E0004, 튜플 (a, b) 패턴으로 두 값 동시 분기, match가 값을 내는 표현식이라는 점, Java switch 문·식과의 대비
+  - id: R03-L03
+    title: 패턴 문법과 구조 분해
+    summary: let과 함수 매개변수에서의 튜플·배열 구조 분해, @ 바인딩, 중첩 패턴, 패턴 순서와 첫 일치 규칙, 반박 가능한 패턴과 반박 불가능한 패턴의 구분, if let과 let else 미리 보기(Option과 함께 R07에서 회수)
+  - id: R03-L04
+    title: 컴파일러가 분기와 반복을 다루는 방식
+    summary: 철저성 검사와 도달 불가 패턴 경고의 원리, match가 비교 연쇄나 점프 테이블로 낮춰지는 과정, 모든 분기가 같은 타입이어야 하는 이유, 끝나지 않는 loop의 타입 !, for가 범위 반복자 위에서 동작한다는 사실(반복자는 R11에서 회수)
+  planned_examples: 7
+- id: R04
+  order: 4
+  title: 스택, 힙, 소유권, Move, Copy
+  summary: Rust가 가비지 컬렉터 없이 메모리 안전성을 보장하는 핵심 규칙인 소유권을 스택과 힙의 구조에서 출발해 이해한다. 값마다 소유자가 하나라는 규칙, 스코프 종료 시의 Drop, 대입·인자 전달·반환에서 일어나는 Move, Copy와 Clone의 차이를 컴파일러 오류 메시지와 메모리 그림으로 익힌다.
+  objectives:
+  - 값이 스택에 놓이는 경우와 힙 할당이 필요한 경우를 구분하고 String과 Vec의 (포인터, 길이, 용량) 구조를 그린다
+  - 소유권의 세 규칙을 말하고 스코프가 끝날 때 값이 해제되는 순서를 예측한다
+  - 대입, 함수 인자 전달, 반환에서 Move가 일어나는 지점을 찾아 E0382 오류의 원인을 설명한다
+  - Copy 타입의 조건을 설명하고 Copy와 Clone의 비용과 의미 차이를 구분한다
+  - 소유권을 넘기고 돌려받는 함수 시그니처를 설계하고 불필요한 clone을 제거한다
+  - 반복문, 분기, 컬렉션 원소 접근에서 생기는 이동 오류를 컴파일러 메시지를 근거로 수정한다
+  prerequisites:
+  - R03
+  - J04
+  weeks:
+  - 7
+  exercise_count: 12
+  allocation:
+    types:
+      implementation: 4
+      concept: 3
+      debugging: 3
+      algorithm: 0
+      review: 1
+      testing: 1
+    levels:
+    - 4
+    - 4
+    - 3
+    - 1
+    - 0
+  lessons:
+  - id: R04-L01
+    title: '스택과 힙: 값이 놓이는 자리'
+    summary: 컴파일 시점에 크기가 정해지는 값과 스택 프레임, 힙 할당이 필요한 이유, String·Vec·Box의 (포인터, 길이, 용량) 구조, Java의 참조 모델과의 대비
+  - id: R04-L02
+    title: 소유권 규칙과 스코프, Drop
+    summary: 소유권의 세 규칙, 스코프와 값의 수명, 스코프 종료 시 자동으로 호출되는 drop과 해제 순서, 이중 해제를 원천 차단하는 원리
+  - id: R04-L03
+    title: 'Move: 대입, 인자 전달, 반환'
+    summary: Move가 스택 데이터만 복사하고 원본을 무효화하는 방식, 함수 인자와 반환값의 소유권 이동, E0382 메시지 읽는 법, 튜플과 구조체의 부분 이동
+  - id: R04-L04
+    title: Copy와 Clone
+    summary: Copy 트레이트의 조건과 암묵적 비트 복사, Clone의 명시적 깊은 복사와 비용, derive로 구현하기, 언제 clone이 타당하고 언제 설계 냄새인가
+  - id: R04-L05
+    title: 소유권을 고려한 함수 설계
+    summary: 값을 소비하는 함수와 되돌려 주는 함수, 튜플 반환으로 소유권과 결과 함께 돌려주기, 변환 파이프라인에서의 소유권 흐름, 참조가 필요해지는 지점 미리 보기
+  - id: R04-L06
+    title: 컬렉션과 제어 흐름 속의 Move
+    summary: for 반복이 Vec을 소비하는 이유, 인덱스로 원소를 꺼낼 수 없는 이유(E0507)와 대안, 분기와 반복문에서의 조건부 이동, 이동된 변수에 다시 값 넣기
+  planned_examples: 16
+- id: R05
+  order: 5
+  title: 참조, 빌림, 가변성, Slice
+  summary: 소유권을 넘기지 않고 값을 사용하는 참조와 빌림, 공유 참조와 가변 참조를 동시에 허용하지 않는 규칙, 연속 메모리의 일부를 가리키는 슬라이스를 익힌다. 빌림 검사기가 데이터 경쟁과 반복자 무효화를 컴파일 시점에 막는 원리를 이해하고 읽기·수정·소비에 맞는 함수 시그니처를 설계한다.
+  objectives:
+  - '&T와 &mut T의 의미와 공유 XOR 가변 규칙을 설명하고 코드가 규칙을 지키는지 판별한다'
+  - E0499, E0502, E0506 오류에서 충돌하는 두 빌림의 범위를 찾아 수정한다
+  - NLL에 따라 빌림이 끝나는 지점을 예측한다
+  - 슬라이스의 (포인터, 길이) 구조를 설명하고 &[T]와 &str을 받는 함수를 구현한다
+  - 읽기, 제자리 수정, 소비 중 목적에 맞는 매개변수 형태(&T, &mut T, T)를 선택한다
+  - 슬라이스 위에서 투 포인터와 이분 탐색을 경계 오류 없이 구현한다
+  prerequisites:
+  - R04
+  weeks:
+  - 8
+  exercise_count: 12
+  allocation:
+    types:
+      implementation: 4
+      concept: 3
+      debugging: 2
+      algorithm: 2
+      review: 1
+      testing: 0
+    levels:
+    - 3
+    - 4
+    - 4
+    - 1
+    - 0
+  lessons:
+  - id: R05-L01
+    title: 참조와 빌림의 기초
+    summary: '&T로 값 빌려주기, 빌린 쪽은 해제하지 않는다는 규칙, 역참조 *와 메서드 호출의 자동 역참조, 참조의 참조, null이 될 수 없는 참조와 소유하지 않는다는 점에서 Java 참조와의 차이'
+  - id: R05-L02
+    title: 가변 참조와 빌림 규칙
+    summary: '&mut T와 공유 XOR 가변 규칙, E0499(동시 가변 빌림), E0502(공유 중 가변 빌림), E0506(빌린 값에 대입), 반복 중 컬렉션 수정 금지와 Java ConcurrentModificationException의 대비, 이 규칙이 데이터 경쟁을 막는 이유'
+  - id: R05-L03
+    title: 빌림 검사기와 NLL
+    summary: 빌림이 마지막 사용 지점까지만 유지되는 비어휘적 수명(NLL), v.push(v.len())이 허용되는 2단계 빌림, 재빌림(reborrow), 지역 변수 참조 반환을 막는 E0106·E0515 미리 보기, 참조가 실행 시점에는 포인터 하나라는 점(컴파일 시점 검사만 존재)
+  - id: R05-L04
+    title: 슬라이스와 문자열 슬라이스
+    summary: '&[T]와 &mut [T], 범위 인덱싱, 포인터와 길이로 이루어진 팻 포인터, String과 &str의 관계와 문자열 리터럴의 타입, 범위를 벗어나는 슬라이싱 panic, split_at·split_at_mut, chunks와 windows'
+  - id: R05-L05
+    title: 참조를 받는 API 설계
+    summary: '&String 대신 &str, &Vec<T> 대신 &[T]를 받는 이유와 역참조 강제 변환, 읽기·수정·소비 시그니처 선택 기준, 입력 하나에서 빌린 값을 반환하는 함수(생략 규칙의 맛보기), 슬라이스 패턴 [first, .., last]와 [head, rest @ ..]'
+  - id: R05-L06
+    title: 슬라이스 위의 알고리즘
+    summary: swap·reverse·rotate_left 같은 제자리 연산, 투 포인터와 제자리 중복 제거, 직접 구현하는 하한·상한 이분 탐색과 binary_search의 Ok·Err 반환 의미, 정렬된 슬라이스 병합, 반열린 구간으로 off-by-one 줄이기
+  planned_examples: 12
+- id: R06
+  order: 6
+  title: 구조체, 열거형, 메서드
+  summary: 데이터를 묶는 구조체와 여러 형태 중 하나를 표현하는 열거형, impl 블록의 메서드로 타입 중심 설계를 시작한다. 상속 없이 데이터와 동작을 조합하는 방식을 Java 클래스·enum과 비교하고, 잘못된 상태를 타입으로 표현할 수 없게 만드는 모델링을 연습한다.
+  objectives:
+  - 일반·튜플·유닛 구조체를 정의하고 구조체 갱신 문법에서 일어나는 이동을 설명한다
+  - self, &self, &mut self 수신자를 메서드의 목적에 맞게 선택한다
+  - 데이터를 가진 열거형으로 상태와 명령을 모델링하고 match로 모든 경우를 처리한다
+  - 구조체·열거형 패턴과 if let, let else, matches!로 값을 분해한다
+  - size_of로 구조체와 열거형의 메모리 크기를 확인하고 패딩과 판별자의 영향을 설명한다
+  prerequisites:
+  - R05
+  weeks:
+  - 9
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 4
+      concept: 1
+      debugging: 0
+      algorithm: 0
+      review: 1
+      testing: 1
+    levels:
+    - 3
+    - 3
+    - 1
+    - 0
+    - 0
+  lessons:
+  - id: R06-L01
+    title: 구조체 정의와 인스턴스
+    summary: 필드 정의와 인스턴스 생성, 필드 초기화 단축, 구조체 갱신 문법 ..base와 그때의 이동, 튜플 구조체와 newtype, 유닛 구조체, 필드에 &str을 아직 넣지 않는 이유(라이프타임은 R09), Java 클래스와 달리 상속이 없는 설계
+  - id: R06-L02
+    title: impl 블록과 메서드
+    summary: 메서드와 연관 함수, 수신자 self·&self·&mut self의 선택 기준과 호출 시 자동 참조, 생성자 관례 new, 여러 impl 블록, derive(Debug, Clone, Copy, PartialEq)와 {:?}·{:#?} 출력
+  - id: R06-L03
+    title: 열거형과 데이터를 가진 variant
+    summary: 열거형 정의, 튜플형·구조체형 variant, 열거형에 메서드 구현하기, 상태 기계를 열거형으로 표현하기, 불가능한 상태를 표현할 수 없게 만드는 모델링, Java enum과 sealed interface와의 대비
+  - id: R06-L04
+    title: 구조체와 열거형의 패턴 매칭
+    summary: 구조체·열거형 패턴과 중첩 분해, .. 로 나머지 필드 무시, 매치 인체공학과 바인딩 모드(ref, ref mut), if let·let else·matches!, variant 추가 시 철저성 검사가 수정 지점을 알려 주는 원리
+  - id: R06-L05
+    title: 구조체와 열거형의 메모리 배치
+    summary: 필드 재배치와 정렬·패딩, std::mem::size_of와 align_of, 열거형의 판별자와 가장 큰 variant 기준의 크기, 값 타입으로서 스택에 놓이는 구조체와 객체 헤더·힙 할당이 기본인 Java 객체의 대비
+  planned_examples: 8
+- id: R07
+  order: 7
+  title: Option, Result, 오류 처리
+  summary: null 대신 Option, 예외 대신 Result로 실패 가능성을 타입에 드러내는 Rust의 오류 처리 모델을 익힌다. ? 연산자로 오류를 전파하고 사용자 정의 오류 타입으로 문맥을 보존하며, 복구 가능한 오류와 panic을 구분하는 기준을 Java의 checked·unchecked 예외와 비교해 세운다.
+  objectives:
+  - Option과 Result를 match, if let, 조합기(map, and_then, unwrap_or, ok_or)로 다룬다
+  - '? 연산자의 탈설탕 형태를 설명하고 오류를 호출자에게 전파하는 함수를 구현한다'
+  - 실패 원인과 문맥을 담는 오류 열거형을 설계하고 map_err로 하위 오류를 변환한다
+  - 복구 가능한 오류와 panic이 적절한 상황을 구분하고 unwrap·expect 사용을 정당화하거나 제거한다
+  - panic의 되감기 과정과 Drop 실행 순서를 설명한다
+  prerequisites:
+  - R06
+  weeks:
+  - 10
+  exercise_count: 8
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 2
+      algorithm: 0
+      review: 1
+      testing: 1
+    levels:
+    - 2
+    - 3
+    - 2
+    - 1
+    - 0
+  lessons:
+  - id: R07-L01
+    title: Option으로 값의 부재 표현하기
+    summary: Some과 None, match·if let·let else로 꺼내기, unwrap·expect의 위험, unwrap_or·unwrap_or_default·map·and_then·filter·ok_or, take와 as_ref·as_mut, checked_add 같은 Option 반환 API, NullPointerException이 생기지 않는 이유
+  - id: R07-L02
+    title: Result와 복구 가능한 오류
+    summary: Ok와 Err, str::parse가 돌려주는 ParseIntError 다루기, match로 성공과 실패 분기, 오류 값에 정보 담기, is_ok·ok·unwrap_or_else, Java checked·unchecked 예외와 Result의 대비, 오류를 무시하면 생기는 unused_must_use 경고
+  - id: R07-L03
+    title: '? 연산자와 오류 전파'
+    summary: '? 연산자의 탈설탕(match와 이른 return, From::from 변환), Option에서의 ?, main이 Result를 반환하는 형태, map_err로 오류 타입 맞추기, 반환 타입이 맞지 않을 때의 E0277, Box<dyn Error> 관용구(트레이트 객체는 R08에서 회수)'
+  - id: R07-L04
+    title: 사용자 정의 오류 타입 설계
+    summary: 실패 원인별 variant를 가진 오류 열거형, 줄 번호·입력값 같은 문맥 보존, 계층 경계에서의 오류 변환, 라이브러리 오류와 애플리케이션 오류의 차이, Display 구현은 R08에서 정식으로 다룬다는 점, thiserror·anyhow 크레이트 소개
+  - id: R07-L05
+    title: panic과 프로그램 종료의 원리
+    summary: panic!이 일어나는 경우(명시적 호출, 인덱스 범위, 오버플로, unwrap), 스택 되감기(unwinding)와 그 과정의 drop 실행, panic = abort 설정, RUST_BACKTRACE로 호출 경로 읽기, Option<&T>가 포인터 하나 크기인 니치 최적화와 Result의 메모리 크기
+  planned_examples: 8
+- id: R08
+  order: 8
+  title: 제네릭, 트레이트, 다형성
+  summary: 타입 매개변수와 트레이트 바운드로 중복 없는 코드를 작성하고, 트레이트로 공통 동작을 정의해 정적·동적 다형성을 구현한다. 단형화와 vtable이라는 두 가지 구현 방식을 Java의 타입 소거와 가상 메서드 호출에 비교해 설계 선택의 비용을 판단한다.
+  objectives:
+  - 제네릭 함수·구조체·열거형을 정의하고 필요한 최소한의 트레이트 바운드를 붙인다
+  - 트레이트를 정의하고 기본 메서드와 고아 규칙을 고려해 구현한다
+  - Display, PartialEq, Ord, Default, From 같은 표준 트레이트를 구현하거나 derive한다
+  - 트레이트 객체와 제네릭 중 상황에 맞는 다형성 방식을 선택하고 비용 차이를 설명한다
+  - 연관 타입과 연산자 트레이트로 사용자 정의 타입에 자연스러운 API를 제공한다
+  - E0277, E0369, E0599 같은 바운드 관련 오류를 메시지에 근거해 수정한다
+  prerequisites:
+  - R06
+  - R07
+  weeks:
+  - 11
+  exercise_count: 9
+  allocation:
+    types:
+      implementation: 4
+      concept: 1
+      debugging: 1
+      algorithm: 1
+      review: 1
+      testing: 1
+    levels:
+    - 1
+    - 3
+    - 3
+    - 2
+    - 0
+  lessons:
+  - id: R08-L01
+    title: 제네릭 함수와 타입
+    summary: 타입 매개변수 <T>, 제네릭 구조체·열거형과 impl<T>, Option<T>·Vec<T>를 다시 읽기, 컴파일러가 사용된 타입마다 코드를 생성하는 단형화와 그 비용(코드 크기, 컴파일 시간), Java 제네릭의 타입 소거·박싱과의 대비
+  - id: R08-L02
+    title: 트레이트 정의와 구현
+    summary: trait 선언과 impl Trait for Type, 기본 메서드, 트레이트를 쓰려면 use가 필요한 이유, 고아 규칙과 newtype 우회, Java interface와의 공통점(계약)과 차이(사후 구현, 정적 디스패치 기본)
+  - id: R08-L03
+    title: 트레이트 바운드와 where 절
+    summary: 'T: Trait 바운드와 + 다중 바운드, where 절, impl Trait 인자·반환 위치, 바운드를 만족하는 타입에만 메서드를 주는 조건부 impl, 바운드 누락 시의 E0277·E0369·E0599 읽기'
+  - id: R08-L04
+    title: 표준 라이브러리의 핵심 트레이트
+    summary: Debug와 Display 구현, Clone·Copy, PartialEq·Eq, PartialOrd·Ord와 전순서, Hash 미리 보기, Default, From·Into와 ? 연산자의 오류 변환(R07 회수), derive가 생성하는 코드와 한계
+  - id: R08-L05
+    title: 트레이트 객체와 동적 디스패치
+    summary: dyn Trait, Box<dyn Trait>와 &dyn Trait, 데이터 포인터와 vtable 포인터로 이루어진 팻 포인터, 동적 디스패치 비용과 인라이닝 불가, dyn 호환성(객체 안전성) 조건, 이질적인 컬렉션 구성, Java 가상 메서드 호출과의 대비
+  - id: R08-L06
+    title: 연관 타입, 연산자 오버로딩, 마커 트레이트
+    summary: 연관 타입과 제네릭 매개변수의 선택 기준(Iterator::Item 미리 보기), 연관 상수, std::ops의 Add·Mul·Neg·Index 구현, 마커 트레이트 Sized·Send·Sync 소개(동시성은 R15에서 회수)
+  planned_examples: 10
+- id: R09
+  order: 9
+  title: 라이프타임
+  summary: 참조가 가리키는 값보다 오래 살 수 없다는 규칙을 컴파일러가 어떻게 검사하는지 이해하고, 함수와 구조체 시그니처에 라이프타임을 명시해 입력과 출력 참조의 관계를 선언한다. 생략 규칙, 'static의 실제 의미, 분산과 재빌림까지 다루어 빌림 검사기의 오류를 근거 있게 해결한다.
+  objectives:
+  - 댕글링 참조가 생기는 코드를 찾고 E0106, E0515, E0597 오류의 원인을 설명한다
+  - 라이프타임 생략 규칙을 적용해 표기가 필요한 시그니처와 필요 없는 시그니처를 구분한다
+  - 입력과 출력 참조의 관계를 정확히 표현하는 라이프타임 매개변수를 설계한다
+  - 참조를 담는 구조체와 그 impl 블록을 작성해 복사 없는 파서와 뷰 타입을 구현한다
+  - "T: 'a, 'static 바운드, impl Trait의 캡처 규칙이 코드에 미치는 영향을 예측한다"
+  prerequisites:
+  - R05
+  - R08
+  weeks:
+  - 12
+  exercise_count: 10
+  allocation:
+    types:
+      implementation: 3
+      concept: 3
+      debugging: 3
+      algorithm: 0
+      review: 1
+      testing: 0
+    levels:
+    - 1
+    - 3
+    - 4
+    - 1
+    - 1
+  lessons:
+  - id: R09-L01
+    title: 라이프타임이 필요한 이유
+    summary: 댕글링 참조의 위험, 빌림 검사기가 참조의 유효 범위와 값의 수명을 비교하는 방식, E0106·E0515·E0597 메시지 읽기, 라이프타임 표기는 값의 수명을 바꾸지 않고 관계만 선언한다는 점, GC가 수명을 대신 관리하는 Java와의 대비
+  - id: R09-L02
+    title: 함수 시그니처의 라이프타임
+    summary: "'a 표기 문법, 입력과 출력 참조의 관계 선언, 생략 규칙 세 가지, 반환값이 한 입력에만 묶일 때 매개변수별로 다른 라이프타임을 주는 설계, 'static과 문자열 리터럴"
+  - id: R09-L03
+    title: 참조를 담는 구조체와 impl
+    summary: "struct Parser<'a> 형태의 필드 참조, impl<'a> 블록, &self 메서드의 생략 규칙과 반환값을 'a에 묶는 경우와 self에 묶는 경우의 차이, 입력을 빌려 쓰는 토크나이저와 뷰 타입, 자기 참조 구조체를 만들 수 없는 이유"
+  - id: R09-L04
+    title: 라이프타임과 제네릭·트레이트
+    summary: "T: 'a 바운드, T: 'static이 영원히 사는 값을 뜻하지 않는다는 점, 트레이트 객체의 기본 라이프타임(Box<dyn Trait + 'static>), 에디션 2024에서 impl Trait 반환이 범위 안의 라이프타임을 모두 캡처하는 규칙과 use<..> 정밀 캡처"
+  - id: R09-L05
+    title: 빌림 검사기의 내부 모델
+    summary: MIR 위에서의 영역(region) 추론, 공유 참조는 공변이고 가변 참조는 불변(invariant)이라는 분산의 직관, 재빌림과 수명 축소, 조건부로 빌림을 반환할 때 NLL이 거부하는 사례와 우회법, 차세대 검사기 Polonius 소개
+  planned_examples: 9
+- id: R10
+  order: 10
+  title: 컬렉션, 문자열, UTF-8
+  summary: Vec, VecDeque, HashMap, BTreeMap, BinaryHeap 같은 표준 컬렉션의 동작과 비용을 익히고 상황에 맞는 컬렉션을 선택한다. UTF-8로 인코딩된 String의 바이트·문자 구분을 이해해 다국어 텍스트를 안전하게 처리하고 Java의 UTF-16 문자열과 비교한다.
+  objectives:
+  - Vec의 길이와 용량, 재할당 전략을 설명하고 with_capacity로 할당 횟수를 줄인다
+  - HashMap과 entry API로 집계를 구현하고 정렬 순서가 필요할 때 BTreeMap을 선택한다
+  - String의 len이 바이트 수인 이유를 설명하고 chars, bytes, char_indices를 목적에 맞게 사용한다
+  - 문자 경계를 무시한 슬라이싱 panic을 찾아 수정한다
+  - 시간 복잡도와 메모리 배치를 근거로 문제에 맞는 컬렉션을 선택해 알고리즘을 구현한다
+  prerequisites:
+  - R05
+  - R07
+  weeks:
+  - 13
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 2
+      concept: 1
+      debugging: 1
+      algorithm: 3
+      review: 0
+      testing: 0
+    levels:
+    - 2
+    - 3
+    - 2
+    - 0
+    - 0
+  lessons:
+  - id: R10-L01
+    title: Vec과 VecDeque 심화
+    summary: 길이와 용량, 두 배 성장과 상환 O(1) push, with_capacity·reserve·shrink_to_fit, 재할당이 기존 참조를 무효화하므로 빌림 규칙이 이를 막는 원리, get이 Option을 돌려주는 이유, 링 버퍼 VecDeque, Java ArrayList·ArrayDeque와의 대비
+  - id: R10-L02
+    title: HashMap, HashSet, BTreeMap
+    summary: 삽입·조회·삭제와 키의 소유권, entry API(or_insert, or_default, and_modify), 반복 순서가 정해지지 않는 이유, 기본 해셔 SipHash와 HashDoS 방어, 정렬 순서와 range 질의를 제공하는 BTreeMap·BTreeSet
+  - id: R10-L03
+    title: String과 UTF-8
+    summary: String이 UTF-8 불변식을 가진 Vec<u8>이라는 점, 바이트·유니코드 스칼라 값(char)·자소 클러스터의 구분, len이 바이트 수인 이유, 정수 인덱싱 금지(E0277)와 문자 경계가 아닌 슬라이싱 panic, chars·bytes·char_indices, Java UTF-16 String과 서로게이트 쌍과의 대비
+  - id: R10-L04
+    title: 실무 문자열 처리
+    summary: format!과 push_str, + 연산자가 왼쪽 String을 소비하는 이유, split·split_whitespace·trim·lines·parse, 유니코드를 고려한 to_lowercase, 대소문자 무시 비교, 문자열 결합 비용과 미리 할당, 바이트 문자열 b"..." 소개
+  - id: R10-L05
+    title: 컬렉션 선택과 비용
+    summary: 연속 메모리와 캐시 지역성, SwissTable 기반 HashMap의 메모리 배치, 연산별 시간 복잡도 표, 최대 힙 BinaryHeap과 std::cmp::Reverse로 최소 힙 만들기, sort와 sort_unstable의 안정성 차이, dedup, 튜플을 정렬 키로 쓰는 방법
+  planned_examples: 8
+- id: R11
+  order: 11
+  title: 반복자, 클로저, 함수형 패턴
+  summary: 환경을 캡처하는 클로저와 지연 평가되는 반복자 어댑터로 데이터 처리 파이프라인을 작성한다. 클로저가 구조체와 트레이트 구현으로 낮춰지고 반복자 체인이 손으로 쓴 루프와 같은 기계어로 최적화되는 무비용 추상화의 원리를 Java 람다·Stream과 비교한다.
+  objectives:
+  - 클로저의 캡처 방식(불변 빌림, 가변 빌림, 이동)과 Fn, FnMut, FnOnce의 관계를 설명한다
+  - map, filter, fold, zip, flat_map, peekable 같은 어댑터로 처리 파이프라인을 구현한다
+  - iter, iter_mut, into_iter의 차이를 설명하고 collect의 대상 타입을 지정한다
+  - Iterator 트레이트를 직접 구현해 상태를 가진 반복자를 만든다
+  - 인덱스 루프와 임시 컬렉션을 반복자 체인으로 바꾸고 성능 영향을 설명한다
+  prerequisites:
+  - R08
+  - R10
+  weeks:
+  - 14
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 2
+      concept: 1
+      debugging: 0
+      algorithm: 3
+      review: 1
+      testing: 0
+    levels:
+    - 1
+    - 3
+    - 2
+    - 1
+    - 0
+  lessons:
+  - id: R11-L01
+    title: 클로저와 환경 캡처
+    summary: '클로저 문법과 타입 추론, 사용 방식에 따라 정해지는 캡처(불변 빌림·가변 빌림·이동), move 클로저, Fn·FnMut·FnOnce 자동 구현 기준, 클로저를 인자로 받기(F: Fn 제네릭, impl Fn)와 반환하기(impl Fn, Box<dyn Fn>), effectively final만 캡처하는 Java 람다와의 대비'
+  - id: R11-L02
+    title: Iterator 트레이트와 어댑터
+    summary: next와 연관 타입 Item, iter·iter_mut·into_iter, map·filter·enumerate·zip·chain·take·skip·flat_map·peekable, 소비자 collect·sum·fold·count·any·all·find·position·max_by_key, collect로 Vec·HashMap·String·Result<Vec<_>, _> 만들기, sort_by와 sort_by_key
+  - id: R11-L03
+    title: 직접 만드는 반복자
+    summary: Iterator 구현으로 상태를 가진 반복자 만들기, IntoIterator 구현으로 for 지원, 무한 반복자와 take, DoubleEndedIterator, 다른 반복자를 감싸는 어댑터 구조체, 빌린 데이터를 내놓는 반복자의 라이프타임(R09 회수)
+  - id: R11-L04
+    title: 지연 평가와 무비용 추상화
+    summary: 소비자를 호출하기 전까지 어댑터가 아무 일도 하지 않는 지연 평가, 클로저가 캡처 필드를 가진 익명 구조체와 트레이트 구현으로 낮춰지는 과정, 인라이닝과 루프 융합, 경계 검사 제거, Java Stream의 박싱·파이프라인 객체와의 비교
+  planned_examples: 8
+- id: R12
+  order: 12
+  title: 모듈, 크레이트, 워크스페이스
+  summary: 모듈 트리와 가시성 규칙으로 코드를 나누고 공개 API의 경계를 설계한다. 패키지·크레이트·의존성 관리와 워크스페이스 구성을 익혀 라이브러리와 실행 파일을 분리하고, 크레이트가 컴파일 단위라는 사실이 빌드 구조에 주는 영향을 이해한다.
+  objectives:
+  - mod 선언과 파일 배치로 모듈 트리를 구성하고 crate, self, super 경로를 사용한다
+  - pub, pub(crate), pub(super)로 가시성을 최소화하고 비공개 필드로 불변식을 보호한다
+  - pub use 재수출로 사용하기 쉬운 공개 API 경로를 설계한다
+  - 라이브러리 크레이트와 바이너리 크레이트를 한 패키지에서 분리해 구성한다
+  - 의존성 버전 규칙과 워크스페이스의 공유 빌드 구조를 설명한다
+  prerequisites:
+  - R06
+  weeks:
+  - 14
+  exercise_count: 4
+  allocation:
+    types:
+      implementation: 2
+      concept: 1
+      debugging: 0
+      algorithm: 0
+      review: 1
+      testing: 0
+    levels:
+    - 1
+    - 2
+    - 1
+    - 0
+    - 0
+  lessons:
+  - id: R12-L01
+    title: 모듈 시스템과 가시성
+    summary: mod 선언과 모듈 트리, 파일과 디렉터리로 모듈 나누기(모듈명.rs와 mod.rs), use와 경로(crate::, self::, super::), pub·pub(crate)·pub(super), 구조체 필드별 가시성과 생성자로 불변식 지키기, pub use 재수출, Java 패키지·접근 제어자와의 대비
+  - id: R12-L02
+    title: 패키지, 크레이트, 의존성
+    summary: 바이너리·라이브러리 크레이트와 lib.rs·main.rs를 함께 둔 패키지, main이 라이브러리를 사용하는 구조, Cargo.toml 의존성의 SemVer 호환 규칙과 Cargo.lock, features와 선택적 의존성, dev-dependencies, crates.io와 docs.rs에서 문서 읽기, 문서 주석과 cargo doc
+  - id: R12-L03
+    title: 워크스페이스와 빌드 단위
+    summary: '[workspace]와 members, 공유 target 디렉터리와 단일 Cargo.lock, 경로 의존성, 크레이트가 컴파일 단위라는 의미와 증분·병렬 컴파일, 링크 단계, 워크스페이스에서 기능이 합쳐지는 feature unification 주의점, Gradle 멀티 모듈과의 대비'
+  planned_examples: 4
+- id: R13
+  order: 13
+  title: 파일 시스템, I/O, 직렬화
+  summary: 경로와 파일을 다루는 std::fs, 버퍼링된 스트림 I/O, serde 기반 직렬화를 익혀 데이터를 안전하게 읽고 저장하는 프로그램을 만든다. 시스템 콜과 버퍼, 커널 페이지 캐시와 원자적 쓰기의 원리를 이해하고 I/O 경계를 분리해 테스트 가능한 구조를 설계한다.
+  objectives:
+  - Path와 PathBuf로 플랫폼에 독립적인 경로를 다루고 io::ErrorKind에 따라 오류를 분기한다
+  - BufReader와 BufWriter로 대용량 입력을 줄 단위로 처리하고 flush 시점을 관리한다
+  - serde와 serde_json으로 구조체를 직렬화·역직렬화하고 형식 오류를 처리한다
+  - 임시 파일과 rename으로 중단에도 손상되지 않는 저장을 구현한다
+  - 파일 I/O와 순수 로직을 분리하고 경계 입력을 검사하는 테스트를 작성한다
+  prerequisites:
+  - R07
+  - R10
+  - R12
+  weeks:
+  - 15
+  exercise_count: 6
+  allocation:
+    types:
+      implementation: 3
+      concept: 0
+      debugging: 1
+      algorithm: 0
+      review: 0
+      testing: 2
+    levels:
+    - 1
+    - 2
+    - 2
+    - 1
+    - 0
+  lessons:
+  - id: R13-L01
+    title: 경로와 파일 시스템
+    summary: Path·PathBuf와 OsStr, 경로 결합과 플랫폼별 구분자, fs::read_to_string·write·create_dir_all·read_dir·metadata, io::Error와 ErrorKind(NotFound, PermissionDenied, AlreadyExists) 분기, java.nio.file.Path·Files와의 대비
+  - id: R13-L02
+    title: 스트림 I/O와 버퍼링
+    summary: Read·Write 트레이트와 File, BufReader의 lines와 read_line(버퍼 재사용 시 clear 필요), BufWriter와 flush, drop 시 flush 오류가 사라지는 문제, stdin().lock()과 stdout().lock(), 시스템 콜 횟수와 버퍼 크기의 관계
+  - id: R13-L03
+    title: serde로 직렬화하기
+    summary: 'serde의 Serialize·Deserialize derive, serde_json의 to_string_pretty·from_str·from_reader, #[serde(rename, default, skip_serializing_if, deny_unknown_fields)], 열거형 표현 방식, 형식 오류 위치 보고, 스키마 변경과 하위 호환, toml·csv 크레이트 소개'
+  - id: R13-L04
+    title: 견고한 파일 처리의 원리
+    summary: 파일 디스크립터와 커널 페이지 캐시, 쓰기가 디스크에 닿는 시점과 sync_all, 부분 쓰기와 중단 시 손상, 임시 파일 작성 후 rename으로 원자적 교체하기, 순수 함수와 얇은 I/O 계층으로 나누는 설계, 테스트용 임시 디렉터리 관리
+  planned_examples: 7
+- id: R14
+  order: 14
+  title: 스마트 포인터, RAII, Drop
+  summary: Box, Rc, Weak, Cell, RefCell 같은 스마트 포인터로 재귀 자료구조, 공유 소유권, 내부 가변성을 표현하고 Drop을 이용한 RAII 패턴으로 자원 정리를 보장한다. 각 포인터의 메모리 표현과 런타임 비용을 이해해 단일 소유와 참조로 충분한 곳에서 남용하지 않는 판단력을 기른다.
+  objectives:
+  - Box로 재귀 타입을 정의하고 E0072 오류가 생기는 이유를 설명한다
+  - Drop을 구현한 가드 타입으로 스코프 종료 시 정리 작업을 보장한다
+  - Rc와 Weak로 공유 소유권과 부모 링크를 표현하고 참조 순환에 의한 누수를 막는다
+  - RefCell의 런타임 빌림 검사와 패닉 조건을 예측하고 빌림 범위를 조정해 수정한다
+  - 스마트 포인터의 메모리 배치와 비용을 근거로 단순한 소유 구조로 리팩터링한다
+  prerequisites:
+  - R08
+  - R09
+  weeks:
+  - 16
+  exercise_count: 8
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 1
+      algorithm: 2
+      review: 1
+      testing: 0
+    levels:
+    - 0
+    - 2
+    - 4
+    - 1
+    - 1
+  lessons:
+  - id: R14-L01
+    title: Box와 재귀 자료구조
+    summary: Box<T>로 힙에 값 두기, 크기를 알 수 없는 재귀 열거형과 E0072, Option<Box<Node>>로 만드는 연결 리스트와 트리, take·as_ref·as_mut로 노드 소유권 옮기기, Deref 트레이트와 역참조 강제 변환
+  - id: R14-L02
+    title: Drop과 RAII
+    summary: Drop 트레이트 구현, 변수는 선언 역순으로 필드는 선언 순으로 해제되는 규칙, std::mem::drop으로 조기 해제, 스코프 가드와 커밋·롤백 패턴, mem::take·replace·swap, 긴 연결 리스트의 재귀 drop이 스택을 넘치게 하는 문제, Java try-with-resources·finalizer와의 대비
+  - id: R14-L03
+    title: Rc와 Weak로 공유 소유권 표현하기
+    summary: Rc<T>의 참조 카운트와 Rc::clone의 비용, strong_count·weak_count, 불변 공유 구조와 구조 공유, Rc 순환이 만드는 메모리 누수, Weak와 upgrade로 부모 링크 만들기, 순환 참조도 회수하는 Java GC와의 대비
+  - id: R14-L04
+    title: Cell, RefCell과 내부 가변성
+    summary: '&self로 값을 바꾸는 내부 가변성, Copy 값용 Cell, borrow·borrow_mut와 런타임 빌림 검사, 이중 가변 빌림 시의 BorrowMutError 패닉과 try_borrow_mut, Rc<RefCell<T>> 패턴과 남용 신호, OnceCell로 지연 초기화'
+  - id: R14-L05
+    title: 스마트 포인터의 메모리 표현
+    summary: Box·Rc·RefCell의 메모리 배치(Rc 할당 블록의 strong·weak 카운트, RefCell의 빌림 상태 필드), Box<dyn Trait>의 팻 포인터, Option<Box<T>>의 니치 최적화, 필요할 때만 복제하는 Cow<'a, T>, 각 포인터의 런타임 비용 비교
+  planned_examples: 8
+- id: R15
+  order: 15
+  title: 스레드, Mutex, Arc, 채널
+  summary: OS 스레드와 공유 상태, 메시지 전달로 동시성 프로그램을 작성하고 Send·Sync 마커 트레이트가 데이터 경쟁을 컴파일 시점에 막는 원리를 이해한다. 교착 상태, 백프레셔, 정상 종료처럼 실무 동시성 문제를 다루고 sleep에 의존하지 않는 재현 가능한 동시성 테스트를 작성한다.
+  objectives:
+  - thread::spawn과 thread::scope의 소유권 요구 차이를 설명하고 상황에 맞게 사용한다
+  - Send와 Sync의 의미를 설명하고 Rc를 스레드로 넘길 때의 E0277 오류를 수정한다
+  - Arc<Mutex<T>>와 RwLock으로 공유 상태를 보호하고 락 범위와 락 순서를 설계한다
+  - 유한 버퍼 채널로 백프레셔가 있는 생산자·소비자 구조와 정상 종료를 구현한다
+  - 원자적 연산과 메모리 순서의 기본 개념을 설명하고 Barrier로 결정적인 동시성 테스트를 작성한다
+  prerequisites:
+  - R11
+  - R14
+  weeks:
+  - 17
+  exercise_count: 8
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 2
+      algorithm: 1
+      review: 0
+      testing: 1
+    levels:
+    - 0
+    - 2
+    - 3
+    - 2
+    - 1
+  lessons:
+  - id: R15-L01
+    title: 스레드와 소유권
+    summary: thread::spawn과 JoinHandle, move 클로저와 'static 요구의 이유, E0373, thread::scope로 지역 데이터를 빌려 쓰는 범위 스레드, join이 돌려주는 Result로 패닉 전파 받기, 스레드 생성 비용, Java Thread·Runnable과의 대비
+  - id: R15-L02
+    title: Send, Sync와 Arc
+    summary: Send(소유권을 다른 스레드로 넘길 수 있음)와 Sync(공유 참조를 넘길 수 있음)의 정의, Rc와 RefCell이 각각 Send·Sync가 아닌 이유와 E0277 메시지, Arc의 원자적 참조 카운트, 타입 시스템이 데이터 경쟁을 막는 원리
+  - id: R15-L03
+    title: Mutex, RwLock, Condvar
+    summary: Arc<Mutex<T>>와 MutexGuard의 RAII 해제, 락 범위 최소화, 패닉으로 인한 독살(poisoning), RwLock의 읽기·쓰기 구분, 교착 상태의 네 조건과 일관된 락 순서, Condvar로 조건 대기와 가짜 깨어남, Java synchronized·ReentrantLock과의 대비
+  - id: R15-L04
+    title: 채널과 메시지 전달
+    summary: mpsc::channel과 다중 생산자, sync_channel의 유한 버퍼와 백프레셔, 모든 Sender가 drop되면 수신이 끝나는 종료 신호, 작업자 풀과 파이프라인 구조, 공유 상태와 메시지 전달의 선택 기준, crossbeam-channel 소개
+  - id: R15-L05
+    title: 원자적 연산과 메모리 모델
+    summary: AtomicBool·AtomicUsize, fetch_add와 compare_exchange, Relaxed·Acquire·Release·SeqCst 순서의 직관과 happens-before, 캐시 일관성과 거짓 공유(false sharing), rayon 데이터 병렬 소개, Barrier와 채널로 sleep 없이 재현 가능한 동시성 테스트 만들기
+  planned_examples: 9
+- id: R16
+  order: 16
+  title: 비동기, Future, 런타임
+  summary: async/await와 Future 트레이트로 I/O 대기가 많은 작업을 적은 스레드로 처리하는 방식을 익힌다. tokio 런타임의 태스크, 타이머, 비동기 채널과 동기화 도구를 사용하고, 컴파일러가 만드는 상태 기계와 Pin, Waker, 취소 안전성의 원리를 이해한다.
+  objectives:
+  - async fn이 Future를 반환하는 방식과 poll 기반 실행 모델을 설명한다
+  - tokio의 spawn, join!, select!, timeout으로 비동기 작업을 조합한다
+  - 런타임 스레드를 막는 블로킹 호출을 찾아 spawn_blocking 등으로 격리한다
+  - Semaphore와 유한 mpsc 채널로 동시성 제한과 백프레셔를 구현한다
+  - select! 안의 Future가 취소될 때의 동작을 예측하고 취소 안전한 루프를 설계한다
+  - 일시 정지된 테스트 시계로 시간에 의존하는 비동기 코드를 결정적으로 테스트한다
+  prerequisites:
+  - R11
+  - R15
+  weeks:
+  - 19
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 4
+      concept: 1
+      debugging: 1
+      algorithm: 0
+      review: 0
+      testing: 1
+    levels:
+    - 0
+    - 2
+    - 3
+    - 1
+    - 1
+  lessons:
+  - id: R16-L01
+    title: async/await와 Future
+    summary: I/O 대기와 스레드당 연결 모델의 비용, async fn과 .await, Future 트레이트의 poll과 Poll::Ready·Pending, Future는 poll되기 전까지 아무 일도 하지 않는다는 점, 실행기(executor)가 필요한 이유, Java CompletableFuture·가상 스레드와의 대비
+  - id: R16-L02
+    title: tokio 런타임과 태스크
+    summary: '#[tokio::main]과 멀티 스레드·current_thread 런타임, tokio::spawn과 Send + ''static 요구, JoinHandle과 JoinSet, 작업 훔치기 스케줄러, 블로킹 호출이 작업자 스레드를 멈추는 문제와 spawn_blocking, #[tokio::test]'
+  - id: R16-L03
+    title: 동시 실행 조합과 취소
+    summary: join!·try_join!, select!와 분기 선택 규칙, tokio::time의 sleep·timeout·interval, Future drop이 곧 취소라는 모델, 취소 안전성(cancellation safety)과 안전하지 않은 연산 예, start_paused로 시간을 제어하는 테스트, 재시도와 지수 백오프
+  - id: R16-L04
+    title: 비동기 채널과 동기화
+    summary: tokio::sync의 mpsc(유한 버퍼 백프레셔)·oneshot·broadcast·watch, .await를 가로질러 락을 잡아야 할 때의 tokio::sync::Mutex와 그렇지 않을 때의 std Mutex, Semaphore로 동시 실행 수 제한, 종료 신호 전파와 tokio-util의 CancellationToken
+  - id: R16-L05
+    title: Future의 내부 구조와 Pin
+    summary: async 블록이 컴파일러가 생성한 상태 기계 열거형이 되는 과정, 자기 참조 상태와 Pin이 필요한 이유, Waker 등록과 이벤트 루프(epoll·kqueue·IOCP), 협력적 스케줄링과 양보, 직접 Future를 구현하고 간단한 block_on 실행기 만들기
+  planned_examples: 8
+- id: R17
+  order: 17
+  title: TCP/UDP, 소켓, 프로토콜
+  summary: std::net의 블로킹 소켓과 스레드로 TCP·UDP 서버와 클라이언트를 구현하며 바이트 스트림 위에 메시지 경계를 세우는 프로토콜 설계를 익힌다. 부분 읽기·쓰기, 타임아웃, 패킷 손실, 느린 클라이언트 같은 실제 네트워크 상황에 견디는 프로그램을 작성하고 비동기 네트워킹(R18)으로 넘어갈 기반을 만든다.
+  objectives:
+  - 소켓이 커널 객체라는 관점에서 TCP 연결 수립·종료와 UDP 데이터그램 전송 과정을 설명한다
+  - TcpListener와 TcpStream으로 연결당 스레드 서버와 클라이언트를 구현한다
+  - 줄 구분과 길이 접두 방식으로 메시지 프레이밍을 설계하고 부분 읽기를 처리하는 디코더를 구현한다
+  - UdpSocket으로 손실과 순서 뒤바뀜을 고려한 확인 응답·재전송 프로토콜을 구현한다
+  - 타임아웃, 연결 수 제한, 하프 클로즈로 견고한 네트워크 서버를 설계한다
+  prerequisites:
+  - R13
+  - R15
+  weeks:
+  - 20
+  exercise_count: 7
+  allocation:
+    types:
+      implementation: 4
+      concept: 1
+      debugging: 1
+      algorithm: 0
+      review: 0
+      testing: 1
+    levels:
+    - 0
+    - 2
+    - 2
+    - 2
+    - 1
+  lessons:
+  - id: R17-L01
+    title: 네트워크와 소켓 모델
+    summary: TCP/IP 계층과 포트, 3-way 핸드셰이크와 4-way 종료, TIME_WAIT, 소켓이 커널 객체이자 파일 디스크립터라는 점, 송수신 커널 버퍼, 연결 지향 스트림과 데이터그램의 차이, Java Socket·ServerSocket과의 대비
+  - id: R17-L02
+    title: std::net으로 만드는 TCP 서버와 클라이언트
+    summary: TcpListener::bind와 incoming, TcpStream의 read·write, 연결당 스레드 모델, read가 0을 반환하는 EOF의 의미, shutdown과 하프 클로즈, set_read_timeout, 포트 0으로 임시 포트를 받아 테스트하기, set_nodelay와 Nagle 알고리즘
+  - id: R17-L03
+    title: 바이트 스트림 위의 프로토콜 설계
+    summary: TCP에는 메시지 경계가 없다는 사실, 부분 read와 write, read_exact와 write_all, 줄 구분 프레이밍과 길이 접두 프레이밍, to_be_bytes·from_be_bytes와 네트워크 바이트 순서, 최대 프레임 크기 검증, 누적 버퍼 기반 상태 기계 디코더, bytes 크레이트 소개
+  - id: R17-L04
+    title: UDP와 데이터그램 프로토콜
+    summary: UdpSocket의 send_to·recv_from과 connect, 손실·중복·순서 뒤바뀜, 수신 버퍼보다 큰 데이터그램의 절단, 시퀀스 번호와 래핑 비교, 확인 응답과 재전송 타이머, 정지 대기와 슬라이딩 윈도, DNS 메시지 구조 예
+  - id: R17-L05
+    title: 견고한 네트워크 프로그램
+    summary: 읽기·쓰기 타임아웃과 느린 클라이언트(slowloris), 연결 수 제한과 거절 응답, ConnectionReset·BrokenPipe·WouldBlock 오류 처리, 논블로킹 소켓과 이벤트 루프 개념(mio 소개, R18의 tokio와 연결), 정상 종료와 로깅
+  planned_examples: 8
+- id: R18
+  order: 18
+  title: 비동기 HTTP 서버, 웹 프레임워크
+  summary: HTTP/1.1 메시지 구조를 tokio 소켓 위에서 직접 다뤄 본 뒤 axum과 tower로 라우팅, 추출자, 미들웨어, 오류 응답 규약을 갖춘 웹 서버를 구현한다. 요청 하나가 연결 수락부터 응답 직렬화까지 거치는 경로를 이해하고 타임아웃, 동시성 제한, 정상 종료 같은 운영 요구를 반영한다.
+  objectives:
+  - HTTP/1.1 요청과 응답의 구조를 설명하고 tokio TcpListener 위에서 최소 응답기를 구현한다
+  - axum의 Router, 핸들러, 추출자(Path, Query, Json, State)로 JSON API를 구현한다
+  - 사용자 정의 오류 타입에 IntoResponse를 구현해 일관된 오류 응답을 제공한다
+  - tower 미들웨어로 타임아웃, 동시성 제한, 요청 추적을 적용한다
+  - 공유 상태의 경쟁 조건을 찾아 수정하고 서버 없이 라우터를 호출하는 테스트를 작성한다
+  prerequisites:
+  - R16
+  - R17
+  weeks:
+  - 21
+  exercise_count: 6
+  allocation:
+    types:
+      implementation: 3
+      concept: 0
+      debugging: 1
+      algorithm: 0
+      review: 1
+      testing: 1
+    levels:
+    - 0
+    - 1
+    - 2
+    - 2
+    - 1
+  lessons:
+  - id: R18-L01
+    title: HTTP/1.1 메시지와 최소 서버
+    summary: 요청 줄·헤더·본문, Content-Length와 chunked 전송, keep-alive, 상태 코드의 의미, tokio::net::TcpListener와 AsyncBufReadExt로 요청을 파싱하는 최소 서버, 헤더 크기 제한 같은 파싱 방어
+  - id: R18-L02
+    title: axum 라우팅, 핸들러, 추출자
+    summary: Router와 메서드 라우팅, async fn 핸들러, Path·Query·Json·State 추출자, IntoResponse와 (StatusCode, Json) 응답, Arc로 감싼 공유 상태와 RwLock, serde로 요청·응답 본문 정의, Spring MVC @RestController와의 대비
+  - id: R18-L03
+    title: 미들웨어와 오류 응답
+    summary: tower의 Service·Layer 개념, tower-http의 TraceLayer·TimeoutLayer·CorsLayer, 사용자 정의 AppError와 IntoResponse로 일관된 오류 본문 만들기, tracing으로 구조화 로깅, with_graceful_shutdown으로 정상 종료
+  - id: R18-L04
+    title: 웹 서버의 내부 동작과 테스트
+    summary: hyper가 연결마다 태스크를 띄우는 구조, 요청 하나의 수명(accept, 파싱, 라우팅, 핸들러 Future, 응답 직렬화), 핸들러 Future가 Send여야 하는 이유, 동시성 제한과 백프레셔, tower::ServiceExt::oneshot으로 서버 없이 라우터를 호출하는 테스트
+  planned_examples: 6
+- id: R19
+  order: 19
+  title: 데이터베이스, API 설계, 테스트
+  summary: sqlx와 SQLite로 저장소 계층을 구현하고 트랜잭션, 인덱스, 커넥션 풀의 동작을 이해한다. 자원 중심 REST API 설계 원칙과 멱등성·페이지네이션 규약을 적용하고, 가짜 저장소·메모리 DB·라우터 통합 테스트를 조합한 백엔드 테스트 전략을 세운다.
+  objectives:
+  - sqlx로 연결 풀, 마이그레이션, 바인딩 매개변수를 사용하는 저장소 계층을 구현한다
+  - 트랜잭션과 RAII 롤백으로 여러 쓰기 작업의 원자성을 보장한다
+  - 자원 모델, 상태 코드, 오류 형식, 커서 페이지네이션, 멱등성 키를 갖춘 API를 설계한다
+  - 핸들러, 서비스, 저장소 계층을 트레이트로 분리하고 SQL 인젝션 위험을 제거한다
+  - 가짜 저장소와 메모리 SQLite로 계층별 테스트를 작성해 결함을 검출한다
+  prerequisites:
+  - R13
+  - R18
+  weeks:
+  - 22
+  exercise_count: 6
+  allocation:
+    types:
+      implementation: 2
+      concept: 0
+      debugging: 0
+      algorithm: 1
+      review: 1
+      testing: 2
+    levels:
+    - 0
+    - 1
+    - 3
+    - 2
+    - 0
+  lessons:
+  - id: R19-L01
+    title: sqlx와 SQLite로 데이터 접근하기
+    summary: 'SQLite 파일·메모리 DB, sqlx의 SqlitePool과 연결 문자열 sqlite::memory:, query와 query_as, bind로 매개변수 바인딩(SQL 인젝션 방지), FromRow 매핑, sqlx::migrate!로 마이그레이션, 컴파일 시점 검증 query! 매크로와 오프라인 모드, JDBC·JPA와의 대비'
+  - id: R19-L02
+    title: 트랜잭션, 인덱스, 커넥션 풀
+    summary: BEGIN·COMMIT·ROLLBACK, sqlx Transaction이 drop될 때 자동 롤백되는 RAII 구조, 격리 수준과 SQLite의 쓰기 잠금·busy_timeout, version 열을 이용한 낙관적 잠금, B-트리 인덱스와 EXPLAIN QUERY PLAN, 커넥션 풀의 대기열·acquire 타임아웃·고갈
+  - id: R19-L03
+    title: REST API 설계 원칙
+    summary: 자원 모델링과 URI, 메서드의 안전성과 멱등성, 상태 코드 선택, 오프셋 대 커서(keyset) 페이지네이션, 필터와 정렬 매개변수, problem+json(RFC 9457) 오류 형식, Idempotency-Key 헤더, 핸들러·서비스·저장소 계층과 저장소 트레이트
+  - id: R19-L04
+    title: 백엔드 테스트 전략
+    summary: 테스트 피라미드와 계층별 책임, 저장소 트레이트의 가짜 구현으로 서비스 단위 테스트, 메모리 SQLite와 #[sqlx::test]로 저장소 테스트, oneshot으로 라우터 통합 테스트, 테스트 격리와 픽스처, 실패 메시지가 원인을 드러내는 테스트 이름 짓기
+  planned_examples: 6
+- id: R20
+  order: 20
+  title: Unsafe 기초, FFI, 벤치마킹, 최적화
+  summary: unsafe가 허용하는 다섯 가지 능력과 미정의 동작의 범위를 이해하고, 안전성 불변식을 문서화한 작은 unsafe 경계 위에 안전한 추상화를 만든다. C ABI로 다른 언어와 연결하는 FFI를 다루고, 벤치마크와 프로파일링으로 측정한 근거에 따라 할당·메모리 배치·알고리즘을 최적화한다.
+  objectives:
+  - unsafe의 다섯 가지 능력과 대표적인 미정의 동작을 설명하고 코드에서 UB를 판별한다
+  - 원시 포인터를 사용하는 코드를 SAFETY 주석으로 문서화된 안전한 API로 감싼다
+  - repr(C), CString, CStr, 콜백을 사용해 C 함수를 호출하고 Rust 기능을 C ABI로 노출한다
+  - criterion과 black_box로 마이크로벤치마크를 작성하고 측정 함정을 피한다
+  - 할당 감소, 캐시 친화적 배치, 경계 검사 제거로 측정 가능한 성능 개선을 만든다
+  prerequisites:
+  - R09
+  - R14
+  - R15
+  weeks:
+  - 24
+  exercise_count: 9
+  allocation:
+    types:
+      implementation: 3
+      concept: 1
+      debugging: 1
+      algorithm: 2
+      review: 2
+      testing: 0
+    levels:
+    - 0
+    - 0
+    - 3
+    - 4
+    - 2
+  lessons:
+  - id: R20-L01
+    title: unsafe의 의미와 미정의 동작
+    summary: 원시 포인터 역참조, unsafe 함수 호출, 가변 static 접근, unsafe 트레이트 구현, union 필드 읽기의 다섯 능력, unsafe가 빌림 검사를 끄지 않는다는 점, 댕글링·별칭 규칙 위반·정렬 위반·초기화되지 않은 메모리 같은 미정의 동작, 에디션 2024의 unsafe_op_in_unsafe_fn 경고와 static mut 참조 금지
+  - id: R20-L02
+    title: 안전한 추상화 설계
+    summary: 안전성 불변식과 SAFETY 주석, unsafe 범위 최소화, 원시 포인터로 split_at_mut 직접 구현하기, NonNull과 MaybeUninit, 공개 API가 UB를 허용하면 불건전(unsound)하다는 판단 기준, Miri로 UB 검출하기
+  - id: R20-L03
+    title: FFI와 C ABI
+    summary: 'unsafe extern "C" 블록으로 C 함수 선언·호출(에디션 2024), #[unsafe(no_mangle)]과 extern "C" fn으로 노출, #[repr(C)] 구조체, CString·CStr과 널 종료 문자열, 경계를 넘는 소유권과 해제 책임, 불투명 핸들, 콜백과 void* 사용자 데이터, panic이 경계를 넘지 않게 하는 catch_unwind, bindgen·cbindgen 소개, Java JNI와의 대비'
+  - id: R20-L04
+    title: 벤치마킹과 프로파일링
+    summary: criterion 크레이트의 워밍업·반복 측정·통계 보고, std::hint::black_box, 상수 접기와 죽은 코드 제거·캐시 상태 같은 마이크로벤치마크 함정, release와 debug 성능 차이, perf와 flamegraph로 병목 찾기, 측정·가설·변경·재측정의 반복
+  - id: R20-L05
+    title: 최적화 기법과 그 원리
+    summary: 할당 줄이기(with_capacity, 버퍼 재사용, 빌린 데이터 활용), 구조체 배열 대 배열 구조체와 캐시 지역성, 경계 검사 제거와 반복자, 인라이닝, SWAR 같은 단어 단위 처리, opt-level·lto·codegen-units 설정, 미세 최적화보다 알고리즘 개선이 먼저라는 원칙
+  planned_examples: 8

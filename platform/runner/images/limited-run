@@ -1,0 +1,25 @@
+#!/bin/bash
+# limited-run <timeout_s> <max_output_bytes> <cmd> [args...]
+#
+# 샌드박스 컨테이너 안에서 명령 하나를 시간 제한과 출력 크기 제한을 걸어 실행한다.
+# 표준 입력은 명령에 그대로 전달된다. 결과는 호스트의 실행 관리자가 해석할 수 있도록
+#   LR1 <exit_code> <elapsed_ms> <stdout_size> <stderr_size> <stdout_emitted> <stderr_emitted>\n
+# 한 줄 뒤에 stdout 바이트, stderr 바이트를 차례로 내보낸다.
+# 명령의 출력은 컨테이너 안의 tmpfs 파일로만 쌓이므로 제한을 넘는 출력이 호스트로 흘러가지 않는다.
+set -u
+t="$1"; max="$2"; shift 2
+d=$(mktemp -d /tmp/.lr.XXXXXX) || { printf 'LR1 97 0 0 0 0 0\n'; exit 0; }
+start=$(date +%s%N)
+timeout -s KILL "$t" "$@" >"$d/out" 2>"$d/err"
+code=$?
+end=$(date +%s%N)
+ms=$(( (end - start) / 1000000 ))
+so=$(stat -c %s "$d/out" 2>/dev/null || echo 0)
+se=$(stat -c %s "$d/err" 2>/dev/null || echo 0)
+eo=$so; [ "$eo" -gt "$max" ] && eo=$max
+ee=$se; [ "$ee" -gt "$max" ] && ee=$max
+printf 'LR1 %d %d %d %d %d %d\n' "$code" "$ms" "$so" "$se" "$eo" "$ee"
+head -c "$eo" "$d/out"
+head -c "$ee" "$d/err"
+rm -rf "$d"
+exit 0
