@@ -682,7 +682,7 @@ units:
   lessons:
   - id: R15-L01
     title: 스레드와 소유권
-    summary: thread::spawn과 JoinHandle, move 클로저와 'static 요구의 이유, E0373, thread::scope로 지역 데이터를 빌려 쓰는 범위 스레드, join이 돌려주는 Result로 패닉 전파 받기, 스레드 생성 비용, Java Thread·Runnable과의 대비
+    summary: thread::spawn과 JoinHandle, move 클로저와 'static 요구의 이유, E0373, thread::scope로 지역 데이터를 빌려 쓰는 범위 스레드, join이 돌려주는 Result로 패닉 전파 받기와 catch_unwind로 작업 단위 패닉 격리하기, 스레드 생성 비용, Java Thread·Runnable과의 대비
   - id: R15-L02
     title: Send, Sync와 Arc
     summary: Send(소유권을 다른 스레드로 넘길 수 있음)와 Sync(공유 참조를 넘길 수 있음)의 정의, Rc와 RefCell이 각각 Send·Sync가 아닌 이유와 E0277 메시지, Arc의 원자적 참조 카운트, 타입 시스템이 데이터 경쟁을 막는 원리

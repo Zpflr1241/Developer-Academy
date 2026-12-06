@@ -1,5 +1,195 @@
 track: rust
 exercises:
+# ── R01 Rust, Cargo, 컴파일 과정 ──
+- id: R01-E01
+  unit: R01
+  title: Cargo 명령과 프로젝트 파일의 역할 구분
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: cargo build·run·check·test 명령과 Cargo.toml·Cargo.lock·target 디렉터리가 각각 어떤 일을 하는지 상황별로 판별한다
+  concepts: [Cargo.toml, Cargo.lock, cargo check, 빌드 프로필]
+  lesson: R01-L02
+- id: R01-E02
+  unit: R01
+  title: 컴파일 시점 오류와 실행 시점 panic 구분
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 주어진 코드의 문제가 컴파일 단계에서 거부되는지 실행 중 panic으로 드러나는지 판단하고 Java의 바이트코드·JVM 실행 모델과의 차이를 설명한다
+  concepts: [AOT 컴파일, 컴파일 오류, panic, JVM 대비]
+  lesson: R01-L03
+- id: R01-E03
+  unit: R01
+  title: 테스트 실패 메시지를 따라 첫 함수 완성하기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: cargo test 실패 출력의 테스트 이름과 left·right 값을 읽고 주어진 시그니처의 정수 계산 함수들을 완성해 모든 공개 테스트를 통과시킨다
+  concepts: [cargo test, assert_eq, 통합 테스트]
+  lesson: R01-L05
+- id: R01-E04
+  unit: R01
+  title: 컴파일러 진단을 읽고 첫 프로그램 고치기
+  type: debugging
+  level: 2
+  grading_mode: stdio
+  starter: compile_error
+  estimated_minutes: 25
+  objective: E0425(정의되지 않은 이름), 서식 인자 개수 불일치, 매크로 호출 표기 누락 오류를 진단 메시지의 위치와 help 제안을 근거로 수정해 기대 출력을 만든다
+  concepts: [컴파일러 진단, E0425, println! 서식]
+  lesson: R01-L04
+# ── R02 변수, 자료형, 함수, 표현식 ──
+- id: R02-E01
+  unit: R02
+  title: 문과 표현식, 섀도잉 결과 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 세미콜론 유무에 따른 블록의 값과 섀도잉 이후 변수의 타입·값을 추적해 출력과 컴파일 여부를 예측한다
+  concepts: [표현식, 세미콜론, 섀도잉, 유닛 타입]
+  lesson: R02-L04
+- id: R02-E02
+  unit: R02
+  title: 단위 변환 함수와 명시적 형변환
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: 정수와 부동소수점 사이를 as로 명시 변환하며 바이트 수를 KiB로 올림 환산하고 온도를 변환하는 함수를 마지막 표현식으로 값을 반환하도록 구현한다
+  concepts: [as 캐스팅, 정수 나눗셈 올림, 마지막 표현식 반환]
+  lesson: R02-L03
+- id: R02-E03
+  unit: R02
+  title: 튜플로 시간을 분해하고 다시 합치기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: 초 단위 값을 (시, 분, 초) 튜플로 분해하고 구조 분해로 받아 다시 합치는 함수를 구현해 왕복 변환이 원래 값을 보존하게 한다
+  concepts: [튜플, 구조 분해, 나머지 연산]
+  lesson: R02-L02
+- id: R02-E04
+  unit: R02
+  title: 불변 변수와 타입 불일치 컴파일 오류 수정
+  type: debugging
+  level: 1
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 20
+  objective: E0384(불변 변수 재대입)와 E0308(정수 타입 불일치, 세미콜론 때문에 ()가 된 반환값) 오류를 메시지에 근거해 mut, as, 세미콜론 제거 중 알맞은 방법으로 수정한다
+  concepts: [E0384, E0308, mut, 세미콜론]
+  lesson: R02-L01
+- id: R02-E05
+  unit: R02
+  title: 포화·래핑 연산으로 계수기와 시퀀스 번호 다루기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: 상한에서 멈추는 포화 계수기와 u16 시퀀스 번호의 래핑 거리 계산을 구현해 debug 빌드에서도 오버플로 panic 없이 명세대로 동작하게 한다
+  concepts: [saturating_add, wrapping_sub, 오버플로, u16]
+  lesson: R02-L03
+- id: R02-E06
+  unit: R02
+  title: 구간 안 배수의 개수와 합을 128비트로 계산하기
+  type: algorithm
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 30
+  objective: 반복 없이 공식만으로 [L, R] 구간에 있는 K 배수의 개수와 합을 구하면서 중간 곱셈이 넘치지 않는 정수 타입을 선택한다
+  concepts: [정수 범위 선택, i128, 등차수열 합]
+  lesson: R02-L02
+# ── R03 제어문과 패턴 매칭 ──
+- id: R03-E01
+  unit: R03
+  title: match 분기 선택과 반복 횟수 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 범위·다중 패턴과 가드가 섞인 match에서 선택되는 분기와 범위 반복의 실행 횟수를 추적해 출력을 예측한다
+  concepts: [match, 매치 가드, 범위 반복]
+  lesson: R03-L02
+- id: R03-E02
+  unit: R03
+  title: 범위 패턴과 가드로 입력 분류하기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: 문자와 정수를 범위 패턴, 다중 패턴, 가드로 분류하는 함수를 와일드카드에 기대지 않고 철저성 검사를 통과하도록 구현한다
+  concepts: [범위 패턴, 다중 패턴, 철저성 검사]
+  lesson: R03-L02
+- id: R03-E03
+  unit: R03
+  title: loop의 break 값과 레이블로 탐색 결과 반환하기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: break 값을 돌려주는 loop와 레이블 붙은 중첩 반복 탈출로 조건을 처음 만족하는 값과 좌표를 찾는 함수를 구현한다
+  concepts: [loop 표현식, break 값, 루프 레이블]
+  lesson: R03-L01
+- id: R03-E04
+  unit: R03
+  title: 철저하지 않은 match와 분기 타입 불일치 수정
+  type: debugging
+  level: 1
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 20
+  objective: E0004(처리되지 않은 패턴)와 if·match 분기의 타입 불일치(E0308)를 누락된 경우를 채워 수정하고 무조건 _로 덮는 수정이 왜 위험한지 판단한다
+  concepts: [E0004, E0308, 와일드카드 남용]
+  lesson: R03-L04
+- id: R03-E05
+  unit: R03
+  title: 튜플 패턴으로 상태 전이 표 구현하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: (현재 상태, 입력 문자 종류) 튜플을 match해 부호 있는 정수와 소수 문자열을 판별하는 유한 상태 기계를 구현한다
+  concepts: [튜플 패턴, 상태 기계, chars]
+  lesson: R03-L03
+- id: R03-E06
+  unit: R03
+  title: 에라토스테네스의 체로 구간 소수 세기
+  type: algorithm
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 35
+  objective: step_by와 범위 반복으로 체를 구성하고 제곱근까지만 지우는 경계를 정한 뒤 누적 합으로 여러 구간 질의의 소수 개수를 빠르게 답한다
+  concepts: [step_by, 에라토스테네스의 체, 누적 합]
+  lesson: R03-L01
+- id: R03-E07
+  unit: R03
+  title: 방향 튜플로 나선형 격자 채우기
+  type: algorithm
+  level: 3
+  grading_mode: stdio
+  starter: none
+  estimated_minutes: 45
+  objective: 방향 전환을 튜플 match로 표현하고 경계와 방문 여부를 검사해 N×M 격자를 나선 순서로 채워 출력하는 프로그램을 입력 처리부터 직접 작성한다
+  concepts: [튜플 패턴, 격자 순회, 경계 검사]
+  lesson: R03-L03
 # ── R04 스택, 힙, 소유권, Move, Copy (대표 단원, 제작 완료 대상) ──
 - id: R04-E01
   unit: R04
@@ -133,3 +323,1350 @@ exercises:
   objective: 동작은 하지만 clone으로 오류를 덮은 코드를 소유권 흐름을 분석해 복제 없이 동작하도록 재구성한다
   concepts: [clone 비용, 소유권 설계, 리팩터링]
   lesson: R04-L04
+# ── R05 참조, 빌림, 가변성, Slice ──
+- id: R05-E01
+  unit: R05
+  title: 빌림 규칙 위반 여부 판별
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 공유 참조와 가변 참조가 섞인 코드 조각마다 공유 XOR 가변 규칙을 적용해 컴파일 여부를 판별한다
+  concepts: ["&T", "&mut T", 공유 XOR 가변]
+  lesson: R05-L02
+- id: R05-E02
+  unit: R05
+  title: 소유권을 가져가지 않는 문자열 통계 함수
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: '&str과 &[String]을 받아 단어 수와 최장 단어 길이를 계산하고 호출 뒤에도 호출자가 원래 값을 계속 쓸 수 있도록 함수를 구현한다'
+  concepts: ["&str", 빌림, 자동 역참조]
+  lesson: R05-L01
+- id: R05-E03
+  unit: R05
+  title: 슬라이스 범위와 팻 포인터 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 범위 인덱싱으로 얻은 슬라이스의 내용과 길이, 원본과의 메모리 공유 여부, 범위를 벗어날 때의 panic 여부를 예측한다
+  concepts: [슬라이스, 팻 포인터, 범위 인덱싱]
+  lesson: R05-L04
+- id: R05-E04
+  unit: R05
+  title: 가변 참조로 제자리 정규화하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: '&mut [f64]와 &mut String을 받아 새 컬렉션을 만들지 않고 값 범위를 고정·정규화하고 접미사를 덧붙이는 함수를 구현한다'
+  concepts: ["&mut [T]", 제자리 수정, "&mut String"]
+  lesson: R05-L02
+- id: R05-E05
+  unit: R05
+  title: 동시 가변 빌림 E0499·E0502 수정
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 30
+  objective: 반복 중 push, 같은 벡터의 두 원소에 대한 동시 가변 빌림, 공유 참조가 살아 있는 동안의 수정으로 생긴 E0499·E0502를 빌림 범위 조정과 split_at_mut로 수정한다
+  concepts: [E0499, E0502, split_at_mut, 빌림 범위]
+  lesson: R05-L02
+- id: R05-E06
+  unit: R05
+  title: NLL로 빌림이 끝나는 지점 찾기
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 참조의 마지막 사용 지점을 찾아 NLL 기준으로 빌림이 끝나는 위치를 고르고 2단계 빌림과 재빌림이 허용되는 이유를 설명한다
+  concepts: [NLL, 2단계 빌림, 재빌림]
+  lesson: R05-L03
+- id: R05-E07
+  unit: R05
+  title: 투 포인터로 정렬 슬라이스 제자리 중복 제거
+  type: algorithm
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: 정렬된 &mut [i32]에서 읽기·쓰기 두 인덱스로 중복을 제거하고 유효한 앞부분의 길이를 반환해 추가 메모리 없이 O(n)으로 처리한다
+  concepts: [투 포인터, "&mut [T]", 제자리 알고리즘]
+  lesson: R05-L06
+- id: R05-E08
+  unit: R05
+  title: 복사 없이 key=value 줄을 슬라이스로 분해하기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 40
+  objective: 입력 &str 하나에서 빌린 키·값 슬라이스를 튜플로 반환하면서 앞뒤 공백과 구분자 없는 줄을 명세대로 처리해 새 String 할당 없이 설정 줄을 해석한다
+  concepts: [문자열 슬라이스, 생략 규칙, 할당 회피]
+  lesson: R05-L05
+- id: R05-E09
+  unit: R05
+  title: 제자리 회전 함수의 경계 결함 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 40
+  objective: 세 번 뒤집기로 구현한 슬라이스 회전 함수에서 빈 슬라이스, 회전 수가 길이 이상인 경우, 끝 인덱스 off-by-one 결함을 실패한 테스트로부터 찾아 수정한다
+  concepts: [off-by-one, 슬라이스 경계, 세 번 뒤집기]
+  lesson: R05-L06
+- id: R05-E10
+  unit: R05
+  title: 하한·상한 이분 탐색으로 범위 질의 답하기
+  type: algorithm
+  level: 3
+  grading_mode: stdio
+  starter: none
+  estimated_minutes: 45
+  objective: 정렬된 슬라이스에 하한·상한 이분 탐색을 반열린 구간으로 직접 구현해 대량의 [a, b] 범위 개수 질의를 각각 O(log n)에 답한다
+  concepts: [이분 탐색, 반열린 구간, 대량 입력]
+  lesson: R05-L06
+- id: R05-E11
+  unit: R05
+  title: 슬라이스 패턴으로 명령 인자 해석하기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 45
+  objective: '&[&str] 형태의 명령 인자를 [cmd, rest @ ..] 같은 슬라이스 패턴으로 분해해 하위 명령과 인자 개수에 따라 동작을 결정하는 해석기를 설계한다'
+  concepts: [슬라이스 패턴, "@ 바인딩", "&[&str]"]
+  lesson: R05-L05
+- id: R05-E12
+  unit: R05
+  title: 소유권을 빼앗는 API를 빌림 API로 재설계
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 60
+  objective: String·Vec을 값으로 받아 되돌려 주거나 &String·&Vec<T>를 받는 함수들을 읽기·수정·소비 목적에 맞는 &str, &[T], &mut [T] 시그니처로 바꾸고 호출부를 단순화한다
+  concepts: [시그니처 설계, "&str", "&[T]", 역참조 강제 변환]
+  lesson: R05-L05
+# ── R06 구조체, 열거형, 메서드 ──
+- id: R06-E01
+  unit: R06
+  title: 메서드 수신자와 구조체 갱신 문법 결과 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: self·&self·&mut self 메서드 호출 뒤 값의 사용 가능 여부와 ..base 갱신 문법에서 이동되는 필드를 판단해 컴파일 여부와 출력을 예측한다
+  concepts: [메서드 수신자, 구조체 갱신 문법, 부분 이동]
+  lesson: R06-L02
+- id: R06-E02
+  unit: R06
+  title: Copy 가능한 2차원 벡터 값 타입 만들기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: derive로 Copy·PartialEq·Debug를 갖춘 2차원 벡터 구조체에 연관 함수와 &self·&mut self 메서드를 구현한다
+  concepts: [구조체, 연관 함수, derive]
+  lesson: R06-L02
+- id: R06-E03
+  unit: R06
+  title: 열거형 명령으로 로봇 위치 갱신하기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: 데이터를 가진 variant로 이동·회전·초기화 명령을 표현하고 match로 로봇 상태 구조체를 갱신하는 메서드를 구현한다
+  concepts: [열거형, 데이터를 가진 variant, match]
+  lesson: R06-L03
+- id: R06-E04
+  unit: R06
+  title: 주문 상태 기계를 열거형으로 모델링하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: partial
+  estimated_minutes: 35
+  objective: 상태마다 필요한 데이터만 갖는 열거형으로 주문 생명주기를 표현하고 self를 소비해 다음 상태를 돌려주는 전이 메서드에서 허용되지 않는 전이를 거절 상태로 처리한다
+  concepts: [상태 기계, self 소비, 불가능한 상태 제거]
+  lesson: R06-L03
+- id: R06-E05
+  unit: R06
+  title: 재고 구조체 메서드의 불변식 테스트 작성
+  type: testing
+  level: 2
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 입고·출고·예약 메서드의 명세에서 재고 수량 불변식과 경계 조건을 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [불변식, 경계값, 변이 검출]
+  lesson: R06-L02
+- id: R06-E06
+  unit: R06
+  title: 토큰 열거형으로 후위 표기식 계산하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: partial
+  estimated_minutes: 35
+  objective: 숫자와 연산자를 variant로 갖는 토큰 열거형을 정의하고 중첩 패턴으로 분해해 Vec 스택 기반 후위 표기식 계산기를 구현한다
+  concepts: [열거형 패턴, 중첩 분해, 스택]
+  lesson: R06-L04
+- id: R06-E07
+  unit: R06
+  title: 불리언 플래그 묶음을 열거형으로 리팩터링
+  type: review
+  level: 3
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 45
+  objective: 서로 모순될 수 있는 bool 필드 묶음으로 표현된 계정 상태를 데이터를 가진 열거형으로 재구성해 불가능한 조합을 타입에서 제거하고 기존 동작을 보존한다
+  concepts: [상태 모델링, 열거형, 리팩터링]
+  lesson: R06-L03
+# ── R07 Option, Result, 오류 처리 ──
+- id: R07-E01
+  unit: R07
+  title: Option·Result 조합기 결과 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: map, and_then, unwrap_or, ok_or가 연결된 식의 최종 값을 Some·None·Ok·Err 경로를 따라 예측한다
+  concepts: [Option, Result, 조합기]
+  lesson: R07-L01
+- id: R07-E02
+  unit: R07
+  title: Option으로 없을 수도 있는 값 반환하기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 20
+  objective: 빈 슬라이스의 최댓값 위치, 0으로 나누기, 조건을 만족하는 첫 원소 찾기를 -1 같은 특별한 값 대신 Option으로 반환하는 함수로 구현한다
+  concepts: [Option, checked_div, 센티널 값 제거]
+  lesson: R07-L01
+- id: R07-E03
+  unit: R07
+  title: 시간 구간 문자열을 Result와 오류 열거형으로 파싱하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: HH:MM-HH:MM 형식의 영업시간 문자열을 구조체로 파싱하면서 형식 오류, 숫자 변환 실패, 범위 초과, 시작이 끝보다 늦은 경우를 서로 다른 오류 variant로 구분해 반환한다
+  concepts: [Result, 오류 열거형, str::parse, 입력 검증]
+  lesson: R07-L02
+- id: R07-E04
+  unit: R07
+  title: '? 연산자의 반환 타입 오류 수정'
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 30
+  objective: ()를 반환하는 함수 안의 ? 사용과 서로 다른 오류 타입을 그대로 전파하는 ? 사용으로 생긴 E0277 오류를 반환 타입 변경과 map_err로 수정한다
+  concepts: ["? 연산자", E0277, map_err]
+  lesson: R07-L03
+- id: R07-E05
+  unit: R07
+  title: 날짜 문자열 검증기의 테스트 작성
+  type: testing
+  level: 2
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 35
+  objective: YYYY-MM-DD 문자열을 검증해 날짜나 오류 variant를 돌려주는 함수의 명세에서 윤년, 월·일 경계, 잘못된 형식 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [경계값, 오류 variant 검증, 윤년]
+  lesson: R07-L04
+- id: R07-E06
+  unit: R07
+  title: unwrap 때문에 패닉하는 입력 처리기 수정
+  type: debugging
+  level: 3
+  grading_mode: stdio
+  starter: buggy
+  estimated_minutes: 40
+  objective: 빈 줄, 숫자가 아닌 토큰, 누락된 필드에서 panic하는 표준 입력 처리 프로그램을 잘못된 줄을 건너뛰고 보고하는 명세에 맞게 Result 기반 흐름으로 수정한다
+  concepts: [unwrap, panic, 오류 보고]
+  lesson: R07-L05
+- id: R07-E07
+  unit: R07
+  title: 줄 번호 문맥을 보존하는 레코드 파서
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: 여러 줄 레코드를 파싱하면서 하위 파싱 오류를 줄 번호와 필드 이름을 담은 상위 오류로 감싸 ?로 전파하는 오류 계층과 함수 구조를 직접 설계한다
+  concepts: [오류 문맥, map_err, "? 연산자", 오류 계층]
+  lesson: R07-L04
+- id: R07-E08
+  unit: R07
+  title: panic과 센티널 값 기반 코드를 Result API로 재설계
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 60
+  objective: unwrap, expect, panic!, -1과 빈 문자열 같은 센티널 값으로 실패를 표현한 라이브러리를 Option·Result를 반환하는 API로 재설계하고 호출부의 오류 처리를 정리한다
+  concepts: [API 설계, Result, 센티널 값, panic 제거]
+  lesson: R07-L03
+# ── R08 제네릭, 트레이트, 다형성 ──
+- id: R08-E01
+  unit: R08
+  title: 트레이트 바운드로 호출 가능 여부 판단
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 제네릭 함수의 바운드와 타입별 트레이트 구현 목록을 보고 각 호출이 컴파일되는지와 어떤 구현이 호출되는지 판단한다
+  concepts: [트레이트 바운드, 제네릭 함수, 트레이트 구현]
+  lesson: R08-L03
+- id: R08-E02
+  unit: R08
+  title: Display와 From으로 오류 타입 완성하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: 오류 열거형에 Display를 구현하고 하위 오류에 대한 From 구현을 추가해 map_err 없이 ?만으로 오류가 변환되게 한다
+  concepts: [Display, From, "? 연산자", 오류 변환]
+  lesson: R08-L04
+- id: R08-E03
+  unit: R08
+  title: 최소 바운드를 갖춘 제네릭 유틸리티 함수
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: 슬라이스 최댓값, 구간 고정, 쌍 비교 함수와 조건부 impl을 가진 제네릭 쌍 타입을 작성하고 PartialOrd·Copy 등 꼭 필요한 바운드만 붙인다
+  concepts: [제네릭, PartialOrd, where 절, 조건부 impl]
+  lesson: R08-L03
+- id: R08-E04
+  unit: R08
+  title: 트레이트 바운드 누락 오류 수정
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 30
+  objective: 제네릭 코드의 E0369(연산자 미지원), E0277(바운드 불충족), E0599(메서드 없음) 오류를 읽고 과하지 않은 최소 바운드를 추가해 수정한다
+  concepts: [E0369, E0277, E0599, 최소 바운드]
+  lesson: R08-L03
+- id: R08-E05
+  unit: R08
+  title: 제네릭 고정 용량 링 버퍼의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 45
+  objective: 가득 차면 가장 오래된 값을 덮어쓰는 제네릭 링 버퍼의 명세에서 순환 경계, 덮어쓰기 순서, 길이 계산 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [제네릭 타입, 링 버퍼, 변이 검출]
+  lesson: R08-L01
+- id: R08-E06
+  unit: R08
+  title: 트레이트 객체로 로그 처리 단계 조합하기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: 필터·변환·출력 단계를 하나의 트레이트로 정의하고 Box<dyn Trait> 목록으로 실행 시점에 파이프라인을 구성해 단계 순서와 중단 조건을 처리한다
+  concepts: [트레이트 객체, "Box<dyn Trait>", 동적 디스패치]
+  lesson: R08-L05
+- id: R08-E07
+  unit: R08
+  title: 제네릭 이진 힙 우선순위 큐 구현
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: "T: Ord 바운드를 가진 배열 기반 이진 힙을 직접 구현해 힙 속성을 유지하며 push·pop·peek을 O(log n)에 제공하고 힙 정렬로 결과를 검증한다"
+  concepts: [이진 힙, Ord, 제네릭 구조체]
+  lesson: R08-L03
+- id: R08-E08
+  unit: R08
+  title: 유리수 타입에 연산자와 비교 트레이트 구현하기
+  type: implementation
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 70
+  objective: 항상 기약 분수로 정규화되는 유리수 타입에 사칙 연산과 Neg, PartialEq·Ord, Display, From 변환을 구현해 정수처럼 쓸 수 있는 값 타입을 설계한다
+  concepts: [연산자 오버로딩, Ord, 정규화 불변식]
+  lesson: R08-L06
+- id: R08-E09
+  unit: R08
+  title: 타입마다 복사된 함수를 트레이트와 제네릭으로 통합
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 60
+  objective: 타입별로 거의 같은 내용이 반복된 요약·출력 함수들을 공통 트레이트와 기본 메서드, 제네릭 함수로 통합해 중복을 없애고 동작을 보존한다
+  concepts: [트레이트 기본 메서드, 제네릭, 중복 제거]
+  lesson: R08-L02
+# ── R09 라이프타임 ──
+- id: R09-E01
+  unit: R09
+  title: 댕글링 참조가 되는 코드 고르기
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 참조와 참조 대상의 스코프를 비교해 댕글링 참조가 생기는 코드와 컴파일러가 보고할 오류 코드를 고른다
+  concepts: [댕글링 참조, E0597, 스코프]
+  lesson: R09-L01
+- id: R09-E02
+  unit: R09
+  title: 생략 규칙으로 반환 라이프타임 추론하기
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 여러 함수 시그니처에 생략 규칙 세 가지를 적용해 출력 라이프타임이 어느 입력에 묶이는지 또는 명시가 필요한지 판단한다
+  concepts: [생략 규칙, 라이프타임 매개변수, E0106]
+  lesson: R09-L02
+- id: R09-E03
+  unit: R09
+  title: 라이프타임 지정자 누락 E0106 수정
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 30
+  objective: 두 참조 중 하나를 반환하는 함수와 &str 필드를 가진 구조체에서 발생한 E0106 오류를 입력과 출력의 관계에 맞는 라이프타임 표기로 수정한다
+  concepts: [E0106, 라이프타임 표기, 참조 필드]
+  lesson: R09-L02
+- id: R09-E04
+  unit: R09
+  title: 서로 다른 라이프타임으로 반환 범위 좁히기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 본문과 검색어를 받아 본문에서 빌린 조각만 반환하는 함수에 매개변수별로 다른 라이프타임을 지정해 검색어가 먼저 해제되어도 결과를 쓸 수 있게 한다
+  concepts: [다중 라이프타임, 반환 참조, 호출자 유연성]
+  lesson: R09-L02
+- id: R09-E05
+  unit: R09
+  title: 입력을 빌려 쓰는 무복사 토크나이저
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: 입력 문자열 참조를 보관하는 토크나이저 구조체를 설계하고 &mut self 메서드가 self가 아닌 입력에 묶인 토큰 슬라이스를 반환하도록 라이프타임을 지정한다
+  concepts: [참조를 담는 구조체, impl 블록 라이프타임, 무복사 파싱]
+  lesson: R09-L03
+- id: R09-E06
+  unit: R09
+  title: 빌린 값보다 오래 사는 참조 E0597·E0515 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 40
+  objective: 지역 값의 참조 반환(E0515)과 먼저 해제되는 임시 값의 참조 저장(E0597)을 소유 값 반환이나 값의 보관 위치 변경으로 수정한다
+  concepts: [E0515, E0597, 소유 값 반환]
+  lesson: R09-L01
+- id: R09-E07
+  unit: R09
+  title: "'static 바운드와 impl Trait 캡처 판단"
+  type: concept
+  level: 3
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 35
+  objective: "T: 'static 바운드를 만족하는 타입과 에디션 2024의 impl Trait 반환이 캡처하는 라이프타임을 판단해 각 코드의 컴파일 여부를 예측한다"
+  concepts: ["'static 바운드", impl Trait 캡처, "use<..> 정밀 캡처"]
+  lesson: R09-L04
+- id: R09-E08
+  unit: R09
+  title: self에 잘못 묶인 반환 라이프타임 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 45
+  objective: 파서 메서드의 반환 참조가 입력 대신 &mut self에 묶여 호출부에서 E0499·E0502가 발생하는 원인을 시그니처에서 찾아 라이프타임 연결을 바로잡는다
+  concepts: [메서드 라이프타임, E0499, 시그니처 설계]
+  lesson: R09-L03
+- id: R09-E09
+  unit: R09
+  title: 필드마다 String을 복사하는 로그 파서를 빌림 뷰로 전환
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 65
+  objective: 모든 필드를 String으로 복사하는 로그 레코드 파서를 입력을 빌리는 레코드 구조체로 바꾸어 할당을 제거하고 소유가 필요한 지점에서만 to_owned로 변환한다
+  concepts: [뷰 타입, 할당 제거, 라이프타임 매개변수]
+  lesson: R09-L03
+- id: R09-E10
+  unit: R09
+  title: 오류 위치를 보고하는 무복사 INI 파서
+  type: implementation
+  level: 5
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 100
+  objective: 섹션과 키·값을 입력에서 빌린 슬라이스로 보관하는 설정 트리와 줄 번호·원문 조각을 담은 오류 타입을 설계하고 조회 API의 라이프타임을 입력에 맞춰 구현한다
+  concepts: [무복사 파싱, 라이프타임 설계, 오류 위치 보고, 조회 API]
+  lesson: R09-L03
+# ── R10 컬렉션, 문자열, UTF-8 ──
+- id: R10-E01
+  unit: R10
+  title: UTF-8 문자열의 길이와 인덱싱 결과 예측
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 한글, 이모지, 결합 문자가 섞인 문자열에서 len, chars().count(), 바이트 범위 슬라이싱의 결과와 panic 여부를 예측한다
+  concepts: [UTF-8, char, 바이트 길이]
+  lesson: R10-L03
+- id: R10-E02
+  unit: R10
+  title: entry API로 단어 빈도 세기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: 문장부호를 제거하고 소문자로 정규화한 단어를 entry API로 집계해 키마다 해시 조회를 한 번만 하는 빈도 함수를 구현한다
+  concepts: [HashMap, entry API, 문자열 정규화]
+  lesson: R10-L02
+- id: R10-E03
+  unit: R10
+  title: 멀티바이트 문자에서 패닉하는 문자열 자르기 수정
+  type: debugging
+  level: 2
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 30
+  objective: 바이트 인덱스로 문자열을 자르고 뒤집어 한글 입력에서 panic하거나 깨진 결과를 내는 함수를 char_indices와 chars 기반으로 수정한다
+  concepts: [문자 경계, char_indices, UTF-8 panic]
+  lesson: R10-L03
+- id: R10-E04
+  unit: R10
+  title: BTreeMap 범위 질의로 시간대별 이벤트 조회
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 타임스탬프를 키로 하는 BTreeMap에 이벤트를 저장하고 range로 구간 조회와 특정 시각 직전·직후 이벤트 찾기를 구현한다
+  concepts: [BTreeMap, range, 정렬 순서]
+  lesson: R10-L02
+- id: R10-E05
+  unit: R10
+  title: 정렬된 문자 키로 애너그램 묶기
+  type: algorithm
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 단어의 문자를 정렬한 키로 HashMap에 묶고 그룹과 그룹 내부를 결정적인 순서로 정렬해 반환한다
+  concepts: [HashMap 그룹화, 정렬 키, 결정적 출력]
+  lesson: R10-L05
+- id: R10-E06
+  unit: R10
+  title: VecDeque 단조 큐로 구간 최댓값 구하기
+  type: algorithm
+  level: 3
+  grading_mode: stdio
+  starter: none
+  estimated_minutes: 50
+  objective: 인덱스를 담은 VecDeque로 단조 감소 큐를 유지해 크기 K 슬라이딩 윈도의 최댓값을 대량 입력에서 O(n)에 출력한다
+  concepts: [VecDeque, 단조 큐, 슬라이딩 윈도]
+  lesson: R10-L01
+- id: R10-E07
+  unit: R10
+  title: BinaryHeap으로 마감 기한 작업 스케줄링
+  type: algorithm
+  level: 3
+  grading_mode: stdio
+  starter: none
+  estimated_minutes: 50
+  objective: 작업을 마감 기한 순으로 정렬하고 Reverse로 만든 최소 힙에 보상을 유지하는 탐욕 알고리즘으로 기한 안에 처리할 수 있는 작업 보상의 최댓값을 구한다
+  concepts: [BinaryHeap, Reverse, 탐욕 알고리즘]
+  lesson: R10-L05
+# ── R11 반복자, 클로저, 함수형 패턴 ──
+- id: R11-E01
+  unit: R11
+  title: 클로저 캡처 방식과 Fn 트레이트 판별
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 클로저 본문이 캡처한 변수를 어떻게 사용하는지 보고 불변 빌림·가변 빌림·이동 중 캡처 방식과 구현되는 Fn·FnMut·FnOnce를 판별한다
+  concepts: [클로저 캡처, FnMut, FnOnce, move]
+  lesson: R11-L01
+- id: R11-E02
+  unit: R11
+  title: 청크 경계를 내놓는 반복자 구현
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 전체 길이와 청크 크기로 (시작, 끝) 범위를 차례로 내놓는 구조체에 Iterator와 DoubleEndedIterator를 구현해 마지막 짧은 청크와 역방향 순회를 처리한다
+  concepts: [Iterator 구현, DoubleEndedIterator, 상태 구조체]
+  lesson: R11-L03
+- id: R11-E03
+  unit: R11
+  title: peekable로 런 길이 부호화와 복호화
+  type: algorithm
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 30
+  objective: peekable로 같은 문자의 연속 구간을 묶어 런 길이 부호화하고 flat_map과 repeat로 복호화해 왕복 변환이 원문을 보존하게 한다
+  concepts: [peekable, flat_map, 런 길이 부호화]
+  lesson: R11-L02
+- id: R11-E04
+  unit: R11
+  title: 정렬 키와 fold로 겹치는 구간 병합
+  type: algorithm
+  level: 2
+  grading_mode: unit_test
+  starter: partial
+  estimated_minutes: 35
+  objective: 구간 목록을 sort_by_key로 정렬한 뒤 fold로 겹치거나 맞닿은 구간을 병합하고 병합 결과가 덮는 총 길이를 계산한다
+  concepts: [sort_by_key, fold, 구간 병합]
+  lesson: R11-L02
+- id: R11-E05
+  unit: R11
+  title: 클로저를 저장하는 이벤트 핸들러 레지스트리
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: 이벤트 이름별로 Box<dyn FnMut>를 저장하고 상태를 가진 핸들러를 등록·호출·해제하는 레지스트리를 설계해 클로저의 캡처와 수명 요구를 만족시킨다
+  concepts: ["Box<dyn FnMut>", 상태 캡처, 콜백 등록]
+  lesson: R11-L01
+- id: R11-E06
+  unit: R11
+  title: 여러 정렬 스트림을 지연 병합하는 반복자
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: 정렬된 반복자 K개를 받아 BinaryHeap으로 다음 최솟값을 고르는 병합 반복자를 직접 구현해 전체를 메모리에 올리지 않고 정렬 순서로 값을 내놓는다
+  concepts: [k-way 병합, 반복자 어댑터 구현, BinaryHeap, 지연 평가]
+  lesson: R11-L03
+- id: R11-E07
+  unit: R11
+  title: 인덱스 루프와 임시 벡터를 반복자 파이프라인으로 재작성
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 60
+  objective: 중첩 인덱스 루프와 단계마다 만든 임시 Vec으로 작성된 집계 코드를 반복자 체인으로 재구성해 불필요한 할당과 경계 검사를 없애고 결과를 보존한다
+  concepts: [반복자 체인, 임시 할당 제거, 무비용 추상화]
+  lesson: R11-L04
+# ── R12 모듈, 크레이트, 워크스페이스 ──
+- id: R12-E01
+  unit: R12
+  title: 모듈 경로와 가시성으로 컴파일 여부 판단
+  type: concept
+  level: 1
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 15
+  objective: 모듈 트리와 pub·pub(crate)·pub(super) 선언을 보고 각 use 경로와 필드 접근이 컴파일되는지 판단한다
+  concepts: [모듈 트리, 가시성, use 경로]
+  lesson: R12-L01
+- id: R12-E02
+  unit: R12
+  title: 한 파일짜리 프로그램을 모듈 트리로 분리하기
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: partial
+  estimated_minutes: 35
+  objective: 한 파일에 모인 도메인 타입·파싱·출력 코드를 테스트가 요구하는 모듈 경로에 맞춰 파일과 디렉터리로 나누고 필요한 항목만 공개한다
+  concepts: [mod 선언, 파일 모듈, pub]
+  lesson: R12-L01
+- id: R12-E03
+  unit: R12
+  title: 라이브러리와 얇은 main으로 패키지 나누기
+  type: implementation
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 35
+  objective: 계산 로직을 lib.rs의 공개 함수로 옮기고 main.rs는 입출력만 담당하도록 패키지를 구성해 같은 로직을 라이브러리 테스트와 실행 파일에서 공유한다
+  concepts: [라이브러리 크레이트, 바이너리 크레이트, 관심사 분리]
+  lesson: R12-L02
+- id: R12-E04
+  unit: R12
+  title: 모든 것이 pub인 크레이트의 공개 범위 정리
+  type: review
+  level: 3
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 45
+  objective: 모든 모듈·필드·함수가 pub으로 열려 불변식이 깨질 수 있는 크레이트를 비공개 필드와 생성자, pub use 재수출로 정리해 최소한의 공개 API만 남긴다
+  concepts: [최소 공개, 비공개 필드, pub use, 불변식]
+  lesson: R12-L01
+# ── R13 파일 시스템, I/O, 직렬화 ──
+- id: R13-E01
+  unit: R13
+  title: ErrorKind에 따라 분기하는 설정 파일 읽기
+  type: implementation
+  level: 1
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 25
+  objective: 설정 파일이 없으면 기본값을 쓰고 권한 오류 등 다른 I/O 오류는 호출자에게 전파하도록 io::ErrorKind로 분기하는 읽기 함수를 구현한다
+  concepts: [io::ErrorKind, fs::read_to_string, 기본값 처리]
+  lesson: R13-L01
+- id: R13-E02
+  unit: R13
+  title: 경로 정규화 함수의 테스트 작성
+  type: testing
+  level: 2
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 현재·상위 디렉터리 구성 요소, 중복 구분자, 루트를 넘어가는 상위 이동을 처리하는 경로 정규화 함수의 명세에서 경계 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [경로 정규화, 경계 사례, 변이 검출]
+  lesson: R13-L01
+- id: R13-E03
+  unit: R13
+  title: 버퍼링된 스트림으로 대용량 CSV 열 추출
+  type: implementation
+  level: 2
+  grading_mode: stdio
+  starter: partial
+  estimated_minutes: 35
+  objective: 표준 입력을 잠근 BufRead로 줄 단위 처리하고 BufWriter로 출력해 지정한 열만 추출하면서 대용량 입력에서도 줄마다 시스템 콜이 일어나지 않게 한다
+  concepts: [BufReader, BufWriter, 스트림 처리]
+  lesson: R13-L02
+- id: R13-E04
+  unit: R13
+  title: read_line 버퍼 누적과 flush 누락 결함 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 45
+  objective: 재사용 버퍼를 비우지 않아 줄이 누적되는 read_line 루프와 flush 오류를 무시해 출력 끝이 잘리는 BufWriter 사용을 실패한 테스트에서 찾아 수정한다
+  concepts: [read_line, flush, 오류 무시]
+  lesson: R13-L02
+- id: R13-E05
+  unit: R13
+  title: serde 설정 로더의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 45
+  objective: 기본값, 필드 이름 변경, 알 수 없는 필드 거부, 버전 검사 규칙을 가진 JSON 설정 로더의 명세에서 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [serde, serde_json, 스키마 규칙, 변이 검출]
+  lesson: R13-L03
+- id: R13-E06
+  unit: R13
+  title: 원자적으로 저장하는 JSON 기록 저장소
+  type: implementation
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 75
+  objective: 기록을 JSON 파일로 영속화하되 임시 파일 작성 후 rename으로 교체하고 파일 없음, 손상된 내용, I/O 실패를 구분한 오류 타입을 갖춘 저장소를 설계한다
+  concepts: [원자적 쓰기, rename, serde_json, 오류 설계]
+  lesson: R13-L04
+# ── R14 스마트 포인터, RAII, Drop ──
+- id: R14-E01
+  unit: R14
+  title: Drop 순서와 참조 카운트 변화 예측
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 중첩 스코프, mem::drop, Rc::clone이 섞인 코드에서 drop 메시지가 출력되는 순서와 각 시점의 strong_count를 예측한다
+  concepts: [Drop 순서, strong_count, mem::drop]
+  lesson: R14-L03
+- id: R14-E02
+  unit: R14
+  title: Drop으로 롤백을 보장하는 트랜잭션 가드
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: commit하지 않고 스코프를 벗어나면 Drop에서 변경 내역을 되돌리는 가드 타입을 구현해 이른 return과 panic 경로에서도 상태가 일관되게 한다
+  concepts: [Drop, 스코프 가드, RAII]
+  lesson: R14-L02
+- id: R14-E03
+  unit: R14
+  title: Box 재귀 열거형으로 식 트리 평가와 상수 접기
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 45
+  objective: Box로 연결된 식 트리 열거형을 재귀적으로 평가하고 상수 부분식을 미리 계산해 노드의 소유권을 옮기며 새 트리를 만드는 상수 접기를 구현한다
+  concepts: [재귀 열거형, Box, E0072, 트리 재귀]
+  lesson: R14-L01
+- id: R14-E04
+  unit: R14
+  title: RefCell 이중 빌림 패닉 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 40
+  objective: borrow로 얻은 값을 쥔 채 같은 RefCell을 borrow_mut하는 호출 경로에서 발생하는 BorrowMutError 패닉을 빌림 범위를 줄이고 필요한 데이터를 먼저 수집하는 방식으로 수정한다
+  concepts: [RefCell, BorrowMutError, 빌림 범위]
+  lesson: R14-L04
+- id: R14-E05
+  unit: R14
+  title: Weak 부모 링크를 가진 디렉터리 트리
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: 자식은 Rc로, 부모는 Weak로 가리키는 트리를 설계해 전체 경로 계산과 하위 트리 분리를 구현하고 참조 카운트 검사로 누수가 없음을 보인다
+  concepts: [Rc, Weak, "Rc<RefCell<T>>", 순환 방지]
+  lesson: R14-L03
+- id: R14-E06
+  unit: R14
+  title: Option<Box> 이진 탐색 트리의 삽입과 삭제
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 60
+  objective: Option<Box<Node>> 링크로 이진 탐색 트리를 구현하고 자식이 둘인 노드 삭제에서 후속 노드를 take로 떼어 붙이는 소유권 조작을 처리한다
+  concepts: [이진 탐색 트리, take, Option<Box<T>>]
+  lesson: R14-L01
+- id: R14-E07
+  unit: R14
+  title: Rc<RefCell> 남용 코드를 단일 소유 구조로 단순화
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 70
+  objective: 공유가 필요 없는데도 모든 값을 Rc<RefCell<T>>로 감싼 코드를 소유 관계를 분석해 단일 소유와 &mut 전달로 바꾸고 런타임 빌림 패닉 가능성을 제거한다
+  concepts: [소유 관계 분석, 내부 가변성 남용, 리팩터링]
+  lesson: R14-L04
+- id: R14-E08
+  unit: R14
+  title: 구조를 공유하는 영속 스택과 반복적 Drop
+  type: implementation
+  level: 5
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 110
+  objective: 이전 버전과 꼬리를 공유하는 Rc 기반 영속 스택을 설계하고 백만 개 노드를 해제해도 스택이 넘치지 않도록 Rc::try_unwrap을 이용한 반복적 Drop을 구현한다
+  concepts: [구조 공유, Rc::try_unwrap, 재귀 drop, 영속 자료구조]
+  lesson: R14-L02
+# ── R15 스레드, Mutex, Arc, 채널 ──
+- id: R15-E01
+  unit: R15
+  title: Send·Sync 판별과 스레드 실행 결과 예측
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 여러 타입의 Send·Sync 여부를 판별하고 join 순서와 공유 카운터가 있는 코드에서 확정적으로 보장되는 출력과 그렇지 않은 출력을 구분한다
+  concepts: [Send, Sync, join, 비결정성]
+  lesson: R15-L02
+- id: R15-E02
+  unit: R15
+  title: 범위 스레드로 슬라이스 병렬 합산
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: thread::scope 안에서 슬라이스를 청크로 나눠 스레드마다 지역 데이터를 빌려 부분 합을 계산하고 결과를 합쳐 'static 제약 없이 병렬화한다
+  concepts: [thread::scope, chunks, 병렬 합산]
+  lesson: R15-L01
+- id: R15-E03
+  unit: R15
+  title: 스레드 경계를 넘는 Rc와 지역 참조 오류 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: compile_error
+  estimated_minutes: 40
+  objective: Rc를 다른 스레드로 넘겨 생긴 E0277과 지역 변수를 빌린 클로저를 spawn해 생긴 E0373을 Arc, move, thread::scope 중 상황에 맞는 방법으로 수정한다
+  concepts: [E0277, E0373, Arc, move 클로저]
+  lesson: R15-L02
+- id: R15-E04
+  unit: R15
+  title: 유한 채널 파이프라인의 백프레셔와 종료
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: 읽기·변환·집계 단계를 sync_channel로 연결한 파이프라인을 구성해 느린 단계가 앞 단계를 멈추게 하고 Sender drop으로 모든 단계가 정상 종료되게 한다
+  concepts: [sync_channel, 백프레셔, 파이프라인, 정상 종료]
+  lesson: R15-L04
+- id: R15-E05
+  unit: R15
+  title: 락 순서 역전으로 생기는 교착 상태 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 50
+  objective: 두 계좌의 Mutex를 서로 다른 순서로 잠그는 송금 함수가 동시 실행에서 멈추는 원인을 찾아 일관된 락 순서로 교착 상태를 제거하고 잔액 합계 불변식을 유지한다
+  concepts: [교착 상태, 락 순서, Mutex]
+  lesson: R15-L03
+- id: R15-E06
+  unit: R15
+  title: 블로킹 유한 큐의 결정적 테스트 작성
+  type: testing
+  level: 4
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 70
+  objective: Mutex와 Condvar로 만든 블로킹 유한 큐의 명세에서 가득 찬 큐의 대기, close 이후 깨우기, FIFO 순서 사례를 Barrier와 채널로 sleep 없이 재현하는 테스트를 작성해 결함 구현을 검출한다
+  concepts: [Condvar, Barrier, 결정적 동시성 테스트, 변이 검출]
+  lesson: R15-L03
+- id: R15-E07
+  unit: R15
+  title: 범위 스레드로 병렬 병합 정렬 구현
+  type: algorithm
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 75
+  objective: 재귀 깊이와 최소 분할 크기 임계값을 정해 thread::scope로 병렬 병합 정렬을 구현하고 단일 스레드 정렬과의 결과 일치와 대량 입력 시간 제한을 만족시킨다
+  concepts: [분할 정복, thread::scope, 임계값 설계, 병합 정렬]
+  lesson: R15-L01
+- id: R15-E08
+  unit: R15
+  title: 정상 종료와 패닉 격리를 갖춘 스레드 풀
+  type: implementation
+  level: 5
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 120
+  objective: 작업 큐, 작업자 스레드, 원자적 진행 카운터로 스레드 풀을 설계해 wait_idle, 작업 단위 패닉 격리, Drop 시 남은 작업 처리 후 모든 스레드 join을 보장한다
+  concepts: [스레드 풀, AtomicUsize, catch_unwind, 종료 프로토콜]
+  lesson: R15-L05
+# ── R16 비동기, Future, 런타임 ──
+- id: R16-E01
+  unit: R16
+  title: async 코드의 실행 순서와 취소 시점 예측
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: await 지점, spawn, join!, select!가 섞인 코드에서 출력 순서와 select!에서 선택되지 않은 Future가 취소되는 시점을 예측한다
+  concepts: [await 지점, select!, Future 취소]
+  lesson: R16-L03
+- id: R16-E02
+  unit: R16
+  title: join!과 timeout으로 여러 비동기 조회 결합
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 여러 비동기 조회를 join!으로 동시에 실행하고 각각에 timeout을 걸어 일부가 늦어도 받은 결과와 시간 초과 항목을 구분해 반환한다
+  concepts: [join!, tokio::time::timeout, 부분 결과]
+  lesson: R16-L03
+- id: R16-E03
+  unit: R16
+  title: 런타임을 멈추는 블로킹 호출 결함 수정
+  type: debugging
+  level: 3
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 45
+  objective: async 태스크 안의 std::thread::sleep과 동기 CPU 계산 때문에 current_thread 런타임의 다른 태스크가 굶는 결함을 tokio::time::sleep과 spawn_blocking으로 격리해 수정한다
+  concepts: [블로킹 호출, spawn_blocking, current_thread 런타임]
+  lesson: R16-L02
+- id: R16-E04
+  unit: R16
+  title: Semaphore로 동시 요청 수를 제한하는 수집기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 50
+  objective: 최대 동시 실행 수를 Semaphore로 제한하며 비동기 작업 목록을 처리하고 입력 순서대로 결과와 개별 오류를 모아 반환한다
+  concepts: [Semaphore, JoinSet, 동시성 제한, 결과 순서]
+  lesson: R16-L04
+- id: R16-E05
+  unit: R16
+  title: 지수 백오프 재시도 로직의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 50
+  objective: 지수 백오프 재시도 함수의 명세에서 시도 횟수, 대기 시간의 증가와 상한, 재시도하지 않을 오류 사례를 도출해 일시 정지된 테스트 시계로 결정적인 테스트를 작성한다
+  concepts: [start_paused, 지수 백오프, 변이 검출]
+  lesson: R16-L03
+- id: R16-E06
+  unit: R16
+  title: 취소 안전한 select! 루프로 메시지 배치 처리기 만들기
+  type: implementation
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 80
+  objective: mpsc 수신, 플러시 타이머, 종료 신호를 select!로 기다리며 개수 또는 시간 기준으로 메시지를 묶어 처리하고 종료 시 남은 메시지를 잃지 않도록 설계한다
+  concepts: [select!, 취소 안전성, 배치 처리, 정상 종료]
+  lesson: R16-L03
+- id: R16-E07
+  unit: R16
+  title: Future를 직접 구현한 타이머와 간이 실행기
+  type: implementation
+  level: 5
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 120
+  objective: 별도 스레드가 Waker를 깨우는 지연 Future와 Wake 트레이트 기반 block_on 실행기를 tokio 없이 구현해 poll, Pending, Waker의 계약을 지킨다
+  concepts: [Future 구현, Waker, Pin, 실행기]
+  lesson: R16-L05
+# ── R17 TCP/UDP, 소켓, 프로토콜 ──
+- id: R17-E01
+  unit: R17
+  title: TCP 스트림의 읽기 경계와 연결 종료 예측
+  type: concept
+  level: 2
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 20
+  objective: 송신 측 write 호출과 수신 측 read 결과가 일대일로 대응하지 않는 사례와 shutdown, EOF, 연결 재설정이 각각 read·write에 미치는 결과를 예측한다
+  concepts: [메시지 경계, EOF, 하프 클로즈]
+  lesson: R17-L03
+- id: R17-E02
+  unit: R17
+  title: 길이 접두 프레임 인코더와 누적 디코더
+  type: implementation
+  level: 2
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 40
+  objective: 4바이트 빅엔디언 길이 접두 프레임을 인코딩하고 임의로 쪼개진 바이트 조각을 누적해 완성된 프레임만 꺼내며 최대 크기를 넘는 프레임을 거부하는 디코더를 구현한다
+  concepts: [길이 접두 프레이밍, 빅엔디언, 부분 읽기, 최대 크기 검증]
+  lesson: R17-L03
+- id: R17-E03
+  unit: R17
+  title: 줄 기반 프로토콜의 키-값 TCP 서버
+  type: implementation
+  level: 3
+  grading_mode: integration
+  starter: none
+  estimated_minutes: 55
+  objective: GET·SET·DEL 명령을 줄 단위로 처리하는 연결당 스레드 TCP 서버를 Arc와 Mutex로 보호한 공유 맵으로 구현하고 잘못된 명령에 오류 응답을 보낸다
+  concepts: [TcpListener, 연결당 스레드, 줄 프레이밍, 공유 상태]
+  lesson: R17-L02
+- id: R17-E04
+  unit: R17
+  title: UDP 재정렬 버퍼의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 50
+  objective: 시퀀스 번호로 데이터그램을 순서대로 내보내는 재정렬 버퍼의 명세에서 중복, 순서 뒤바뀜, u16 시퀀스 번호 래핑, 창 크기 초과 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [시퀀스 번호, 래핑 비교, 재정렬 버퍼, 변이 검출]
+  lesson: R17-L04
+- id: R17-E05
+  unit: R17
+  title: 부분 읽기를 무시한 클라이언트·서버 결함 수정
+  type: debugging
+  level: 4
+  grading_mode: integration
+  starter: buggy
+  estimated_minutes: 70
+  objective: read 한 번이 메시지 하나라고 가정하고 write 반환값을 무시하며 타임아웃이 없는 서버와 클라이언트를 바이트를 쪼개 전달하는 테스트 중계기 환경에서도 동작하도록 read_exact, write_all, 타임아웃으로 수정한다
+  concepts: [부분 읽기, write_all, 읽기 타임아웃]
+  lesson: R17-L03
+- id: R17-E06
+  unit: R17
+  title: UDP 위의 확인 응답·재전송 전송 계층
+  type: implementation
+  level: 4
+  grading_mode: integration
+  starter: none
+  estimated_minutes: 85
+  objective: 손실·중복·순서 뒤바뀜을 일으키는 테스트 중계기를 거쳐도 데이터 전체를 정확히 전달하도록 UdpSocket 위에 시퀀스 번호, 확인 응답, 재전송 타이머를 갖춘 프로토콜을 설계한다
+  concepts: [UdpSocket, ARQ, 재전송 타이머, 중복 제거]
+  lesson: R17-L04
+- id: R17-E07
+  unit: R17
+  title: 타임아웃과 연결 제한을 갖춘 TCP 중계 프록시
+  type: implementation
+  level: 5
+  grading_mode: integration
+  starter: none
+  estimated_minutes: 130
+  objective: 클라이언트와 상위 서버 사이에서 양방향으로 바이트를 중계하는 프록시를 설계해 하프 클로즈 전파, 유휴 타임아웃, 최대 연결 수 초과 시 거절, 연결별 전송량 기록을 구현한다
+  concepts: [TCP 프록시, 하프 클로즈, 유휴 타임아웃, 연결 수 제한]
+  lesson: R17-L05
+# ── R18 비동기 HTTP 서버, 웹 프레임워크 ──
+- id: R18-E01
+  unit: R18
+  title: tokio 소켓 위의 최소 HTTP 응답기
+  type: implementation
+  level: 2
+  grading_mode: integration
+  starter: skeleton
+  estimated_minutes: 40
+  objective: tokio TcpListener로 연결을 받아 요청 줄과 헤더를 파싱하고 경로에 따라 200·404·400 응답을 Content-Length와 함께 돌려주는 최소 서버를 구현한다
+  concepts: [HTTP/1.1, 요청 파싱, Content-Length, tokio::net]
+  lesson: R18-L01
+- id: R18-E02
+  unit: R18
+  title: axum 추출자와 공유 상태로 메모 API 구현
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: Path·Json·State 추출자와 RwLock 공유 상태로 메모 생성·조회·수정·삭제 API를 구현하고 201·404·422 상태 코드를 명세대로 반환한다
+  concepts: [axum Router, 추출자, 공유 상태, 상태 코드]
+  lesson: R18-L02
+- id: R18-E03
+  unit: R18
+  title: oneshot 라우터 테스트로 오류 응답 규약 검증
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 50
+  objective: 서버를 띄우지 않고 oneshot으로 라우터를 호출하는 테스트를 작성해 잘못된 JSON, 없는 자원, 페이지 크기 상한, 오류 본문 형식에 관한 결함 구현을 검출한다
+  concepts: [tower oneshot, 오류 응답 규약, 변이 검출]
+  lesson: R18-L04
+- id: R18-E04
+  unit: R18
+  title: 재고 예약 핸들러의 경쟁 조건 수정
+  type: debugging
+  level: 4
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 70
+  objective: 재고 확인과 차감을 서로 다른 락 구간에서 수행해 동시 요청에서 초과 예약이 생기는 핸들러를 확인과 갱신이 원자적으로 일어나도록 수정한다
+  concepts: [경쟁 조건, 확인 후 실행, 락 범위]
+  lesson: R18-L02
+- id: R18-E05
+  unit: R18
+  title: 핸들러에 흩어진 검증과 오류 처리를 계층으로 정리
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 70
+  objective: 핸들러마다 반복된 입력 검증, unwrap, 임의의 상태 코드 튜플을 AppError와 IntoResponse, 공통 검증 함수, 미들웨어 계층으로 정리해 오류 응답 형식을 통일한다
+  concepts: [IntoResponse, AppError, tower 미들웨어, 중복 제거]
+  lesson: R18-L03
+- id: R18-E06
+  unit: R18
+  title: 타임아웃·동시성 제한·정상 종료를 갖춘 게이트웨이 서버
+  type: implementation
+  level: 5
+  grading_mode: integration
+  starter: none
+  estimated_minutes: 130
+  objective: 상위 서비스를 호출하는 axum 게이트웨이에 요청별 타임아웃, 동시 처리 수 제한과 과부하 응답, 요청 ID 전파, 진행 중 요청을 마친 뒤 내려가는 정상 종료를 설계해 구현한다
+  concepts: [TimeoutLayer, 동시성 제한, graceful shutdown, 요청 ID]
+  lesson: R18-L04
+# ── R19 데이터베이스, API 설계, 테스트 ──
+- id: R19-E01
+  unit: R19
+  title: 가짜 저장소로 서비스 계층 테스트 작성
+  type: testing
+  level: 2
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 35
+  objective: 저장소 트레이트의 메모리 가짜 구현을 이용해 사용자 등록 서비스의 중복 이메일 거부, 삭제된 사용자 제외, 페이지 경계 규칙을 검사하는 테스트를 작성해 결함 구현을 검출한다
+  concepts: [가짜 구현, 서비스 계층, 변이 검출]
+  lesson: R19-L04
+- id: R19-E02
+  unit: R19
+  title: sqlx 저장소 계층과 마이그레이션 구현
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: 메모리 SQLite 풀 위에서 마이그레이션으로 스키마를 만들고 바인딩 매개변수와 query_as로 작업 항목 생성·조회·목록·수정을 처리하는 저장소를 구현한다
+  concepts: [sqlx, 마이그레이션, query_as, 바인딩 매개변수]
+  lesson: R19-L01
+- id: R19-E03
+  unit: R19
+  title: 정렬 키 기반 커서 페이지네이션 구현
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: (생성 시각, id) 복합 정렬 키로 불투명 커서를 인코딩하고 다음 페이지를 계산해 페이지 사이에 행이 추가·삭제되어도 누락과 중복이 없는 키셋 페이지네이션을 구현한다
+  concepts: [키셋 페이지네이션, 복합 정렬 키, 커서 인코딩]
+  lesson: R19-L03
+- id: R19-E04
+  unit: R19
+  title: 트랜잭션 송금 저장소의 테스트 작성
+  type: testing
+  level: 3
+  grading_mode: test_quality
+  starter: skeleton
+  estimated_minutes: 50
+  objective: 메모리 SQLite 위 송금 저장소의 명세에서 잔액 부족 시 전체 롤백, 같은 계좌 송금 거부, 원장 기록 누락, 음수 금액 사례를 도출해 결함 구현을 검출하는 테스트를 작성한다
+  concepts: [트랜잭션, 롤백, 저장소 테스트, 변이 검출]
+  lesson: R19-L02
+- id: R19-E05
+  unit: R19
+  title: 멱등성 키를 지원하는 주문 생성 API
+  type: implementation
+  level: 4
+  grading_mode: integration
+  starter: none
+  estimated_minutes: 85
+  objective: axum과 sqlx로 Idempotency-Key 헤더를 저장해 같은 키의 재시도에는 처음 응답을 돌려주고 동시 중복 요청에서도 주문이 한 번만 생성되도록 트랜잭션과 유일 제약을 설계한다
+  concepts: [멱등성 키, 유일 제약, 트랜잭션, REST 설계]
+  lesson: R19-L03
+- id: R19-E06
+  unit: R19
+  title: 핸들러에 박힌 문자열 SQL을 계층 구조로 분리
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 75
+  objective: format!으로 SQL을 조립하고 N+1 질의를 수행하는 핸들러를 저장소 트레이트와 서비스 계층으로 분리하고 바인딩 매개변수와 JOIN 한 번으로 바꿔 인젝션 위험과 질의 수를 줄인다
+  concepts: [SQL 인젝션, N+1 질의, 계층 분리, 저장소 트레이트]
+  lesson: R19-L03
+# ── R20 Unsafe 기초, FFI, 벤치마킹, 최적화 ──
+- id: R20-E01
+  unit: R20
+  title: 미정의 동작이 되는 unsafe 코드 판별
+  type: concept
+  level: 3
+  grading_mode: quiz
+  starter: n/a
+  estimated_minutes: 35
+  objective: 원시 포인터 역참조, 가변 별칭, 정렬되지 않은 읽기, 초기화되지 않은 메모리 사용이 섞인 코드 조각에서 미정의 동작인 것과 건전한 것을 판별하고 근거 규칙을 고른다
+  concepts: [미정의 동작, 별칭 규칙, 원시 포인터]
+  lesson: R20-L01
+- id: R20-E02
+  unit: R20
+  title: 원시 포인터로 split_at_mut 직접 구현하기
+  type: implementation
+  level: 3
+  grading_mode: unit_test
+  starter: skeleton
+  estimated_minutes: 50
+  objective: 원시 포인터와 slice::from_raw_parts_mut으로 split_at_mut과 두 구간 교환 함수를 구현하고 각 unsafe 블록의 안전성 조건을 SAFETY 주석으로 문서화한다
+  concepts: [원시 포인터, from_raw_parts_mut, SAFETY 주석]
+  lesson: R20-L02
+- id: R20-E03
+  unit: R20
+  title: 루프 순서와 타일링으로 캐시 친화적 행렬 곱셈
+  type: algorithm
+  level: 3
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 55
+  objective: 1차원 Vec에 저장한 행렬의 곱셈을 ikj 루프 순서와 블록 타일링으로 바꾸어 캐시 미스를 줄이고 기준 구현과 같은 결과를 시간 제한 안에 낸다
+  concepts: [캐시 지역성, 루프 교환, 타일링]
+  lesson: R20-L05
+- id: R20-E04
+  unit: R20
+  title: 재할당과 별칭으로 무너진 unsafe 코드 수정
+  type: debugging
+  level: 4
+  grading_mode: unit_test
+  starter: buggy
+  estimated_minutes: 75
+  objective: Vec 재할당 뒤에도 남은 원시 포인터 사용, 같은 메모리에 대한 가변 참조 두 개 생성, 초기화되지 않은 값 읽기가 숨은 코드를 Miri 보고와 실패 테스트를 근거로 건전하게 수정한다
+  concepts: [댕글링 포인터, 가변 별칭, MaybeUninit, Miri]
+  lesson: R20-L02
+- id: R20-E05
+  unit: R20
+  title: C 표준 라이브러리 qsort를 감싸는 안전한 래퍼
+  type: implementation
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 80
+  objective: unsafe extern 블록으로 qsort와 strlen을 선언하고 C 호출 규약의 비교 콜백과 CStr 변환을 이용해 Ord 슬라이스 정렬과 C 문자열 길이 계산을 안전한 API로 감싼다
+  concepts: [FFI, C 콜백, CStr, 안전한 래퍼]
+  lesson: R20-L03
+- id: R20-E06
+  unit: R20
+  title: 벤치마크로 검증하는 로그 집계기 할당 줄이기
+  type: review
+  level: 4
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 75
+  objective: 줄마다 String과 Vec을 새로 만드는 로그 집계기의 병목을 criterion 측정으로 확인한 뒤 버퍼 재사용과 빌린 슬라이스로 재구성해 결과를 보존하면서 정해진 시간 예산을 만족시킨다
+  concepts: [criterion, 할당 감소, 버퍼 재사용, 측정 기반 최적화]
+  lesson: R20-L04
+- id: R20-E07
+  unit: R20
+  title: SWAR로 바이트 검색 가속하기
+  type: algorithm
+  level: 4
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 80
+  objective: 8바이트 단어 단위 비트 연산으로 슬라이스에서 특정 바이트의 첫 위치를 찾는 SWAR 탐색을 정렬되지 않은 앞뒤 구간까지 정확히 처리하도록 구현하고 단순 탐색과 성능을 비교한다
+  concepts: [SWAR, 비트 연산, 정렬 경계, 벤치마크]
+  lesson: R20-L05
+- id: R20-E08
+  unit: R20
+  title: unsafe 링 버퍼의 안전성 불변식 감사와 축소
+  type: review
+  level: 5
+  grading_mode: unit_test
+  starter: passing
+  estimated_minutes: 110
+  objective: MaybeUninit과 원시 포인터로 만든 링 버퍼에서 넓은 unsafe 블록을 최소화하고 공개 API로 미정의 동작을 일으킬 수 있는 불건전한 경로를 막으며 각 unsafe에 SAFETY 근거를 남긴다
+  concepts: [건전성, 안전성 불변식, MaybeUninit, unsafe 최소화]
+  lesson: R20-L02
+- id: R20-E09
+  unit: R20
+  title: C ABI로 노출하는 콜백 기반 이벤트 라이브러리
+  type: implementation
+  level: 5
+  grading_mode: unit_test
+  starter: none
+  estimated_minutes: 130
+  objective: 불투명 핸들의 생성·해제, 사용자 데이터 포인터를 받는 콜백 등록, 오류 코드 반환을 갖춘 C ABI 함수 집합을 설계하고 panic이 FFI 경계를 넘지 않도록 catch_unwind로 막는다
+  concepts: [C ABI, 불투명 핸들, catch_unwind, 소유권 경계]
+  lesson: R20-L03
