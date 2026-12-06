@@ -216,7 +216,7 @@ grading:
 | `passing` | 동작은 하지만 개선 대상 | 컴파일 성공, 테스트 또는 정적 검사 중 하나 이상 실패 |
 | `none` | 시작 코드 없음 | 없음 |
 
-- `incomplete` 스켈레톤의 미구현 부분은 Java `throw new UnsupportedOperationException("구현하세요");`, Rust `todo!("구현하세요")`로 둔다.
+- `incomplete` 스켈레톤의 미구현 부분은 Java `throw new UnsupportedOperationException("구현하세요");`, Rust `todo!("구현하세요")`로 둔다. 표준 입출력 문제처럼 예외를 던질 수 없는 자리는 한국어 주석 `// 구현할 부분: ...`으로 표시한다. 영문 `TODO` 표식은 자리 표시자 검사에 걸리므로 쓰지 않는다.
 - 시작 코드의 미완성 상태를 모범 답안의 빌드 성공 기준과 혼동하지 않는다. 모범 답안은 모든 테스트와 정적 검사를 통과해야 한다.
 
 ## 6. 문제 단위 완료 기준

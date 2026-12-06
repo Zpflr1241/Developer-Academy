@@ -137,8 +137,9 @@ export function recommendationHref(kind: string, id: string | null): string | nu
 /** 0~1 또는 0~100 값을 백분율 문자열로. null이면 "미측정". */
 export function formatPercent(value: number | null | undefined, scale: 1 | 100 = 100): string {
   if (value === null || value === undefined || Number.isNaN(value)) return "미측정";
+  // mastery는 0~100(소수 한 자리), mastery_parts·비율은 0~1로 온다.
   const pct = scale === 1 ? value * 100 : value;
-  return `${Math.round(pct)}%`;
+  return `${Math.round(pct * 10) / 10}%`;
 }
 
 export function formatDateTime(iso: string | null | undefined): string {

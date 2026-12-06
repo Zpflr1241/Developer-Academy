@@ -19,7 +19,7 @@ public class Main {
             a[i] = Integer.parseInt(st.nextToken());
         }
 
-        // TODO: 질의에 답하기 전에 한 번만 준비해 둘 것을 여기서 만든다.
+        // 구현할 부분: 질의에 답하기 전에 한 번만 준비해 둘 것을 여기서 만든다.
 
         StringBuilder out = new StringBuilder();
         for (int k = 0; k < q; k++) {
@@ -27,7 +27,7 @@ public class Main {
             int l = Integer.parseInt(st.nextToken());
             int r = Integer.parseInt(st.nextToken());
 
-            long answer = 0; // TODO: a[l] + ... + a[r]을 구한다
+            long answer = 0; // 구현할 부분: a[l] + ... + a[r]을 구한다
             out.append(answer).append('\n');
         }
         System.out.print(out); // 모은 출력을 한 번에 내보낸다

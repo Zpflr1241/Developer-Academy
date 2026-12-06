@@ -22,8 +22,8 @@ grading:
        description: "to_owned, to_vec, to_string, cloned 등으로 복제를 우회하지 않는다"}
   rubric:
     - {id: why-unneeded, description: "각 clone이 왜 불필요했는지(이미 소유한 값인가, 이후에 쓰이지 않는가) 소유권 흐름으로 설명할 수 있다"}
-    - {id: reorder-before-move, description: "소비된 뒤에 필요한 값(오류 줄 개수)을 소비 전에 구하도록 호출 순서를 바꾸었다"}
-    - {id: format-borrows, description: "format!이 인자를 이동하지 않고 읽기만 한다는 점을 이용해 prefix와 line의 복제를 없앴다"}
+    - {id: value-needed-after-move, description: "값을 소비한 뒤에도 필요한 정보(오류 줄 개수)를 복제 없이 얻는 방법을 스스로 정했고, 그 방법이 왜 소유권 규칙을 만족하는지 설명할 수 있다"}
+    - {id: no-copy-for-reading, description: "값을 읽기만 하는 연산(format!, 메서드 호출 등)과 소유권을 가져가는 연산을 구분해 prefix와 line의 복제를 없앴다"}
     - {id: behavior-preserved, description: "함수 시그니처와 동작(순서, 분류 기준, 개수)을 바꾸지 않았다"}
 environment:
   runtime: rust1.96

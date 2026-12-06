@@ -115,8 +115,12 @@ test("5. 코드 문제(Rust R04-E03): 모범 답안 제출 → 통과", async ({
 test("4-2. 표준 입출력 문제(Java J04-E05): 표준 입력으로 실행 → 기대·실제 출력 비교", async ({ page }) => {
   const dir = exerciseDir("java", "J04", "J04-E05");
   const solution = readTree(join(dir, "solution"));
-  const input = readFileSync(join(dir, "tests", "public", "01-basic.in"), "utf8");
-  const expected = readFileSync(join(dir, "tests", "public", "01-basic.out"), "utf8");
+  // 공개 케이스 파일 이름에 의존하지 않도록 API의 첫 공개 케이스를 쓴다.
+  const ex = await (await page.request.get("/api/exercises/J04-E05")).json();
+  const firstCase = (ex.public_tests as { kind: string; stdin?: string; expected?: string }[]).find((t) => t.kind === "case");
+  expect(firstCase, "J04-E05에 공개 케이스가 있어야 한다").toBeTruthy();
+  const input = firstCase!.stdin ?? "";
+  const expected = firstCase!.expected ?? "";
   await page.goto("/exercises/J04-E05");
   await waitForEditor(page);
   await expect(page.getByTestId("stdin-input")).toBeVisible();

@@ -44,9 +44,14 @@ test("2-1. 교재 열람(Java J04-L02): 본문, 코드, Mermaid, 예제 실행, 
   await expect(body.locator("details summary").first()).toBeVisible();
 
   // 예제 실행: 기대 출력과 실제 출력 비교
+  // 예제 ID·개수에 의존하지 않도록 API에서 첫 runnable 예제를 고른다.
   const lesson = await (await page.request.get("/api/lessons/J04-L02")).json();
-  const exId = "J04-L02-X01";
-  const expected: string = lesson.examples[exId].expected.stdout ?? "";
+  const runnable = Object.values(lesson.examples as Record<string, { id: string; kind: string; expected: { stdout?: string } }>).find(
+    (e) => e.kind === "runnable" && e.expected.stdout,
+  );
+  expect(runnable, "J04-L02에 기대 출력이 있는 runnable 예제가 있어야 한다").toBeTruthy();
+  const exId = runnable!.id;
+  const expected: string = runnable!.expected.stdout ?? "";
   await expect(page.getByTestId(`example-${exId}`)).toBeVisible();
   await page.getByTestId(`example-run-${exId}`).click();
   const out = page.getByTestId(`example-output-${exId}`);
@@ -75,7 +80,7 @@ test("2-2. 교재 열람(Rust R04-L03): 본문 렌더링과 오류 예제 실행
   const errorExample = Object.values(lesson.examples as Record<string, { id: string; kind: string; expected: { error_contains?: string[] } }>).find(
     (e) => e.kind === "compile_error",
   );
-  test.skip(!errorExample, "R04-L03에 compile_error 예제가 없다");
+  expect(errorExample, "R04-L03에 compile_error 예제가 있어야 한다").toBeTruthy();
   const id = errorExample!.id;
   await page.getByTestId(`example-run-${id}`).click();
   const out = page.getByTestId(`example-output-${id}`);

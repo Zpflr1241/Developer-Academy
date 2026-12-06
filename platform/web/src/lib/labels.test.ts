@@ -20,7 +20,8 @@ describe("formatPercent", () => {
   it("null은 미측정, 0~1 척도를 백분율로", () => {
     expect(formatPercent(null)).toBe("미측정");
     expect(formatPercent(0.75, 1)).toBe("75%");
-    expect(formatPercent(62.4)).toBe("62%");
+    expect(formatPercent(62.4)).toBe("62.4%");
+    expect(formatPercent(2 / 3, 1)).toBe("66.7%");
   });
 });
 

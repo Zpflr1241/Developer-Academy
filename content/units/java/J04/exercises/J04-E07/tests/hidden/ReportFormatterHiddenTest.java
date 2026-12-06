@@ -3,8 +3,8 @@ import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ReportFormatterHiddenTest {
-    private static final int BIG = 30_000;
-    private static final Duration LIMIT = Duration.ofMillis(500);
+    private static final int BIG = 100_000;
+    private static final Duration LIMIT = Duration.ofMillis(2000);
 
     @Test
     @DisplayName("빈 정수 배열은 []")
@@ -67,7 +67,7 @@ class ReportFormatterHiddenTest {
     }
 
     @Test
-    @DisplayName("정수 30,000개 변환이 500ms 안에 끝난다")
+    @DisplayName("정수 100,000개 변환이 2초 안에 끝난다")
     void intsToTextLargeInputIsFast() {
         int[] a = new int[BIG];
         for (int i = 0; i < BIG; i++) {
@@ -79,7 +79,7 @@ class ReportFormatterHiddenTest {
     }
 
     @Test
-    @DisplayName("문자열 30,000개 변환이 500ms 안에 끝난다")
+    @DisplayName("문자열 100,000개 변환이 2초 안에 끝난다")
     void wordsToTextLargeInputIsFast() {
         String[] w = new String[BIG];
         for (int i = 0; i < BIG; i++) {
@@ -87,11 +87,11 @@ class ReportFormatterHiddenTest {
         }
         String result = assertTimeoutPreemptively(LIMIT, () -> ReportFormatter.wordsToText(w));
         assertTrue(result.startsWith("[w0, w1, w2, "));
-        assertTrue(result.endsWith(", w29999]"));
+        assertTrue(result.endsWith(", w99999]"));
     }
 
     @Test
-    @DisplayName("학생 30,000명의 보고서 생성이 500ms 안에 끝난다")
+    @DisplayName("학생 100,000명의 보고서 생성이 2초 안에 끝난다")
     void scoreReportLargeInputIsFast() {
         String[] names = new String[BIG];
         int[] scores = new int[BIG];
@@ -103,6 +103,6 @@ class ReportFormatterHiddenTest {
         }
         String result = assertTimeoutPreemptively(LIMIT, () -> ReportFormatter.scoreReport("대규모", names, scores));
         assertTrue(result.startsWith("=== 대규모 ===\n1. s0: 0\n2. s1: 1\n"));
-        assertTrue(result.endsWith("30000. s29999: " + (29999 % 101) + "\n총 30000명, 합계 " + total + "\n"));
+        assertTrue(result.endsWith("100000. s99999: " + (99999 % 101) + "\n총 100000명, 합계 " + total + "\n"));
     }
 }

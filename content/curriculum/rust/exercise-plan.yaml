@@ -309,7 +309,7 @@ exercises:
   grading_mode: unit_test
   starter: compile_error
   estimated_minutes: 40
-  objective: 튜플과 구조체 필드의 부분 이동, 분기와 반복문 안에서의 조건부 이동으로 생긴 오류를 소유권 흐름을 다시 설계해 수정한다
+  objective: 튜플 필드의 부분 이동, 분기와 반복문 안에서의 조건부 이동으로 생긴 오류를 소유권 흐름을 다시 설계해 수정한다
   concepts: [부분 이동, 조건부 이동, E0382]
   lesson: R04-L06
 - id: R04-E12
