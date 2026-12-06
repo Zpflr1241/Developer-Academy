@@ -187,7 +187,7 @@ Rust:  starter/tests/learner.rs           solution/tests/learner.rs
 
 ### 4.4 `quiz` (정답이 정해진 개념 평가)
 
-`quiz.yaml`(스키마: `quiz.schema.json`)에 3~6문항. 실행 결과 예측은 `text` 유형으로 실제 출력을 그대로 답하게 한다. 문항에 실린 코드는 제작자가 실제로 실행해 출력을 확인해야 한다. `starter/`, `solution/`, `tests/`는 두지 않으며 `explanation.md`가 모범 답안 해설을 겸한다. `wrong-answers.md`에는 대표 오개념을 정리한다.
+`quiz.yaml`(스키마: `quiz.schema.json`)에 3~6문항. 통과 기준은 `grading.pass_score: 80`으로 통일한다(5문항 중 4문항). 실행 결과 예측은 `text` 유형으로 실제 출력을 그대로 답하게 한다. 문항에 실린 코드는 제작자가 실제로 실행해 출력을 확인해야 한다. `starter/`, `solution/`, `tests/`는 두지 않으며 `explanation.md`가 모범 답안 해설을 겸한다. `wrong-answers.md`에는 대표 오개념을 정리한다.
 
 ### 4.5 `static_checks`와 `rubric`
 

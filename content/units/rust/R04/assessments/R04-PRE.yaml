@@ -1,0 +1,151 @@
+id: R04-PRE
+kind: unit_pre
+title: R04 사전 진단
+description: 스택과 힙, 소유권 규칙, Move, Copy와 Clone, 소유권을 고려한 함수 설계, 컬렉션과 제어 흐름 속의 Move에 대해 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다.
+track: rust
+unit: R04
+questions:
+  - id: R04-PRE-Q01
+    unit: R04
+    concept: 스택과 힙
+    level: 1
+    type: single
+    prompt: |
+      다음 코드에서 숫자 `7`이 저장되는 위치로 가장 알맞은 것은?
+
+      ```rust
+      fn main() {
+          let b = Box::new(7);
+          println!("{}", b);
+      }
+      ```
+    options:
+      - {id: A, text: "스택. b가 7을 직접 담고 있다"}
+      - {id: B, text: "힙. 스택의 b에는 힙에 있는 7을 가리키는 포인터가 있다"}
+      - {id: C, text: "힙과 스택 양쪽에 같은 값이 하나씩 복사되어 있다"}
+      - {id: D, text: "프로그램이 끝날 때까지 해제되지 않는 별도의 전역 영역"}
+    answer: [B]
+    explanation: Box는 값을 힙에 두고 스택에는 그 위치를 가리키는 포인터만 둔다. 그래서 Box<i32>의 7은 힙에 있다. 스택에 값 전체가 놓이는 것은 i32처럼 크기가 고정된 값 자체를 변수에 담았을 때다. 값이 양쪽에 복사되지는 않고, b가 스코프를 벗어나면 힙의 값도 해제된다.
+  - id: R04-PRE-Q02
+    unit: R04
+    concept: 소유권 규칙
+    level: 1
+    type: single
+    prompt: |
+      Rust의 소유권 규칙에 대한 설명으로 올바른 것은?
+    options:
+      - {id: A, text: "하나의 값은 동시에 여러 변수가 소유할 수 있다"}
+      - {id: B, text: "소유자인 변수가 스코프를 벗어나면 값이 drop되어 자원이 해제된다"}
+      - {id: C, text: "힙에 할당된 값은 스코프를 벗어나도 가비지 컬렉터가 나중에 회수한다"}
+      - {id: D, text: "값은 처음 만들어진 변수만 평생 소유한다"}
+    answer: [B]
+    explanation: 값에는 한 시점에 소유자가 하나뿐이고, 소유자가 스코프를 벗어나면 값이 drop된다. 소유권은 이동(Move)으로 다른 변수나 함수에 넘어갈 수 있으므로 처음 변수가 평생 소유하지 않는다. Rust에는 가비지 컬렉터가 없고 해제 시점이 컴파일 시점에 정해진다.
+  - id: R04-PRE-Q03
+    unit: R04
+    concept: 함수와 소유권 반환
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 컴파일 오류가 난다면 `error`라고 쓰시오.
+
+      ```rust
+      fn double(v: Vec<i32>) -> Vec<i32> {
+          let mut out = Vec::new();
+          for x in v {
+              out.push(x * 2);
+          }
+          out
+      }
+
+      fn main() {
+          let nums = vec![1, 2, 3];
+          let nums = double(nums);
+          println!("{:?}", nums);
+      }
+      ```
+    answer: ["[2, 4, 6]"]
+    explanation: double(nums)가 호출되면 원래 벡터의 소유권이 함수로 넘어가고 함수는 새 벡터를 만들어 반환한다. 반환값은 같은 이름의 새 변수 nums에 담기므로 이후에는 유효하다. 이동된 이전 nums는 더 쓰이지 않는다. 출력은 [2, 4, 6]이다.
+  - id: R04-PRE-Q04
+    unit: R04
+    concept: Copy 타입
+    level: 2
+    type: single
+    prompt: |
+      다음 중 **모든 타입이 Copy**인 묶음은?
+    options:
+      - {id: A, text: "i32, f64, char, (u8, bool)"}
+      - {id: B, text: "i32, String, bool"}
+      - {id: C, text: "(i32, String), char"}
+      - {id: D, text: "Vec<u8>, bool"}
+    answer: [A]
+    explanation: 스택에만 데이터가 있고 소유한 힙 자원이 없는 기본 타입과, 그런 타입만으로 이루어진 튜플은 Copy다. String과 Vec<u8>은 힙 버퍼를 소유하므로 Copy가 아니고, String이 들어 있는 튜플(i32, String)도 Copy가 아니다.
+  - id: R04-PRE-Q05
+    unit: R04
+    concept: 인자 전달과 Move
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn archive(items: Vec<String>) {
+          println!("{}", items.len());
+      }
+
+      fn main() {
+          let list = vec![String::from("a"), String::from("b")];
+          archive(list);
+          println!("{}", list.len());
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 2가 두 번 출력된다"}
+      - {id: B, text: "E0382 컴파일 오류. archive 호출로 list의 소유권이 넘어가 이후 list를 쓸 수 없다"}
+      - {id: C, text: "벡터는 힙에 있으므로 스택 값만 복사되어 list를 계속 쓸 수 있다"}
+      - {id: D, text: "컴파일되지만 두 번째 출력에서 패닉이 발생한다"}
+    answer: [B]
+    explanation: 함수에 Vec을 값으로 넘기면 소유권이 이동하고 호출한 쪽의 list는 무효가 된다. 이후 list.len()은 이동된 값을 쓰는 것이라 컴파일러가 E0382로 막는다. 런타임까지 가지 않으며, 계속 쓰려면 함수가 소유권을 반환하도록 설계하거나(R04) 빌림(R05)을 써야 한다.
+  - id: R04-PRE-Q06
+    unit: R04
+    concept: for 반복의 소비
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let names = vec![String::from("kim"), String::from("lee")];
+          for n in names {
+              println!("{}", n);
+          }
+          println!("{}", names.len());
+      }
+      ```
+    options:
+      - {id: A, text: "kim, lee, 2가 차례로 출력된다"}
+      - {id: B, text: "E0382 컴파일 오류. for 반복이 names를 소비했다"}
+      - {id: C, text: "E0507 컴파일 오류. 벡터에서 원소를 꺼낼 수 없다"}
+      - {id: D, text: "kim, lee를 출력한 뒤 names.len()에서 패닉이 발생한다"}
+    answer: [B]
+    explanation: for n in names는 names를 into_iter로 소비하며 원소를 하나씩 소유권째 꺼낸다. 반복이 끝난 뒤 names는 이동된 상태라 names.len()은 E0382 오류가 된다. E0507은 인덱스로 원소를 꺼내 이동하려 할 때의 오류다.
+  - id: R04-PRE-Q07
+    unit: R04
+    concept: Clone의 깊은 복사
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오(공백은 한 칸). 컴파일 오류가 난다면 `error`라고 쓰시오.
+
+      ```rust
+      fn main() {
+          let a = vec![1, 2, 3];
+          let mut b = a.clone();
+          b.push(4);
+          println!("{:?} {:?}", a, b);
+      }
+      ```
+    answer: ["[1, 2, 3] [1, 2, 3, 4]"]
+    explanation: clone은 힙의 원소까지 복제한 독립된 새 벡터를 만든다. 그래서 b에 push해도 a는 영향을 받지 않고 a도 그대로 쓸 수 있다. 이동이 아니라 복제이므로 a는 무효가 되지 않는다. 대신 복제 비용이 든다.
+version: 1.0.0
+status: published

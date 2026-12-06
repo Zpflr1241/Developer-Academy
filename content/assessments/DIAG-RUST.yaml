@@ -1,0 +1,519 @@
+id: DIAG-RUST
+kind: diagnostic
+title: Rust 진입 진단 평가
+description: "Rust 1.96(에디션 2024) 기준으로 R01~R07 범위의 실제 이해 수준을 단원별로 확인해 학습 시작점을 추천하는 진단이다. 21문항이며 약 25분이 걸린다. Rust를 처음 접했다면 소유권과 빌림 단원은 대부분 모를 수 있으니 모르는 문항은 비워 두어도 된다."
+track: rust
+covers: [R01, R02, R03, R04, R05, R06, R07]
+time_limit_minutes: 25
+thresholds: {mastered: 0.8, review: 0.5}
+questions:
+  - id: DIAG-RUST-Q01
+    unit: R01
+    concept: "cargo check"
+    level: 1
+    type: single
+    prompt: |
+      코드를 수정할 때마다 타입 오류와 빌림 오류만 빠르게 확인하고 싶다. 실행 파일은 필요 없다. 가장 알맞은 명령은?
+    options:
+      - {id: A, text: "`cargo run` - 가장 빠르게 오류를 확인한다. 실행 파일도 그때 만든다"}
+      - {id: B, text: "`cargo check` - 코드 생성과 링크를 건너뛰고 오류 검사까지만 수행한다"}
+      - {id: C, text: "`cargo build --release` - 최적화 빌드가 가장 엄격하게 검사한다"}
+      - {id: D, text: "`cargo test` - 실패하는 테스트가 없으면 오류도 없다는 뜻이다"}
+    answer: [B]
+    explanation: "cargo check는 파싱, 타입 검사, 빌림 검사까지만 수행하고 LLVM 코드 생성과 링크를 건너뛰어 build보다 훨씬 빠르며 실행 파일을 만들지 않는다. release 빌드는 최적화 때문에 오히려 더 느리고 검사 강도가 높아지는 것은 아니다. run과 test는 먼저 전체 빌드를 거친다."
+  - id: DIAG-RUST-Q02
+    unit: R01
+    concept: "서식 지정자"
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 한 줄을 정확히 쓰시오.
+
+      ```rust
+      fn main() {
+          println!("{:05.1} {:#x} {:?}", 3.14159, 255, "hi");
+      }
+      ```
+    answer: ["003.1 0xff \"hi\""]
+    explanation: "`{:05.1}`은 소수점 이하 1자리로 반올림한 3.1을 너비 5가 되도록 0으로 채워 003.1로 만든다. `{:#x}`는 소문자 16진수에 0x 접두를 붙여 0xff이고, `{:?}`는 Debug 형식이므로 문자열에 큰따옴표가 붙는다."
+  - id: DIAG-RUST-Q03
+    unit: R01
+    concept: "컴파일 오류와 panic의 구분"
+    level: 3
+    type: single
+    prompt: |
+      다음 프로그램을 `cargo run`으로 실행하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let v = vec![1, 2, 3];
+          let i = v.len() + 2;
+          println!("start");
+          println!("{}", v[i]);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일 오류가 나서 start도 출력되지 않는다"}
+      - {id: B, text: "start를 출력한 뒤 범위 밖 메모리의 임의의 값을 출력한다"}
+      - {id: C, text: "start를 출력한 뒤 0을 출력한다 (범위 밖은 기본값)"}
+      - {id: D, text: "컴파일은 성공하고 start를 출력한 뒤 인덱스 범위 초과로 panic하여 종료한다"}
+    answer: [D]
+    explanation: "벡터의 길이와 인덱스는 실행 시점 값이라 컴파일러가 알 수 없으므로 컴파일은 통과한다. Rust는 인덱싱마다 범위를 검사해 범위 밖이면 임의 메모리를 읽는 대신 panic으로 프로그램을 종료시키므로 start만 출력되고 종료 코드는 101이다. 컴파일 오류와 달리 panic은 실행 중에 일어난다."
+  - id: DIAG-RUST-Q04
+    unit: R02
+    concept: "섀도잉과 블록 스코프"
+    level: 1
+    type: single
+    prompt: |
+      다음 프로그램의 출력은?
+
+      ```rust
+      fn main() {
+          let x = 5;
+          let x = x * 2;
+          {
+              let x = x + 1;
+              println!("{}", x);
+          }
+          println!("{}", x);
+      }
+      ```
+    options:
+      - {id: A, text: "11 과 10 (두 줄)"}
+      - {id: B, text: "11 과 11 (두 줄)"}
+      - {id: C, text: "6 과 5 (두 줄)"}
+      - {id: D, text: "컴파일 오류: 불변 변수 x에 재대입할 수 없다"}
+    answer: [A]
+    explanation: "`let x = ...`는 대입이 아니라 새 변수를 선언하는 섀도잉이므로 불변이어도 반복해서 쓸 수 있다. 안쪽 블록의 x는 11이고 블록이 끝나면 그 섀도잉이 사라져 바깥의 x(10)가 다시 보인다. 같은 이름으로 재선언하는 것과 mut 변수에 재대입하는 것은 서로 다른 동작이다."
+  - id: DIAG-RUST-Q05
+    unit: R02
+    concept: "세미콜론과 표현식"
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn f(x: i32) -> i32 {
+          x + 1;
+      }
+
+      fn main() {
+          println!("{}", f(1));
+      }
+      ```
+    options:
+      - {id: A, text: "정상 컴파일되고 2를 출력한다"}
+      - {id: B, text: "정상 컴파일되고 0을 출력한다 (값이 없으면 기본값)"}
+      - {id: C, text: "컴파일 오류 E0308: 본문이 ()를 돌려주어 반환 타입 i32와 맞지 않는다"}
+      - {id: D, text: "컴파일 오류 E0384: 불변 변수에 재대입했다"}
+    answer: [C]
+    explanation: "Rust에서는 블록의 마지막에 세미콜론 없는 표현식이 블록의 값이 된다. `x + 1;`처럼 세미콜론을 붙이면 문이 되어 블록의 값이 ()가 되므로 반환 타입 i32와 불일치해 E0308이 난다. 컴파일러는 세미콜론 제거를 제안하는 help를 함께 보여 준다."
+  - id: DIAG-RUST-Q06
+    unit: R02
+    concept: "as 캐스팅과 래핑"
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 한 줄을 쓰시오.
+
+      ```rust
+      fn main() {
+          let a: u8 = 250;
+          let b = a.wrapping_add(10);
+          let c = 300i32 as u8;
+          let d = (-1i8) as u8 as i32;
+          println!("{} {} {}", b, c, d);
+      }
+      ```
+    answer: ["4 44 255"]
+    explanation: "wrapping_add는 u8 범위를 순환해 260 - 256 = 4가 된다. `as u8`는 하위 8비트만 남기므로 300은 300 - 256 = 44다. -1i8의 비트 패턴 0xFF를 u8로 해석하면 255이고, u8에서 i32로의 확대는 부호 없이 채워 255가 유지된다."
+  - id: DIAG-RUST-Q07
+    unit: R03
+    concept: "loop의 break 값"
+    level: 1
+    type: single
+    prompt: |
+      다음 프로그램의 출력은?
+
+      ```rust
+      fn main() {
+          let mut c = 0;
+          let r = loop {
+              c += 2;
+              if c > 7 {
+                  break c * 10;
+              }
+          };
+          println!("{}", r);
+      }
+      ```
+    options:
+      - {id: A, text: "70"}
+      - {id: B, text: "8"}
+      - {id: C, text: "80"}
+      - {id: D, text: "컴파일 오류: loop는 값을 만들 수 없다"}
+    answer: [C]
+    explanation: "loop는 표현식이라 `break 값`으로 결과를 돌려줄 수 있다. c는 2, 4, 6, 8로 증가하다가 8이 처음으로 7보다 커지는 순간 `break c * 10`이 실행되어 r은 80이 된다. 70은 c가 7인 상태를 가정한 값으로 c가 홀수가 되는 일은 없다."
+  - id: DIAG-RUST-Q08
+    unit: R03
+    concept: "match의 철저성 검사"
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let n: u8 = 200;
+          let s = match n {
+              0..=99 => "low",
+              100..=254 => "high",
+          };
+          println!("{}", s);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일 오류 E0004: 255가 처리되지 않았다"}
+      - {id: B, text: "정상 컴파일되고 n이 200이라 high를 출력한다"}
+      - {id: C, text: "컴파일되지만 255가 들어오면 실행 시 panic한다"}
+      - {id: D, text: "컴파일 오류 E0308: 두 분기의 타입이 다르다"}
+    answer: [A]
+    explanation: "match는 가능한 모든 값을 덮어야 하며 컴파일러가 u8의 전 범위를 따져 255가 빠졌음을 E0004로 알려 준다. 실행 시 n이 무엇인지는 상관없이 컴파일 시점에 검사된다. 두 분기는 모두 &str이라 타입 문제는 없다."
+  - id: DIAG-RUST-Q09
+    unit: R03
+    concept: "패턴 순서와 매치 가드"
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오.
+
+      ```rust
+      fn main() {
+          let p = (3, -3);
+          let s = match p {
+              (0, _) | (_, 0) => "axis",
+              (x, y) if x == -y => "anti",
+              (x @ 1..=5, _) => "small",
+              _ => "other",
+          };
+          println!("{}", s);
+      }
+      ```
+    answer: ["anti"]
+    explanation: "match는 위에서부터 패턴을 검사해 처음 일치하는 분기만 실행한다. (3, -3)은 첫 분기의 0 패턴에 맞지 않고, 두 번째 분기는 패턴 (x, y)가 항상 맞은 뒤 가드 `x == -y`가 참이므로 anti가 선택된다. 세 번째 분기는 조건에 맞더라도 그보다 앞에서 이미 선택되어 도달하지 못한다."
+  - id: DIAG-RUST-Q10
+    unit: R04
+    concept: "Move 이후 사용"
+    level: 1
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let s1 = String::from("hi");
+          let s2 = s1;
+          println!("{} {}", s1, s2);
+      }
+      ```
+    options:
+      - {id: A, text: "정상 컴파일되고 hi hi를 출력한다"}
+      - {id: B, text: "컴파일되지만 s1이 빈 문자열이라 ` hi`를 출력한다"}
+      - {id: C, text: "컴파일 오류 E0384: 불변 변수 s1에 두 번 대입했다"}
+      - {id: D, text: "컴파일 오류 E0382: s1의 소유권이 s2로 이동한 뒤 사용했다"}
+    answer: [D]
+    explanation: "String은 힙 데이터를 소유하므로 대입하면 복사가 아니라 소유권이 이동(move)하고, 원본 s1은 더 이상 쓸 수 없다. 이중 해제를 막기 위한 규칙이며 컴파일러가 E0382(borrow of moved value)로 알려 준다. 정수 같은 Copy 타입만 대입 뒤에도 원본을 쓸 수 있다."
+  - id: DIAG-RUST-Q11
+    unit: R04
+    concept: "Copy와 Move의 구분"
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      #[derive(Debug)]
+      struct P {
+          x: i32,
+      }
+
+      fn take(p: P) {}
+
+      fn main() {
+          let a = 5;
+          let b = a;
+          let p = P { x: 1 };
+          take(p);
+          println!("{} {} {:?}", a, b, p);
+      }
+      ```
+    options:
+      - {id: A, text: "정상 컴파일되고 `5 5 P { x: 1 }`을 출력한다"}
+      - {id: B, text: "컴파일 오류 E0382: p는 take에 이동했다. a는 Copy라 문제없다"}
+      - {id: C, text: "컴파일 오류 E0382: a가 b로 이동했다"}
+      - {id: D, text: "컴파일 오류 E0384: 매개변수 p에 값을 대입할 수 없다"}
+    answer: [B]
+    explanation: "i32는 Copy라서 `let b = a`가 비트 복사이고 a를 계속 쓸 수 있다. 반면 P는 Copy를 구현하지 않았으므로 take(p) 호출에서 소유권이 함수로 이동하고 이후의 사용은 E0382이다. 구조체 필드가 모두 i32여도 derive(Copy)를 하지 않으면 자동으로 Copy가 되지 않는다."
+  - id: DIAG-RUST-Q12
+    unit: R04
+    concept: "Drop 순서"
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 모든 줄을 순서대로 쓰시오. 줄바꿈은 `\n`으로 구분해도 된다.
+
+      ```rust
+      struct D(char);
+
+      impl Drop for D {
+          fn drop(&mut self) {
+              println!("drop {}", self.0);
+          }
+      }
+
+      fn main() {
+          let a = D('a');
+          let b = D('b');
+          let c = a;
+          {
+              let _d = D('d');
+          }
+          println!("end");
+      }
+      ```
+    answer: ["drop d\nend\ndrop a\ndrop b", "drop d end drop a drop b"]
+    explanation: "안쪽 블록이 끝날 때 _d가 해제되어 drop d가 먼저 나오고 end가 이어진다. a의 값은 c로 이동해 c가 새 소유자가 되었고, main이 끝나면 지역 변수는 선언의 역순(c, b, a)으로 해제된다. 따라서 c가 가진 값 a가 먼저, 이어서 b가 해제되고 이동된 변수 a는 해제 대상이 아니다."
+  - id: DIAG-RUST-Q13
+    unit: R05
+    concept: "공유 빌림 중 가변 빌림"
+    level: 1
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let mut v = vec![1, 2, 3];
+          let first = &v[0];
+          v.push(4);
+          println!("{}", first);
+      }
+      ```
+    options:
+      - {id: A, text: "정상 컴파일되고 1을 출력한다"}
+      - {id: B, text: "컴파일되지만 push로 재할당이 일어나 실행 시 panic한다"}
+      - {id: C, text: "컴파일 오류 E0499: 가변 참조를 두 개 만들었다"}
+      - {id: D, text: "컴파일 오류 E0502: first가 v를 빌리고 있는 동안 v.push가 가변 빌림을 요구한다"}
+    answer: [D]
+    explanation: "first는 v 안을 가리키는 공유 참조이고 println에서 마지막으로 쓰이므로 push 시점에도 살아 있다. push는 &mut v를 요구하는데 공유 참조가 있는 동안에는 가변 빌림이 금지되어 E0502이다. push가 버퍼를 재할당하면 first가 해제된 메모리를 가리키게 되는 문제를 컴파일 시점에 막는 규칙이다."
+  - id: DIAG-RUST-Q14
+    unit: R05
+    concept: "2단계 빌림"
+    level: 3
+    type: single
+    prompt: |
+      다음 코드를 컴파일하고 실행하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let mut v = vec![1];
+          v.push(v.len());
+          println!("{:?}", v);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일 오류 E0502: v가 가변으로 빌려진 동안 v.len()이 v를 읽는다"}
+      - {id: B, text: "컴파일되고 [1, 1]을 출력한다"}
+      - {id: C, text: "컴파일 오류 E0499: v를 두 번 가변으로 빌렸다"}
+      - {id: D, text: "컴파일되지만 실행 시 panic한다"}
+    answer: [B]
+    explanation: "`v.push(v.len())`에서 가변 빌림 &mut v는 2단계 빌림으로 만들어져 인자 평가가 끝나고 push가 실제로 호출되는 시점에야 활성화된다. 그래서 인자 `v.len()`의 공유 읽기가 먼저 일어나도 충돌하지 않는다. vec![1]의 원소 타입은 usize로 추론되어 v는 [1, 1]이 된다."
+  - id: DIAG-RUST-Q15
+    unit: R05
+    concept: "슬라이스"
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 한 줄을 쓰시오.
+
+      ```rust
+      fn main() {
+          let a = [1, 2, 3, 4, 5];
+          let s = &a[1..4];
+          println!("{} {:?} {}", s.len(), &s[1..], s[s.len() - 1]);
+      }
+      ```
+    answer: ["3 [3, 4] 4"]
+    explanation: "`1..4`는 끝을 포함하지 않는 반열린 구간이라 s는 [2, 3, 4]이고 길이는 3이다. 슬라이스의 슬라이스 `&s[1..]`은 [3, 4]이고, 마지막 원소 s[2]는 4이다. 슬라이스는 원본 배열의 일부를 복사 없이 가리키는 (포인터, 길이) 뷰다."
+  - id: DIAG-RUST-Q16
+    unit: R06
+    concept: "열거형 패턴과 f64 출력"
+    level: 1
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 한 줄을 정확히 쓰시오.
+
+      ```rust
+      enum Shape {
+          Circle(f64),
+          Rect { w: f64, h: f64 },
+          Unit,
+      }
+
+      fn area(s: &Shape) -> f64 {
+          match s {
+              Shape::Circle(r) => 3.0 * r * r,
+              Shape::Rect { w, h } => w * h,
+              Shape::Unit => 1.0,
+          }
+      }
+
+      fn main() {
+          println!(
+              "{} {} {}",
+              area(&Shape::Circle(2.0)),
+              area(&Shape::Rect { w: 2.0, h: 3.5 }),
+              area(&Shape::Unit)
+          );
+      }
+      ```
+    answer: ["12 7 1"]
+    explanation: "Circle(2.0)은 3 * 2 * 2 = 12, Rect는 2 * 3.5 = 7, Unit은 1이다. f64를 `{}`로 출력할 때 소수부가 0이면 `.0` 없이 12, 7, 1로 표시된다(`{:?}`는 12.0 형태). match에서 &Shape를 분해하면 필드는 참조로 바인딩되지만 산술 연산은 그대로 동작한다."
+  - id: DIAG-RUST-Q17
+    unit: R06
+    concept: "self 소비 메서드"
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      struct C {
+          n: i32,
+      }
+
+      impl C {
+          fn inc(&mut self) {
+              self.n += 1;
+          }
+          fn get(self) -> i32 {
+              self.n
+          }
+      }
+
+      fn main() {
+          let mut c = C { n: 0 };
+          c.inc();
+          println!("{}", c.get());
+          println!("{}", c.get());
+      }
+      ```
+    options:
+      - {id: A, text: "정상 컴파일되고 1과 1을 출력한다"}
+      - {id: B, text: "컴파일 오류 E0596: c를 가변으로 빌릴 수 없다"}
+      - {id: C, text: "컴파일 오류 E0382: 첫 번째 get(self)가 c를 소비했다"}
+      - {id: D, text: "컴파일 오류 E0502: inc의 가변 빌림이 끝나지 않았다"}
+    answer: [C]
+    explanation: "수신자가 `self`인 메서드는 값을 이동으로 받으므로 호출하면 c의 소유권이 메서드로 넘어간다. C는 Copy가 아니므로 두 번째 get 호출은 이미 이동된 값을 쓰는 E0382가 된다. 읽기만 하려면 `&self`로 선언해야 하며 `mut`는 inc 호출을 위해 이미 선언되어 있다."
+  - id: DIAG-RUST-Q18
+    unit: R06
+    concept: "구조체의 메모리 배치"
+    level: 3
+    type: single
+    prompt: |
+      64비트 환경에서 다음 프로그램이 출력하는 값은?
+
+      ```rust
+      struct S {
+          a: u8,
+          b: u32,
+          c: u8,
+      }
+
+      fn main() {
+          println!("{}", std::mem::size_of::<S>());
+      }
+      ```
+    options:
+      - {id: A, text: "8"}
+      - {id: B, text: "6"}
+      - {id: C, text: "9"}
+      - {id: D, text: "12"}
+    answer: [A]
+    explanation: "기본 표현(repr(Rust))에서 컴파일러는 필드 순서를 바꿀 수 있어 u32를 앞에 두고 u8 두 개를 뒤에 모으면 4 + 1 + 1 = 6바이트에 정렬 4를 맞추는 패딩 2바이트가 붙어 8이 된다. 필드를 선언 순서대로 배치하는 C 방식이라면 패딩이 들어가 12가 되지만 Rust는 그렇게 하지 않아도 된다. 패딩 없이 합산한 6은 정렬 규칙을 무시한 값이다."
+  - id: DIAG-RUST-Q19
+    unit: R07
+    concept: "Option과 get"
+    level: 1
+    type: single
+    prompt: |
+      다음 프로그램의 출력은?
+
+      ```rust
+      fn main() {
+          let v = vec![1, 2, 3];
+          println!("{:?} {:?}", v.get(1), v.get(5));
+      }
+      ```
+    options:
+      - {id: A, text: "2 None"}
+      - {id: B, text: "Some(2) None"}
+      - {id: C, text: "Some(2) panic으로 종료"}
+      - {id: D, text: "2 0"}
+    answer: [B]
+    explanation: "get은 인덱싱과 달리 범위를 벗어나도 panic하지 않고 Option<&T>를 돌려준다. 범위 안이면 Some(&2)가 Debug로 Some(2)로 출력되고, 범위 밖이면 값의 부재를 나타내는 None이다. null이나 기본값 0을 쓰지 않고 부재를 타입으로 표현하는 것이 Rust의 방식이다."
+  - id: DIAG-RUST-Q20
+    unit: R07
+    concept: "? 연산자"
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램이 출력하는 한 줄을 쓰시오.
+
+      ```rust
+      fn parse(s: &str) -> Result<i32, std::num::ParseIntError> {
+          let n: i32 = s.trim().parse()?;
+          Ok(n * 2)
+      }
+
+      fn main() {
+          println!("{:?} {}", parse(" 21 "), parse("4x").is_err());
+      }
+      ```
+    answer: ["Ok(42) true"]
+    explanation: "trim이 공백을 제거해 \"21\"을 정수로 파싱하는 데 성공하면 `?`가 Ok 안의 값 21을 꺼내 계속 실행하고 결과는 Ok(42)다. \"4x\"는 파싱에 실패해 `?`가 그 Err를 즉시 반환하므로 is_err()는 true이다. Result는 Debug로 출력하면 Ok(42) 형태가 된다."
+  - id: DIAG-RUST-Q21
+    unit: R07
+    concept: "panic과 스택 되감기"
+    level: 3
+    type: single
+    prompt: |
+      다음 프로그램을 기본 설정(panic = unwind)으로 실행했을 때 **표준 출력**에 나타나는 내용은?
+
+      ```rust
+      struct G;
+
+      impl Drop for G {
+          fn drop(&mut self) {
+              println!("drop");
+          }
+      }
+
+      fn main() {
+          let _g = G;
+          let r: Result<i32, String> = Err("bad".to_string());
+          println!("before");
+          let v = r.unwrap();
+          println!("{}", v);
+      }
+      ```
+    options:
+      - {id: A, text: "before 한 줄만 (panic은 즉시 종료하므로 drop이 실행되지 않는다)"}
+      - {id: B, text: "drop 한 줄만 (before는 버퍼에서 사라진다)"}
+      - {id: C, text: "컴파일 오류: Result를 unwrap하려면 먼저 match로 검사해야 한다"}
+      - {id: D, text: "before, drop 두 줄 (panic 메시지는 표준 오류로 출력된다)"}
+    answer: [D]
+    explanation: "panic은 기본적으로 스택을 되감으며(unwinding) 살아 있는 지역 변수의 drop을 호출한 뒤 종료한다. 따라서 _g의 drop이 실행되어 before 다음에 drop이 표준 출력에 나오고, panic 메시지 자체는 표준 오류로 간다. Cargo.toml에서 panic = \"abort\"로 설정하면 되감기 없이 종료되어 drop이 실행되지 않는다."
+version: 1.0.0
+status: published

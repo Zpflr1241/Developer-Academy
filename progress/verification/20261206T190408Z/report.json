@@ -1,0 +1,204 @@
+{
+  "milestone": 1,
+  "complete": false,
+  "verdict": "미완료",
+  "timestamp": "20261206T190408Z",
+  "commit": "91297f5611432d5ef5533fcc0262463ac2c5adbc",
+  "runner": "docker",
+  "duration_s": 113.0,
+  "summary": {
+    "gates": 12,
+    "passed": 1,
+    "failed": 0,
+    "not_run": 11,
+    "checks": 16,
+    "checks_passed": 16
+  },
+  "representative_units": {
+    "unit_R04": {
+      "exercises": 12,
+      "examples": 31,
+      "mutants": 31
+    }
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "key": "specs",
+      "title": "전체 제작 명세 문서와 작업 상태 파일",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G02",
+      "key": "curriculum_plan",
+      "title": "전체 교육과정 명세와 300문제 제작 계획",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G03",
+      "key": "content_schema",
+      "title": "저장소 구조와 콘텐츠 스키마",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G04",
+      "key": "grader",
+      "title": "Java·Rust 채점기와 격리 실행 환경",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G05",
+      "key": "representative_java",
+      "title": "Java 대표 단원 J04 완성",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G06",
+      "key": "representative_rust",
+      "title": "Rust 대표 단원 R04 완성",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "R04 단원 매니페스트",
+          "ok": true,
+          "detail": "unit.yaml 없음"
+        },
+        {
+          "check": "강의 6개 모두 제작",
+          "ok": true,
+          "detail": "6개"
+        },
+        {
+          "check": "정규 실습 문제 12개 모두 제작",
+          "ok": true,
+          "detail": "12개"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 3, \"implementation\": 4, \"debugging\": 3, \"testing\": 1, \"review\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[4, 4, 3, 1, 0]"
+        },
+        {
+          "check": "채점 방식 4종(stdio, unit_test, test_quality, quiz)이 모두 쓰임",
+          "ok": true,
+          "detail": "['quiz', 'stdio', 'test_quality', 'unit_test']"
+        },
+        {
+          "check": "실행 가능한 예제 16개 이상",
+          "ok": true,
+          "detail": "18개"
+        },
+        {
+          "check": "의도적 오류 예제가 강의마다 1개 이상",
+          "ok": true,
+          "detail": "13개"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단·학습 후 평가 제작",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "R04 정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 실제 채점 환경에서 전체 테스트 통과 (12개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태(미완성·결함·컴파일 오류)와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (31건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (31개)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 113.0
+    },
+    {
+      "id": "G07",
+      "key": "backend",
+      "title": "API 서버와 학습자 데이터 저장소",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G08",
+      "key": "frontend",
+      "title": "웹 프런트엔드 빌드와 테스트",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G09",
+      "key": "integration",
+      "title": "교재 열람부터 제출·채점까지 통합 테스트 (P0 기능)",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G10",
+      "key": "backup_restore",
+      "title": "학습 데이터 저장 및 백업·복원",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G11",
+      "key": "e2e_browser",
+      "title": "실제 브라우저 주요 사용자 흐름",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G12",
+      "key": "hygiene",
+      "title": "저장소 위생 (민감 정보, 커밋, 버전 고정, 라이선스)",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    }
+  ],
+  "logs": "progress/verification/20261206T190408Z/logs"
+}

@@ -114,19 +114,16 @@ Copy는 직접 동작을 정의할 수 없으므로 `impl Copy for Point {}`처�
 ```mermaid
 flowchart TB
   subgraph MOVE["let b = a (String, Move)"]
-    direction LR
     MA["a: 이동됨"]
     MB["b: ptr / len / cap"]
     MH["힙 버퍼 1개"]
     MB -- "ptr" --> MH
   end
   subgraph COPY["let q = p (Point, Copy)"]
-    direction LR
     CP["p: x = 1, y = 2 (유효)"]
     CQ["q: x = 1, y = 2 (독립된 사본)"]
   end
   subgraph CLONE["let b = a.clone() (String, Clone)"]
-    direction LR
     LA["a: ptr / len / cap (유효)"]
     LB["b: ptr / len / cap"]
     LH1["힙 버퍼 A"]

@@ -1,0 +1,214 @@
+id: R04-POST
+kind: unit_post
+title: R04 학습 후 평가
+description: 소유권 이동, 컬렉션과 제어 흐름 속의 이동 오류, 부분 이동, clone 비용, 소유권을 고려한 시그니처 선택을 컴파일 여부와 출력 예측으로 평가한다.
+track: rust
+unit: R04
+questions:
+  - id: R04-POST-Q01
+    unit: R04
+    concept: 튜플로 소유권 돌려받기
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오(공백은 한 칸, 문자열은 따옴표 포함). 컴파일 오류가 난다면 `error`라고 쓰시오.
+
+      ```rust
+      fn append(mut v: Vec<String>, tag: String) -> (Vec<String>, usize) {
+          v.push(tag);
+          let n = v.len();
+          (v, n)
+      }
+
+      fn main() {
+          let items = vec![String::from("a")];
+          let (items, n) = append(items, String::from("b"));
+          println!("{} {:?}", n, items);
+      }
+      ```
+    answer: ['2 ["a", "b"]']
+    explanation: append는 벡터의 소유권을 받아 tag를 넣고 길이와 함께 (벡터, 길이) 튜플로 돌려준다. main의 items는 이동되었다가 반환값으로 새 items에 다시 담기므로 이후에도 쓸 수 있다. tag는 push로 벡터에 이동했다. 길이는 2이고 {:?} 출력은 문자열에 따옴표가 붙어 ["a", "b"]다.
+  - id: R04-POST-Q02
+    unit: R04
+    concept: 인덱스 접근과 E0507
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일할 때 나오는 오류는?
+
+      ```rust
+      fn main() {
+          let tasks = vec![String::from("write"), String::from("test")];
+          let first = tasks[0];
+          println!("{}", first);
+      }
+      ```
+    options:
+      - {id: A, text: "오류 없이 컴파일되고 write가 출력된다"}
+      - {id: B, text: "E0382: tasks가 이동된 뒤 사용되었다"}
+      - {id: C, text: "E0507: Vec<String>의 인덱스 위치에서 값을 꺼내 이동할 수 없다"}
+      - {id: D, text: "E0502: 불변 빌림과 가변 빌림이 충돌한다"}
+    answer: [C]
+    explanation: tasks[0]은 벡터 안에 있는 원소 자리를 가리키는 표현식이다. String은 Copy가 아니므로 이를 변수에 대입하면 이동이 되는데, 벡터 안에 빈칸을 남기는 이동은 허용되지 않아 E0507이 난다. tasks가 이동되는 것이 아니므로 E0382가 아니다. 소유권을 꺼내려면 remove나 swap_remove 같은 메서드, 또는 소비하는 for 반복을 써야 한다.
+  - id: R04-POST-Q03
+    unit: R04
+    concept: 원소의 소유권 꺼내기
+    level: 3
+    type: multi
+    prompt: |
+      `tasks`가 `let mut tasks = vec![String::from("write"), String::from("test")];`일 때, 첫 원소를 변수 `first`에 **복제 없이 소유권으로** 얻고 **컴파일되는** 방법을 모두 고르시오.
+    options:
+      - {id: A, text: "`let first = tasks[0].clone();`"}
+      - {id: B, text: "`let first = tasks.remove(0);`"}
+      - {id: C, text: "`let first = tasks.swap_remove(0);`"}
+      - {id: D, text: "`let first = tasks[0];`"}
+    answer: [B, C]
+    explanation: remove와 swap_remove는 원소를 벡터에서 제거하면서 소유권을 호출자에게 돌려준다. remove는 뒤 원소를 당기고 swap_remove는 마지막 원소를 그 자리에 옮긴다. A는 컴파일되지만 복제라서 조건에 맞지 않는다. D는 E0507로 컴파일되지 않는다.
+  - id: R04-POST-Q04
+    unit: R04
+    concept: 반복문 안의 이동
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let greeting = String::from("hi");
+          let mut out = Vec::new();
+          for _ in 0..3 {
+              out.push(greeting);
+          }
+          println!("{}", out.len());
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 3이 출력된다"}
+      - {id: B, text: "E0382: 이전 반복에서 greeting이 이미 이동되었다"}
+      - {id: C, text: "E0507: 반복문 안에서 값을 꺼낼 수 없다"}
+      - {id: D, text: "컴파일되지만 두 번째 반복에서 패닉이 발생한다"}
+    answer: [B]
+    explanation: push는 인자의 소유권을 벡터로 가져간다. 반복문 본문은 여러 번 실행될 수 있으므로 컴파일러는 첫 반복에서 이동된 greeting을 두 번째 반복에서 다시 쓰게 된다고 보고 E0382로 막는다. 같은 문자열을 세 번 넣으려면 반복마다 새 값이 필요하므로 clone처럼 복제가 정말 필요한 경우다.
+  - id: R04-POST-Q05
+    unit: R04
+    concept: 부분 이동
+    level: 3
+    type: multi
+    prompt: |
+      `let pair = (String::from("left"), String::from("right"));`가 선언되어 있다. 다음 코드 조각 중 **컴파일되는 것**을 모두 고르시오. 각 조각은 `pair` 선언 바로 뒤에 놓인다.
+    options:
+      - {id: A, text: "`let l = pair.0; println!(\"{} {}\", l, pair.1);`"}
+      - {id: B, text: "`let l = pair.0; println!(\"{} {:?}\", l, pair);`"}
+      - {id: C, text: "`let l = pair.0; let r = pair.1; println!(\"{} {}\", l, r);`"}
+      - {id: D, text: "`let n = pair.0.len(); println!(\"{} {:?}\", n, pair);`"}
+    answer: [A, C, D]
+    explanation: 튜플의 한 필드를 이동하면 그 필드만 이동된 상태가 되고 다른 필드는 계속 쓸 수 있다. A는 pair.1을 쓰고 C는 두 필드를 각각 이동하므로 컴파일된다. B는 부분 이동된 pair 전체를 출력하려 해 E0382가 난다. D의 pair.0.len()은 값을 이동하지 않는 메서드 호출이라 pair가 온전하다.
+  - id: R04-POST-Q06
+    unit: R04
+    concept: clone 비용 판단
+    level: 3
+    type: text
+    prompt: |
+      다음 코드는 컴파일되고 `KIM KIM`을 출력한다. 출력이 같도록 유지하면서 **불필요한 clone 호출을 모두 지웠을 때 남는 clone 호출의 개수**를 숫자로 쓰시오.
+
+      ```rust
+      fn shout(s: String) -> String {
+          s.to_uppercase()
+      }
+
+      fn main() {
+          let name = String::from("kim");
+          let a = shout(name.clone());
+          let b = shout(name.clone());
+          println!("{} {}", a, b);
+      }
+      ```
+    answer: ["1"]
+    explanation: name은 shout를 두 번 호출하는 데 쓰인다. 첫 호출에 name을 이동하면 두 번째에서 쓸 수 없으므로 첫 호출에는 복제가 필요하다. 두 번째 호출은 name의 마지막 사용이므로 복제 없이 소유권을 넘기면 된다. 따라서 clone은 1개만 남는다. 마지막 사용에서의 clone은 흔한 불필요 복제다.
+  - id: R04-POST-Q07
+    unit: R04
+    concept: 소유권을 고려한 시그니처
+    level: 3
+    type: single
+    prompt: |
+      아직 참조를 배우지 않았다고 가정한다. 다음 `main`이 컴파일되고 단어 목록을 이후에도 쓸 수 있게 하려면 `total_len`의 시그니처로 알맞은 것은? 함수 본문은 시그니처에 맞게 올바르게 작성된다고 본다.
+
+      ```rust
+      fn main() {
+          let words = vec![String::from("ab"), String::from("cde")];
+          let (words, total) = total_len(words);
+          println!("{} {}", total, words.len());
+      }
+      ```
+    options:
+      - {id: A, text: "`fn total_len(words: Vec<String>) -> usize`"}
+      - {id: B, text: "`fn total_len(words: Vec<String>) -> (Vec<String>, usize)`"}
+      - {id: C, text: "`fn total_len(words: Vec<String>) -> (usize, Vec<String>)`"}
+      - {id: D, text: "`fn total_len(words: Vec<String>) -> Vec<String>`"}
+    answer: [B]
+    explanation: main은 반환값을 (words, total) 순서로 분해한다. 따라서 반환 튜플의 첫째가 Vec<String>, 둘째가 usize여야 한다. A는 usize만 돌려줘 튜플로 분해할 수 없다. C는 순서가 반대라 words가 usize가 되어 words.len()에서 오류가 난다. D는 합계를 돌려주지 못한다. 소유권을 넘기고 되돌려 받는 이 패턴이 R05의 빌림이 필요해지는 이유다.
+  - id: R04-POST-Q08
+    unit: R04
+    concept: Move의 비용
+    level: 2
+    type: single
+    prompt: |
+      `let s = String::from("hello world");`를 `let t = s;`로 이동할 때, 개념적으로 실제 복사되는 데이터는?
+    options:
+      - {id: A, text: "힙에 있는 문자 바이트 전체"}
+      - {id: B, text: "스택에 있는 String의 (포인터, 길이, 용량) 필드뿐이고 힙 데이터는 복사되지 않는다"}
+      - {id: C, text: "아무것도 복사되지 않으며 s와 t가 같은 String을 함께 소유한다"}
+      - {id: D, text: "String의 길이 필드만 복사된다"}
+    answer: [B]
+    explanation: Move는 스택에 있는 (포인터, 길이, 용량) 세 필드를 새 변수로 옮긴다. 힙 버퍼는 그대로이고 새 소유자 t가 같은 버퍼를 가리킨다. 이후 s는 무효가 되므로 두 소유자가 동시에 존재하지 않아 이중 해제가 일어나지 않는다. 힙 전체를 복사하는 것은 clone이다.
+  - id: R04-POST-Q09
+    unit: R04
+    concept: 조건부 이동
+    level: 3
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가? 실행 시 `flag`는 `false`다.
+
+      ```rust
+      fn main() {
+          let note = String::from("memo");
+          let flag = std::env::args().count() > 5;
+          if flag {
+              let moved = note;
+              println!("{}", moved);
+          }
+          println!("{}", note);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 flag가 false이므로 memo가 출력된다"}
+      - {id: B, text: "E0382: 조건에 따라 이동했을 수 있으므로 if 뒤에서 note를 쓸 수 없다"}
+      - {id: C, text: "컴파일되지만 실행 시 패닉이 발생한다"}
+      - {id: D, text: "경고만 나오고 컴파일된다"}
+    answer: [B]
+    explanation: 컴파일러는 실행 시 flag 값이 아니라 모든 가능한 경로를 검사한다. if 분기 안에서 note가 이동될 수 있으므로 분기 뒤에서는 note가 이동된 상태일 수 있다고 보고 E0382로 막는다. 런타임에 이동이 일어나지 않더라도 소용없다. 고치려면 분기 밖에서 쓰지 않게 하거나 두 경로에서 소유권이 일관되도록 설계를 바꾼다.
+  - id: R04-POST-Q10
+    unit: R04
+    concept: 컬렉션에 넣으면 이동
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let s = String::from("a");
+          let mut v = Vec::new();
+          v.push(s);
+          println!("{} {}", s, v.len());
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 a 1이 출력된다"}
+      - {id: B, text: "E0382: push가 s의 소유권을 벡터로 가져갔다"}
+      - {id: C, text: "컴파일되지만 s가 빈 문자열로 출력된다"}
+      - {id: D, text: "E0507: 벡터에 이미 들어간 값은 다시 읽을 수 없다"}
+    answer: [B]
+    explanation: Vec::push는 값을 인자로 받아 벡터에 이동시킨다. 따라서 push 이후 s는 무효가 되어 사용하면 E0382다. 이동된 변수가 빈 문자열이 되는 일은 없다. s를 계속 쓰려면 push 전에 필요한 값을 쓰거나 복제가 정말 필요할 때 clone으로 복사본을 넣는다.
+version: 1.0.0
+status: published

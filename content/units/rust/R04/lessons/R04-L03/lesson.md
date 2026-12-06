@@ -110,13 +110,11 @@ println!("{}", pair.1); // 이동하지 않은 원소는 사용 가능
 ```mermaid
 flowchart LR
   subgraph BEFORE["이동 전"]
-    direction TB
     O1["original: String<br/>ptr / len = 9 / cap = 9<br/>(소유자)"]
     H1["힙: 소유권 (UTF-8 9바이트)"]
     O1 -- "ptr" --> H1
   end
   subgraph AFTER["이동 후"]
-    direction TB
     O2["original<br/>이동됨: 읽기 금지, 해제 안 함"]
     M2["moved: String<br/>ptr / len = 9 / cap = 9<br/>(새 소유자)"]
     H2["같은 힙 버퍼<br/>복사되지 않음"]

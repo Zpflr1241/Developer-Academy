@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+/* 색 토큰: 절제된 중립 색 + 강조색 하나. 상태 색은 항상 텍스트 라벨과 함께 쓴다. */
+:root {
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --surface-2: #f3f3f1;
+  --fg: #1c1d1f;
+  --muted: #5c5f66;
+  --subtle: #8a8d93;
+  --border: #e2e2df;
+  --border-strong: #c9c9c5;
+  --accent: #2f55c9;
+  --accent-fg: #ffffff;
+  --accent-soft: #e8edfb;
+  --success: #1f7a3d;
+  --success-soft: #e5f3ea;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --warning: #8a5a00;
+  --warning-soft: #fdf3dc;
+  --info: #2f55c9;
+  --info-soft: #e8edfb;
+  --code-bg: #f4f4f2;
+  --code-fg: #1c1d1f;
+  --mark: #fff1a8;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141517;
+    --surface: #1b1c1f;
+    --surface-2: #232428;
+    --fg: #e6e6e3;
+    --muted: #a3a5ab;
+    --subtle: #7b7e85;
+    --border: #2e3034;
+    --border-strong: #44474d;
+    --accent: #8ea7ff;
+    --accent-fg: #0e1220;
+    --accent-soft: #232b45;
+    --success: #6fcf8f;
+    --success-soft: #16301f;
+    --danger: #ff8a80;
+    --danger-soft: #3a1b19;
+    --warning: #f3c25c;
+    --warning-soft: #362a10;
+    --info: #8ea7ff;
+    --info-soft: #232b45;
+    --code-bg: #101113;
+    --code-fg: #e6e6e3;
+    --mark: #5a4a00;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-code-bg: var(--code-bg);
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "D2Coding", Consolas, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 키보드 포커스 표시 */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+/* ---------- 교재 본문 (가독성 우선) ---------- */
+.prose-da {
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--fg);
+  overflow-wrap: break-word;
+}
+.prose-da > :first-child {
+  margin-top: 0;
+}
+.prose-da h1,
+.prose-da h2,
+.prose-da h3,
+.prose-da h4 {
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 80px;
+}
+.prose-da h1 {
+  font-size: 1.6em;
+  margin: 1.6em 0 0.6em;
+}
+.prose-da h2 {
+  font-size: 1.35em;
+  margin: 2.2em 0 0.7em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+.prose-da h3 {
+  font-size: 1.12em;
+  margin: 1.8em 0 0.5em;
+}
+.prose-da h4 {
+  font-size: 1em;
+  margin: 1.4em 0 0.4em;
+}
+.prose-da p {
+  margin: 0.9em 0;
+}
+.prose-da ul,
+.prose-da ol {
+  margin: 0.8em 0;
+  padding-left: 1.5em;
+}
+.prose-da ul {
+  list-style: disc;
+}
+.prose-da ol {
+  list-style: decimal;
+}
+.prose-da li {
+  margin: 0.3em 0;
+}
+.prose-da li > p {
+  margin: 0.3em 0;
+}
+.prose-da a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.prose-da blockquote {
+  margin: 1em 0;
+  padding: 0.2em 1em;
+  border-left: 3px solid var(--border-strong);
+  color: var(--muted);
+}
+.prose-da hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+.prose-da table {
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.93em;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.prose-da th,
+.prose-da td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.75em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-da th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.prose-da :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-da pre {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  line-height: 1.6;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.9em 1.1em;
+  margin: 1em 0;
+  overflow-x: auto;
+  tab-size: 4;
+}
+.prose-da pre code {
+  font-family: inherit;
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.prose-da details {
+  margin: 0.8em 0 1.2em;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.5em 1em;
+  background: var(--surface);
+}
+.prose-da details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.prose-da details[open] > summary {
+  margin-bottom: 0.4em;
+}
+.prose-da img {
+  max-width: 100%;
+}
+.prose-da .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+/* 정보 밀도가 높은 화면(문제 명세, 힌트 등)에 쓰는 작은 본문 */
+.prose-da.prose-compact {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.prose-da.prose-compact h2 {
+  font-size: 1.15em;
+  margin: 1.4em 0 0.5em;
+}
+.prose-da.prose-compact h3 {
+  font-size: 1.05em;
+  margin: 1.2em 0 0.4em;
+}
+
+/* ---------- 코드 구문 강조 (highlight.js 클래스) ---------- */
+.hljs-comment,
+.hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link {
+  color: #a8327f;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-attribute,
+.hljs-meta .hljs-string {
+  color: #1d7a36;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #b35a00;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_ {
+  color: #2f55c9;
+}
+.hljs-type,
+.hljs-built_in,
+.hljs-params {
+  color: #7046c2;
+}
+.hljs-meta,
+.hljs-variable,
+.hljs-template-variable {
+  color: #8a5a00;
+}
+.hljs-deletion {
+  color: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  .hljs-comment,
+  .hljs-quote {
+    color: #8b949e;
+  }
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-section,
+  .hljs-link {
+    color: #ff8fc8;
+  }
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-addition,
+  .hljs-attribute,
+  .hljs-meta .hljs-string {
+    color: #8fd99e;
+  }
+  .hljs-number,
+  .hljs-symbol,
+  .hljs-bullet {
+    color: #ffb86b;
+  }
+  .hljs-title,
+  .hljs-title.function_,
+  .hljs-title.class_ {
+    color: #9db4ff;
+  }
+  .hljs-type,
+  .hljs-built_in,
+  .hljs-params {
+    color: #c9a8ff;
+  }
+  .hljs-meta,
+  .hljs-variable,
+  .hljs-template-variable {
+    color: #f3c25c;
+  }
+  .hljs-deletion {
+    color: #ff8a80;
+  }
+}
+
+/* 출력 영역(실행 결과, 컴파일러 메시지) */
+.output-block {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6em 0.8em;
+  max-height: 360px;
+  overflow: auto;
+}
+
+.mermaid-figure svg {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
