@@ -1,0 +1,7 @@
+id: R04-L06-X04
+title: "인덱스로 Vec의 String을 꺼낼 수 없다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0507", "cannot move out of index of `Vec<String>`"]

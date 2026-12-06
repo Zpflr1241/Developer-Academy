@@ -1,0 +1,9 @@
+id: R04-L05-X01
+title: "되돌려 주는 함수와 소비하는 함수"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    현재 줄 수: 3
+    3줄: 부팅 | 설정 읽기 | 서버 시작

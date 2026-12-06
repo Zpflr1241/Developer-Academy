@@ -1,0 +1,15 @@
+id: J04-L05-X02
+title: StringBuilder의 용량 증가와 편집 메서드
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    초기 용량: 16
+    길이 17에서 용량 34
+    길이 35에서 용량 70
+    길이 71에서 용량 142
+    hello world!
+    !dlrow olleh
+    hello|5
+    0|7

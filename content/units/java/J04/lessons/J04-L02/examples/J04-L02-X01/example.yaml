@@ -1,0 +1,13 @@
+id: J04-L02-X01
+title: 배열 대입은 참조를 복사한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    a = [9, 2, 3]
+    a == b : true
+    a == c : false
+    equals : true
+    a = [9, 2, 3]
+    b = [7, 7]

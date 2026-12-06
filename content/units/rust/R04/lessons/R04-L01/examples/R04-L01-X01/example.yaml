@@ -1,0 +1,20 @@
+id: R04-L01-X01
+title: "타입별 크기: 스택에 놓이는 부분만 센다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    i32                  4 바이트
+    f64                  8 바이트
+    char                 4 바이트
+    bool                 1 바이트
+    [i32; 4]            16 바이트
+    [u8; 1000]        1000 바이트
+    String              24 바이트
+    Vec<u8>             24 바이트
+    Vec<i64>            24 바이트
+    Box<i32>             8 바이트
+    Box<[u8; 1000]>      8 바이트
+    usize                8 바이트
+    short.len() = 2, long.len() = 3000

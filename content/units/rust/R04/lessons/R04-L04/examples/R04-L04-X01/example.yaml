@@ -1,0 +1,10 @@
+id: R04-L04-X01
+title: "Copy 타입의 대입과 인자 전달은 비트 복사다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    a = 21, b = 21, double(a) = 42, 그 뒤 a = 21
+    point = (3, 4.5, 'z', true), copied = (3, 4.5, 'z', true)
+    original = [1, 2, 3], changed = [100, 2, 3]

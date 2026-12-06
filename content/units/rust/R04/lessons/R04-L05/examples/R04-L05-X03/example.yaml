@@ -1,0 +1,12 @@
+id: R04-L05-X03
+title: "Vec<String> 소유권이 흐르는 변환 파이프라인"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    입력 줄 수: 5
+    출력 줄 수: 3
+    1. 첫째 줄
+    2. 둘째 줄
+    3. 셋째 줄

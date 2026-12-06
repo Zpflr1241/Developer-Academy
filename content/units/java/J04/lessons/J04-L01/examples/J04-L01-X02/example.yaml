@@ -1,0 +1,10 @@
+id: J04-L01-X02
+title: 향상된 for의 변수는 원소의 복사본이다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    [1, 2, 3]
+    [10, 20, 30]
+    max = 30

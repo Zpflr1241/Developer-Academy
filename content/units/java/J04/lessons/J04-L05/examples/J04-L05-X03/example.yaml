@@ -1,0 +1,17 @@
+id: J04-L05-X03
+title: split, join, format의 동작
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    4 [a, b, , c]
+    6 [a, b, , c, , ]
+    1
+    0
+    [a, b, c]
+    [a, b, c]
+    x-y-z
+    a/b//c
+    [   42][ab   ][00042][3.14]
+    rate=7%

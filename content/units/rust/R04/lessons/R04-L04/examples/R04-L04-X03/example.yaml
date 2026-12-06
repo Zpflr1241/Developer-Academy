@@ -1,0 +1,14 @@
+id: R04-L04-X03
+title: "clone은 코드를 실행하고 Move는 실행하지 않는다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    1) a.clone() 호출
+      clone 실행: a (4096바이트 복사)
+    2) let c = a; (Move: 아무 코드도 실행되지 않는다)
+    3) b = A, c = a
+    main 끝
+      drop: a
+      drop: A

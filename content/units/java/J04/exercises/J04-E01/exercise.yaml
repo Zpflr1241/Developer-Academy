@@ -1,0 +1,21 @@
+id: J04-E01
+title: 배열 참조와 별칭의 실행 결과 예측
+language: java
+unit: J04
+type: concept
+tags: [array, reference, alias, copy]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 배열 변수의 대입과 메서드 인자 전달에서 별칭이 생기는 과정을 추적해 출력 결과를 예측한다
+  - 원소 수정과 매개변수 재대입의 차이를 참조값의 복사로 설명한다
+  - Arrays.copyOf와 clone으로 만든 배열이 원본과 독립적임을 예측한다
+prerequisites: [J04-L01, J04-L02]
+related_lessons: [J04-L01, J04-L02]
+grading: {mode: quiz, pass_score: 100}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

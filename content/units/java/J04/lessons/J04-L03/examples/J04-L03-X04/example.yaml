@@ -1,0 +1,8 @@
+id: J04-L03-X04
+title: 생성되지 않은 행에 접근하면 NullPointerException이 발생한다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["rows = 3"]
+  error_contains: ["NullPointerException"]

@@ -1,0 +1,10 @@
+id: J04-L03-X03
+title: Arrays.fill로 행을 채우면 모든 행이 같은 배열을 공유한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    shared = [[0, 8], [0, 8], [0, 8]]
+    same row : true
+    separate = [[0, 8], [0, 0], [0, 0]]

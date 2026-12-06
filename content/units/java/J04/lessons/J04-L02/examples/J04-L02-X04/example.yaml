@@ -1,0 +1,8 @@
+id: J04-L02-X04
+title: null 참조로 배열 길이를 읽으면 NullPointerException이 발생한다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["준비"]
+  error_contains: ["NullPointerException"]

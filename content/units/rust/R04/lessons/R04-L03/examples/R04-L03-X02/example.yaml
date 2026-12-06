@@ -1,0 +1,14 @@
+id: R04-L03-X02
+title: "함수 인자와 반환으로 소유권과 해제 책임이 이동한다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    consume 안: a
+      drop: a
+    consume 호출 뒤
+    pass_through 안: b
+    pass_through 호출 뒤: b
+    main 끝
+      drop: b

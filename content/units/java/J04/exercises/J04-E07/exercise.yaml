@@ -1,0 +1,41 @@
+id: J04-E07
+title: 문자열 연결 코드 리팩터링
+language: java
+unit: J04
+type: review
+tags: [string-builder, refactoring, performance, naming, duplication]
+level: 2
+estimated_minutes: 35
+objectives:
+  - 반복문 안의 String 연결이 O(n²) 비용을 만드는 이유를 설명하고 StringBuilder로 바꾼다
+  - 공개된 동작(출력 형식, 빈 배열, 줄바꿈)을 테스트로 확인하며 내부 구현만 개선한다
+  - 중복된 코드와 의미 없는 변수명을 정리해 읽기 쉬운 코드로 만든다
+prerequisites: [J03, J04-L01, J04-L05]
+related_lessons: [J04-L05]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: uses-builder-or-join, type: require_regex, pattern: 'StringBuilder|String\.join',
+       description: "StringBuilder 또는 String.join을 사용한다"}
+    - {id: no-literal-append-concat, type: max_count, pattern: '\+=\s*"', max: 0,
+       description: "문자열 리터럴을 += 로 이어 붙이는 코드가 없다"}
+  rubric:
+    - {id: naming, description: "매개변수와 지역 변수의 이름이 역할을 드러낸다 (s, t, n, x 같은 이름이 남아 있지 않다)"}
+    - {id: duplication, description: "intsToText와 wordsToText에 같은 구조가 두 번 복사되어 있지 않거나, 공통 부분이 이름 있는 메서드로 분리되어 있다"}
+    - {id: method-length, description: "각 메서드가 한 가지 일만 하며 한 화면에 들어오는 길이다"}
+    - {id: behavior-preserved, description: "공개된 메서드 시그니처와 출력 형식을 바꾸지 않았고, 바꾼 부분마다 테스트를 다시 실행해 확인했다"}
+environment:
+  runtime: java17
+files:
+  editable: [ReportFormatter.java]
+starter:
+  state: passing
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "모든 원소 뒤에 구분자를 붙여 끝에 \", \"가 남는다"}
+  - {id: M2, path: mutants/M2, description: "빈 배열이면 \"[]\" 대신 빈 문자열을 반환한다"}
+  - {id: M3, path: mutants/M3, description: "보고서의 합계를 int로 계산해 int 범위를 넘으면 오버플로가 난다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,12 @@
+id: R04-L06-X02
+title: "Vec에서 원소를 꺼내는 다섯 가지 방법"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    remove(1)      -> bob    남은 것 ["ann", "cid", "dot", "eve"]
+    swap_remove(0) -> ann    남은 것 ["eve", "cid", "dot"]
+    pop()          -> Some("dot") 남은 것 ["eve", "cid"]
+    clone of [1]   -> cid    남은 것 ["eve", "cid"]
+    take([0])      -> eve    남은 것 ["", "cid"]

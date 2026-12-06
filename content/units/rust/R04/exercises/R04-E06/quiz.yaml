@@ -1,0 +1,112 @@
+questions:
+  - id: Q1
+    type: multi
+    concept: Copy 타입 판별
+    prompt: |
+      다음 중 `Copy` 트레이트를 구현한 타입을 모두 고르시오.
+    options:
+      - {id: A, text: "i32"}
+      - {id: B, text: "String"}
+      - {id: C, text: "(i32, bool)"}
+      - {id: D, text: "[char; 2]"}
+      - {id: E, text: "Vec<u8>"}
+      - {id: F, text: "Box<i32>"}
+    answer: [A, C, D]
+    explanation: i32는 Copy다. 튜플과 배열은 모든 원소 타입이 Copy이면 Copy이므로 (i32, bool)과 [char; 2]도 Copy다. String, Vec<u8>, Box<i32>는 힙 버퍼를 소유하므로 단순 비트 복사를 허용하면 같은 버퍼를 두 번 해제하게 되어 Copy가 아니다.
+  - id: Q2
+    type: text
+    concept: 스코프 종료 시 drop 순서
+    prompt: |
+      다음 프로그램이 출력하는 `drop` 번호를 **출력되는 순서대로** 공백으로 구분해 쓰시오(예: `1 2 3`). `end` 줄은 제외한다.
+
+      ```rust
+      fn main() {
+          let _a = Noisy(1);
+          let _b = Noisy(2);
+          let _c = Noisy(3);
+          println!("end");
+      }
+      ```
+    answer: ["3 2 1"]
+    explanation: main이 끝나면 지역 변수는 선언의 역순으로 drop된다. 마지막에 만든 _c(3)가 가장 먼저, 처음 만든 _a(1)가 가장 나중에 해제된다. 실제 출력은 end, drop 3, drop 2, drop 1이다.
+  - id: Q3
+    type: single
+    concept: 함수로 이동한 값의 drop 시점
+    prompt: |
+      다음 프로그램의 실제 출력 순서는 어느 것인가?
+
+      ```rust
+      fn take(n: Noisy) {
+          println!("take {}", n.0);
+      }
+
+      fn main() {
+          let a = Noisy(1);
+          let b = Noisy(2);
+          take(a);
+          println!("main end");
+      }
+      ```
+    options:
+      - {id: A, text: "take 1, main end, drop 2, drop 1"}
+      - {id: B, text: "take 1, drop 1, main end, drop 2"}
+      - {id: C, text: "take 1, main end, drop 1, drop 2"}
+      - {id: D, text: "take 1, drop 1, main end, drop 2, drop 1"}
+    answer: [B]
+    explanation: take(a)로 a의 소유권이 매개변수 n으로 넘어간다. n은 함수가 끝날 때 스코프를 벗어나므로 take의 마지막에 drop 1이 출력된다. main에는 a가 더 이상 소유한 값이 없고 b만 남아 main이 끝날 때 drop 2가 출력된다. 한 값이 두 번 drop되지 않는다.
+  - id: Q4
+    type: single
+    concept: 명시적 drop 호출
+    prompt: |
+      다음 프로그램의 실제 출력 순서는 어느 것인가?
+
+      ```rust
+      fn main() {
+          let a = Noisy(1);
+          let b = Noisy(2);
+          drop(a);
+          println!("after drop");
+      }
+      ```
+    options:
+      - {id: A, text: "after drop, drop 2, drop 1"}
+      - {id: B, text: "drop 1, after drop, drop 2"}
+      - {id: C, text: "drop 1, drop 2, after drop"}
+      - {id: D, text: "after drop, drop 1, drop 2"}
+    answer: [B]
+    explanation: 표준 라이브러리의 drop 함수는 값의 소유권을 받아 즉시 스코프를 벗어나게 하므로 drop 1이 그 자리에서 출력된다. 이어서 after drop이 출력되고 main이 끝날 때 남은 b가 해제되어 drop 2가 출력된다. a는 이미 이동되었으므로 main 끝에서 다시 drop되지 않는다.
+  - id: Q5
+    type: single
+    concept: 블록 스코프
+    prompt: |
+      다음 프로그램의 실제 출력 순서는 어느 것인가?
+
+      ```rust
+      fn main() {
+          let _a = Noisy(1);
+          {
+              let _b = Noisy(2);
+              println!("inner");
+          }
+          println!("outer");
+      }
+      ```
+    options:
+      - {id: A, text: "inner, outer, drop 2, drop 1"}
+      - {id: B, text: "inner, drop 2, outer, drop 1"}
+      - {id: C, text: "inner, drop 1, outer, drop 2"}
+      - {id: D, text: "drop 2, inner, outer, drop 1"}
+    answer: [B]
+    explanation: 중괄호 블록도 스코프이므로 _b는 블록의 닫는 중괄호에서 drop된다. 그래서 inner 다음에 drop 2가 출력되고 그 뒤에 outer가 출력된다. _a는 main이 끝날 때 drop된다.
+  - id: Q6
+    type: single
+    concept: Copy와 Drop의 관계
+    prompt: |
+      위의 `Noisy`에 `#[derive(Clone, Copy)]`를 붙이면(`Drop` 구현은 그대로 둔다) 어떻게 되는가?
+    options:
+      - {id: A, text: "컴파일되고 대입할 때마다 복사본이 만들어진다"}
+      - {id: B, text: "컴파일 오류가 난다. Drop을 구현한 타입은 Copy가 될 수 없다"}
+      - {id: C, text: "컴파일되지만 drop이 호출되지 않는다"}
+      - {id: D, text: "컴파일되지만 실행 중 패닉이 발생한다"}
+    answer: [B]
+    explanation: Copy 타입은 비트 단위로 복사되고 어디서든 암묵적으로 복제된다. 그런 값에 drop 코드가 있으면 복사본마다 해제 로직이 따로 실행될 수 있어 위험하다. 그래서 컴파일러가 소멸자가 있는 타입의 Copy 구현을 막는다(오류 E0184).

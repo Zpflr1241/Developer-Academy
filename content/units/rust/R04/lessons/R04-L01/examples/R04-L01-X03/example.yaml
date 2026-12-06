@@ -1,0 +1,12 @@
+id: R04-L01-X03
+title: "Box로 큰 배열을 힙에 두기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    [u8; 4096] 변수     : 4096 바이트
+    Box<[u8; 4096]> 변수: 8 바이트
+    on_stack[100] = 7, on_heap[100] = 9
+    on_heap.len() = 4096
+    boxed = 2026

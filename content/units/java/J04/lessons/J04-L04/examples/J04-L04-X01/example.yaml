@@ -1,0 +1,13 @@
+id: J04-L04-X01
+title: String 메서드는 원본을 바꾸지 않고 새 객체를 돌려준다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    버린 뒤: java
+    upper: JAVA
+    원본: java
+    s: java17
+    alias: java
+    replace: jovo / java

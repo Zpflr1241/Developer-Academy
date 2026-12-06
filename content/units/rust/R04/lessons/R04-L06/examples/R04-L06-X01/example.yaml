@@ -1,0 +1,11 @@
+id: R04-L06-X01
+title: "for 반복으로 Vec을 소비하며 원소를 나누어 담기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    short[0] = ann
+    short[1] = bob
+    short = ["ann", "bob"]
+    long = ["christina", "dominic"]

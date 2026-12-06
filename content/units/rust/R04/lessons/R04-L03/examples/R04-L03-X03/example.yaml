@@ -1,0 +1,10 @@
+id: R04-L03-X03
+title: "튜플 원소와 구조체 필드의 부분 이동"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    꺼낸 값: left, 남은 원소: right
+    owner = kim, balance = 1500
+    남은 필드: memo = 생활비, balance = 1500

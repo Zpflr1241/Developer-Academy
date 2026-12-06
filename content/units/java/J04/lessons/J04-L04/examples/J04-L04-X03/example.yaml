@@ -1,0 +1,16 @@
+id: J04-L04-X03
+title: equals, compareTo, equalsIgnoreCase의 결과
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    -1
+    -2
+    -2
+    0
+    -7
+    false
+    true
+    0
+    false

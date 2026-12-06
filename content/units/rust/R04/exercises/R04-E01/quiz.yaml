@@ -1,0 +1,74 @@
+questions:
+  - id: Q1
+    type: multi
+    concept: 스택과 힙
+    prompt: |
+      다음 타입의 값을 지역 변수에 담았을 때, **값의 데이터 전부가 스택에 놓이고 힙 할당이 필요 없는** 타입을 모두 고르시오.
+    options:
+      - {id: A, text: "i32"}
+      - {id: B, text: "(i32, f64)"}
+      - {id: C, text: "[u8; 4]"}
+      - {id: D, text: "String"}
+      - {id: E, text: "Vec<i32>"}
+      - {id: F, text: "Box<i32>"}
+    answer: [A, B, C]
+    explanation: i32, (i32, f64), [u8; 4]는 컴파일 시점에 크기가 정해지고 내용이 모두 값 안에 들어 있어 스택에 놓인다. String, Vec<i32>, Box<i32>는 스택에 포인터를 두고 실제 데이터는 힙에 둔다. Box<i32>의 경우 스택에는 8바이트 포인터만 있고 i32 값 자체는 힙에 있다.
+  - id: Q2
+    type: single
+    concept: String 구조
+    prompt: |
+      `let s = String::from("hello");` 실행 직후, 변수 `s` 자신이 스택에서 차지하는 부분에는 **무엇이** 들어 있는가?
+    options:
+      - {id: A, text: "문자 h, e, l, l, o 다섯 바이트"}
+      - {id: B, text: "힙 버퍼를 가리키는 포인터, 길이, 용량 세 필드"}
+      - {id: C, text: "길이 5 하나뿐이다"}
+      - {id: D, text: "아무것도 없다. 모든 내용이 힙에 있다"}
+    answer: [B]
+    explanation: String은 (포인터, 길이, 용량) 세 필드로 이루어진 고정 크기 값이고 이것이 스택의 변수 s에 놓인다. 실제 문자 바이트 h, e, l, l, o는 포인터가 가리키는 힙 버퍼에 있다. 그래서 String의 크기는 문자열 길이와 무관하게 일정하다.
+  - id: Q3
+    type: text
+    concept: size_of
+    prompt: |
+      64비트 환경에서 다음 프로그램의 출력은 무엇인가? 숫자만 쓰시오.
+
+      ```rust
+      use std::mem::size_of;
+
+      fn main() {
+          println!(
+              "{}",
+              size_of::<[u8; 4]>() + size_of::<String>() + size_of::<Box<i32>>()
+          );
+      }
+      ```
+    answer: ["36"]
+    explanation: "[u8; 4]는 1바이트 4개라 4바이트다. String은 포인터, 길이, 용량이 각각 8바이트이므로 24바이트다. Box<i32>는 포인터 하나라 8바이트이고 가리키는 i32의 크기(4바이트)는 포함하지 않는다. 합은 4 + 24 + 8 = 36이다. String의 내부 필드 구성은 언어 명세가 아니라 현재 표준 라이브러리 구현의 사실이지만 64비트 환경에서 24바이트로 안정적이다."
+  - id: Q4
+    type: text
+    concept: len과 capacity
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오(소문자 `true` 또는 `false` 포함, 공백은 한 칸).
+
+      ```rust
+      fn main() {
+          let mut v: Vec<i32> = Vec::with_capacity(10);
+          v.push(1);
+          v.push(2);
+          v.push(3);
+          println!("{} {}", v.len(), v.capacity() >= 10);
+      }
+      ```
+    answer: ["3 true"]
+    explanation: with_capacity(10)은 원소 10개를 담을 수 있는 힙 버퍼를 미리 할당하고 길이는 0으로 시작한다. 이후 push 세 번으로 len은 3이 되지만 버퍼 크기인 capacity는 여전히 10 이상이다. capacity는 "다시 할당하지 않고 담을 수 있는 원소 수"이고 len은 "지금 들어 있는 원소 수"다. 표준 라이브러리는 capacity가 요청값 이상임을 보장하므로 >= 10은 항상 true다.
+  - id: Q5
+    type: single
+    concept: Vec의 증가
+    prompt: |
+      `Vec<i32>`의 len과 capacity가 같은 상태에서 `push`를 한 번 더 호출하면 일반적으로 어떤 일이 일어나는가?
+    options:
+      - {id: A, text: "기존 힙 버퍼 뒤에 칸이 자동으로 늘어나므로 포인터는 그대로이고 capacity만 바뀐다"}
+      - {id: B, text: "더 큰 새 힙 버퍼를 할당해 원소를 옮기고, 스택의 포인터와 capacity가 새 값으로 바뀐다"}
+      - {id: C, text: "컴파일러가 push를 거부한다"}
+      - {id: D, text: "마지막 원소를 지우고 새 원소를 넣는다"}
+    answer: [B]
+    explanation: 힙 버퍼는 연속된 고정 크기 영역이라 제자리에서 늘릴 수 없는 경우가 많다. 그래서 더 큰 버퍼를 새로 할당하고 기존 원소를 옮긴 뒤 이전 버퍼를 해제한다. 이때 Vec의 스택 부분인 (포인터, 길이, 용량)이 새 값으로 갱신된다. 이것이 capacity를 미리 잡아 두면 재할당을 줄일 수 있는 이유다.

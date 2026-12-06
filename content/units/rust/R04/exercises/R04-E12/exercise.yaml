@@ -1,0 +1,43 @@
+id: R04-E12
+title: 불필요한 clone 제거 리팩터링
+language: rust
+unit: R04
+type: review
+tags: [clone 비용, 소유권 설계, 리팩터링, 순서 바꾸기]
+level: 4
+estimated_minutes: 50
+objectives:
+  - clone이 컴파일 오류를 덮기 위해 들어갔는지 소유권 흐름을 따라가며 판단한다
+  - 소비 뒤에 쓰는 값은 소비 전에 계산하도록 호출 순서를 바꿔 clone을 제거한다
+  - 동작을 바꾸지 않고 소유권 흐름만 재구성하는 리팩터링의 위험을 안다
+prerequisites: [R04-L03, R04-L04, R04-L05]
+related_lessons: [R04-L04, R04-L05]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: clone-budget, type: max_count, pattern: "\\.clone\\(\\)", max: 0,
+       description: "clone 호출은 사용하지 않는다 (0회)"}
+    - {id: no-copy-workarounds, type: forbid_regex,
+       pattern: "\\.cloned\\(\\)|\\.to_owned\\(\\)|\\.to_vec\\(\\)|\\.to_string\\(\\)|String::from\\(.*\\.as_str\\(\\)\\)",
+       description: "to_owned, to_vec, to_string, cloned 등으로 복제를 우회하지 않는다"}
+  rubric:
+    - {id: why-unneeded, description: "각 clone이 왜 불필요했는지(이미 소유한 값인가, 이후에 쓰이지 않는가) 소유권 흐름으로 설명할 수 있다"}
+    - {id: reorder-before-move, description: "소비된 뒤에 필요한 값(오류 줄 개수)을 소비 전에 구하도록 호출 순서를 바꾸었다"}
+    - {id: format-borrows, description: "format!이 인자를 이동하지 않고 읽기만 한다는 점을 이용해 prefix와 line의 복제를 없앴다"}
+    - {id: behavior-preserved, description: "함수 시그니처와 동작(순서, 분류 기준, 개수)을 바꾸지 않았다"}
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: passing
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "merge_sections가 두 벡터의 순서를 바꿔 나머지 줄이 오류 줄보다 먼저 나온다"}
+  - {id: M2, path: mutants/M2, description: "build_report가 오류 줄 개수 대신 나머지 줄의 개수를 돌려준다"}
+  - {id: M3, path: mutants/M3, description: "split_errors가 새 문자열을 만들어 내용을 베껴 복제를 우회한다"}
+  - {id: M4, path: mutants/M4, description: "split_errors가 줄의 맨 앞이 아니라 어디서든 ERROR가 포함되면 오류 줄로 분류한다"}
+version: 1.0.0
+status: published

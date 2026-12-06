@@ -1,0 +1,14 @@
+id: J04-L03-X02
+title: "Arrays 유틸리티: sort, fill, deepToString, deepEquals"
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    [1, 3, 5, 9]
+    [7, 7, 7, 7]
+    toString     : true
+    deepToString : [[1, 2], [3]]
+    equals       : false
+    deepEquals   : true
+    index of 9   : 3

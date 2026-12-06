@@ -1,0 +1,25 @@
+id: R04-E01
+title: 스택과 힙에 놓이는 값 구분하기
+language: rust
+unit: R04
+type: concept
+tags: [stack, heap, string, vec, size_of]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 주어진 값이 스택과 힙 중 어디에 놓이는지 판별한다
+  - String과 Vec의 (포인터, 길이, 용량) 구조를 설명하고 len과 capacity의 차이를 구분한다
+prerequisites: [R03, R04-L01]
+related_lessons: [R04-L01]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published

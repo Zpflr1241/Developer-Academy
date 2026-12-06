@@ -1,0 +1,10 @@
+id: J04-L06-X02
+title: 결함 구현이 드러나는 경계 입력
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    결함 A 검출 경계: 모두 음수
+    결함 B 검출 경계: 정렬됨
+    결함 C 검출 경계: 역정렬, 모두 음수, 정렬 안 됨

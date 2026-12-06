@@ -1,0 +1,13 @@
+id: J04-L05-X01
+title: +=와 StringBuilder의 복사량 비교
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    += 길이: 2000
+    += 새 객체 수: 2000
+    += 복사된 문자 수: 2001000
+    sb 길이: 2000
+    결과 동일: true
+    n(n+1)/2 = 2001000

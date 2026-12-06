@@ -1,0 +1,16 @@
+id: J04-L04-X04
+title: length는 문자 수가 아니라 UTF-16 코드 유닛 수다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    length        : 2
+    codePointCount: 1
+    charAt(0)     : 55357
+    high surrogate: true
+    codePointAt(0): 128512
+    reverse 길이  : 2
+    hangul length : 2
+    'A' + 1       : 66
+    (char)('A'+1) : B

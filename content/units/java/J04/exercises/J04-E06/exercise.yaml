@@ -1,0 +1,34 @@
+id: J04-E06
+title: 누적 합으로 구간 합 질의 처리
+language: java
+unit: J04
+type: algorithm
+tags: [prefix-sum, array, long-overflow, time-complexity, fast-io]
+level: 3
+estimated_minutes: 45
+objectives:
+  - 누적 합 배열을 만들어 구간 합 질의 하나를 O(1)에 답하도록 설계한다
+  - 1부터 시작하는 닫힌 구간과 0부터 시작하는 배열 인덱스의 대응에서 off-by-one을 피한다
+  - 합이 int 범위를 넘는 입력에서 long을 선택해 오버플로를 막는다
+  - 질의마다 반복 합산하는 풀이와 누적 합 풀이의 시간 복잡도를 비교해 설명한다
+prerequisites: [J03, J04-L01, J04-L03, J04-L05]
+related_lessons: [J04-L01, J04-L03, J04-L05]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+  limits:
+    run_timeout_s: 3
+files:
+  editable: [Main.java]
+starter:
+  state: none
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "누적 합을 int 배열로 계산해 합이 int 범위를 넘으면 오버플로가 난다"}
+  - {id: M2, path: mutants/M2, description: "구간 합을 prefix[r] - prefix[l]로 계산해 왼쪽 끝 원소가 빠진다"}
+  - {id: M3, path: mutants/M3, description: "질의마다 l부터 r까지 반복 합산해 대규모 입력에서 제한 시간을 넘긴다"}
+version: 1.0.0
+status: published

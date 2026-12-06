@@ -1,0 +1,16 @@
+id: J04-L06-X01
+title: 경계 입력 표로 maxOf를 검증한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    PASS 길이 1 expected=5 actual=5
+    PASS 모두 같은 값 expected=3 actual=3
+    PASS 정렬됨 expected=3 actual=3
+    PASS 역정렬 expected=3 actual=3
+    PASS 모두 음수 expected=-2 actual=-2
+    PASS 최댓값이 중복 expected=9 actual=9
+    PASS int 극값 expected=2147483647 actual=2147483647
+    PASS 빈 배열 IllegalArgumentException
+    PASS null IllegalArgumentException

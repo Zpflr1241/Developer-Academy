@@ -1,0 +1,32 @@
+id: J04-E05
+title: 런 길이 압축기 구현
+language: java
+unit: J04
+type: implementation
+tags: [string-builder, charAt, stdio, run-length-encoding]
+level: 2
+estimated_minutes: 35
+objectives:
+  - 문자열을 charAt으로 한 글자씩 훑으며 연속된 같은 문자의 길이를 센다
+  - 마지막 런과 길이 1인 런, 두 자리 이상의 개수 같은 경계 입력을 올바르게 처리한다
+  - 결과를 StringBuilder에 모아 한 번에 출력하고 반복 연결의 비용을 피한다
+prerequisites: [J03, J04-L04, J04-L05]
+related_lessons: [J04-L04, J04-L05]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+files:
+  editable: [Main.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "반복문이 끝난 뒤 마지막 런을 결과에 추가하지 않는다"}
+  - {id: M2, path: mutants/M2, description: "길이가 1인 런은 개수를 생략하고 문자만 출력한다"}
+  - {id: M3, path: mutants/M3, description: "대소문자를 구분하지 않고 같은 글자로 묶는다"}
+  - {id: M4, path: mutants/M4, description: "개수를 한 글자로만 출력해 10 이상의 개수가 깨진다"}
+version: 1.0.0
+status: published

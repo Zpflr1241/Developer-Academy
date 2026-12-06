@@ -1,0 +1,36 @@
+id: R04-E10
+title: 복제 없이 문자열 벡터 재배치하기
+language: rust
+unit: R04
+type: implementation
+tags: [원소 이동, into_iter, 복제 회피, Vec<String>]
+level: 3
+estimated_minutes: 45
+objectives:
+  - clone 없이 for 반복과 remove로 Vec<String>의 원소 소유권을 새 벡터로 옮긴다
+  - 벡터를 두 개로 나누는 함수와 두 벡터를 합치는 함수의 소유권 흐름을 설계한다
+  - 중첩 벡터에서 안쪽 원소를 하나씩 꺼내 평탄화한다
+prerequisites: [R04-L04, R04-L06]
+related_lessons: [R04-L04, R04-L06]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-copy-calls, type: forbid_regex,
+       pattern: "\\.clone|\\.to_owned\\(|\\.to_string\\(|\\.to_vec\\(|String::from|format!|\\.into\\(\\)",
+       description: "clone, to_owned, to_string, to_vec, String::from, format!, into()로 문자열을 복제하지 않는다"}
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "split_by_len이 길이가 limit과 같은 단어를 긴 쪽에 넣는다 (< 비교)"}
+  - {id: M2, path: mutants/M2, description: "interleave에서 앞 벡터가 먼저 끝나면 뒤 벡터의 남은 원소를 버린다"}
+  - {id: M3, path: mutants/M3, description: "split_by_len이 문자열을 새로 만들어 복사한다 (금지된 호출 없이 push_str로 우회)"}
+  - {id: M4, path: mutants/M4, description: "flatten_groups가 각 그룹 안의 순서를 뒤집는다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,20 @@
+id: R04-L02-X02
+title: "선언 역순 해제, 재대입, 섀도잉의 해제 시점"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    선언 순서: a b c
+    slot = x, 이제 y를 대입한다
+      drop: x
+    대입 직후 slot = y
+    첫 shadow = s
+    둘째 shadow = t
+    main 끝
+      drop: t
+      drop: s
+      drop: y
+      drop: c
+      drop: b
+      drop: a

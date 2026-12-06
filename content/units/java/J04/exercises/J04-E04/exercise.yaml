@@ -1,0 +1,21 @@
+id: J04-E04
+title: String 동등성과 불변성 판별
+language: java
+unit: J04
+type: concept
+tags: [string, immutability, string-pool, equals]
+level: 2
+estimated_minutes: 15
+objectives:
+  - 문자열 풀과 불변성을 근거로 ==와 equals의 결과를 예측한다
+  - 문자열 메서드를 호출한 뒤 원본 String이 변하지 않음을 설명한다
+  - 컴파일 타임 상수 연결과 런타임 연결의 차이를 구분한다
+prerequisites: [J04-L02, J04-L04]
+related_lessons: [J04-L04]
+grading: {mode: quiz, pass_score: 100}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

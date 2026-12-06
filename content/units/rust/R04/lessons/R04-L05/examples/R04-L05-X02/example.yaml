@@ -1,0 +1,10 @@
+id: R04-L05-X02
+title: "튜플로 소유권과 계산 결과를 함께 돌려주기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    가장 긴 단어의 길이: 6
+    'a'를 포함한 단어 수: 2
+    벡터는 여전히 main의 것이다: ["apple", "kiwi", "banana", "fig"]

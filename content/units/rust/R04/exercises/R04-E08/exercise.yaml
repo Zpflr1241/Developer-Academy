@@ -1,0 +1,32 @@
+id: R04-E08
+title: 소유권이 흐르는 텍스트 변환 파이프라인
+language: rust
+unit: R04
+type: implementation
+tags: [소유권 흐름, 파이프라인, Vec<String>, 표준 입출력]
+level: 2
+estimated_minutes: 40
+objectives:
+  - 줄 목록의 소유권을 받아 새 목록을 돌려주는 단계 함수를 구현한다
+  - 한 단계의 반환값을 다음 단계의 인자로 넘겨 소유권이 흐르는 파이프라인을 구성한다
+  - 단계 순서가 결과에 미치는 영향을 이해한다
+prerequisites: [R04-L03, R04-L05]
+related_lessons: [R04-L05]
+grading:
+  mode: stdio
+  compare: lines
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/main.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "번호 붙이기를 가장 먼저 실행해 빈 줄에도 번호가 붙고 번호가 밀린다"}
+  - {id: M2, path: mutants/M2, description: "공백만 있는 줄을 지우기 전에 비어 있는지 검사해 공백 줄이 남는다"}
+  - {id: M3, path: mutants/M3, description: "줄 번호를 0부터 붙인다"}
+version: 1.0.0
+status: published

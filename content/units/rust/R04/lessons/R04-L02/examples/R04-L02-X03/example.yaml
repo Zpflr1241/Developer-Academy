@@ -1,0 +1,16 @@
+id: R04-L02-X03
+title: "drop 함수, 튜플 원소 순서, let _의 즉시 해제"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |2
+      drop: 1
+    first를 직접 해제한 뒤, second = 2
+      drop: u
+    let _ 다음 줄
+    main 끝
+      drop: k
+      drop: p
+      drop: q
+      drop: 2

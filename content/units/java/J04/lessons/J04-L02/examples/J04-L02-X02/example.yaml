@@ -1,0 +1,10 @@
+id: J04-L02-X02
+title: 메서드 인자 전달은 참조 값의 복사다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    setFirst : [100, 2, 3]
+    replace  : [100, 2, 3]
+    bump     : 5

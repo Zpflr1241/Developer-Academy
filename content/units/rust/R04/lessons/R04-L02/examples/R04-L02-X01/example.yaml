@@ -1,0 +1,16 @@
+id: R04-L02-X01
+title: "블록과 함수의 스코프가 끝날 때 drop이 호출된다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    main 시작
+    내부 블록 끝 직전: i
+      drop: i
+    내부 블록 다음 줄
+    work 실행 중: w
+      drop: w
+    work 호출 다음 줄
+    main 끝 직전: o
+      drop: o

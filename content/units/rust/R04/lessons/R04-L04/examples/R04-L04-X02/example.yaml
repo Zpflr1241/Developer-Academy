@@ -1,0 +1,10 @@
+id: R04-L04-X02
+title: "derive(Clone, Copy)와 derive(Clone)의 차이"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    p = (1, 2), q = (10, 2)
+    a = 원본, b = 원본 수정
+    서로 다른 힙 버퍼인가: true

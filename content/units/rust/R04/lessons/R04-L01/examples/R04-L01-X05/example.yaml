@@ -1,0 +1,7 @@
+id: R04-L01-X05
+title: "자기 자신을 직접 담는 구조체는 크기가 무한하다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0072", "recursive type `Node` has infinite size"]

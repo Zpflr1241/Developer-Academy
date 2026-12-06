@@ -1,0 +1,12 @@
+id: J04-L02-X03
+title: copyOf와 clone, 얕은 복사와 깊은 복사
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    copyOf = [1, 2, 3, 0, 0]
+    clone  = [1, 2, 3]
+    board[0][0] = 77
+    board[1][1] = 4
+    deep[1][1]  = -4

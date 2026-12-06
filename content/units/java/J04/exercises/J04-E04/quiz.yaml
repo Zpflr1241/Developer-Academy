@@ -1,0 +1,76 @@
+questions:
+  - id: Q1
+    type: text
+    concept: 문자열 풀과 ==
+    level: 2
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오.
+
+      ```java
+      String a = "java";
+      String b = "java";
+      String c = new String("java");
+      System.out.println((a == b) + " " + (a == c) + " " + a.equals(c));
+      ```
+    answer: ["true false true"]
+    explanation: 같은 내용의 문자열 리터럴은 문자열 풀의 한 객체를 공유하므로 a == b는 true다. new String("java")는 풀의 객체와 별개의 새 객체를 힙에 만들므로 a == c는 false다. equals는 내용을 비교하므로 true다.
+  - id: Q2
+    type: text
+    concept: 런타임 연결과 intern
+    level: 2
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오.
+
+      ```java
+      String h = "ja";
+      String y = h + "va";
+      String z = "java";
+      System.out.println((y == z) + " " + y.equals(z) + " " + (y.intern() == z));
+      ```
+    answer: ["false true true"]
+    explanation: h는 상수 변수가 아니므로 h + "va"는 실행 중에 새 String 객체를 만든다. 그래서 y == z는 false이고 내용은 같으므로 equals는 true다. intern()은 풀에 같은 내용의 문자열이 있으면 그 풀의 객체를 돌려주므로 y.intern()은 리터럴 z와 같은 객체이고 true다.
+  - id: Q3
+    type: text
+    concept: String 불변성
+    level: 2
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오.
+
+      ```java
+      String s = "Java";
+      s.toUpperCase();
+      s.concat("!");
+      s.replace('a', 'o');
+      String t = s.replace('a', 'o');
+      System.out.println(s + " " + t);
+      ```
+    answer: ["Java Jovo"]
+    explanation: String 객체는 만들어진 뒤 바뀌지 않는다. toUpperCase, concat, replace는 모두 새 문자열을 반환할 뿐 s를 바꾸지 않고, 앞의 세 호출은 반환값을 버렸으므로 효과가 없다. s는 계속 Java이고 t만 replace 결과인 Jovo다.
+  - id: Q4
+    type: text
+    concept: 컴파일 타임 상수 연결
+    level: 3
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오.
+
+      ```java
+      final String p = "ja";
+      String q = "ja";
+      String r = p + "va";
+      String u = q + "va";
+      System.out.println((r == "java") + " " + (u == "java"));
+      ```
+    answer: ["true false"]
+    explanation: final이고 리터럴로 초기화된 p는 상수 변수이므로 p + "va"는 컴파일 시점에 "java"로 계산되어 풀의 리터럴과 같은 객체가 된다. q는 final이 아니라 q + "va"가 실행 중에 새 객체를 만든다. 결과는 true false다.
+  - id: Q5
+    type: single
+    concept: 문자열 비교 원칙
+    level: 2
+    prompt: 사용자가 입력한 문자열 input이 "yes"와 같은 내용인지 판별하려 한다. 가장 알맞은 설명은 무엇인가?
+    options:
+      - {id: A, text: "input == \"yes\" 가 가장 빠르고 항상 올바른 결과를 준다"}
+      - {id: B, text: "input.equals(\"yes\") 로 비교한다. ==는 같은 객체인지를 비교하므로 내용이 같아도 false일 수 있다"}
+      - {id: C, text: "input.toUpperCase() 를 한 번 호출하면 input 자체가 대문자로 바뀌므로 그 뒤에 ==로 비교한다"}
+      - {id: D, text: "String은 불변이므로 어떤 방법으로 만든 문자열이든 ==가 항상 true다"}
+    answer: [B]
+    explanation: 내용 비교는 equals를 쓴다. ==는 두 참조가 같은 객체인지를 비교하므로 new나 런타임 연결로 만든 문자열은 내용이 같아도 false가 될 수 있다. toUpperCase는 원본을 바꾸지 않고, 불변성이 같은 객체를 보장하지도 않는다.

@@ -1,0 +1,93 @@
+questions:
+  - id: Q1
+    type: single
+    concept: 대입에 의한 Move
+    prompt: |
+      다음 프로그램을 컴파일하고 실행하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let a = String::from("rust");
+          let b = a;
+          println!("{}", a);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 rust를 출력한다"}
+      - {id: B, text: "컴파일 오류: 이동된(moved) 값 a를 사용했다"}
+      - {id: C, text: "컴파일되지만 실행 중 패닉이 발생한다"}
+      - {id: D, text: "컴파일되고 빈 줄을 출력한다"}
+    answer: [B]
+    explanation: String은 Copy가 아니므로 `let b = a;`에서 소유권이 b로 이동하고 a는 무효가 된다. 이후 println!에서 a를 쓰면 컴파일 단계에서 막힌다. 런타임까지 가지 않고 컴파일러가 거부하는 것이 핵심이다. 올바른 쪽은 b를 출력하는 것이다.
+  - id: Q2
+    type: text
+    concept: Copy 타입의 대입
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오.
+
+      ```rust
+      fn main() {
+          let mut x = 5;
+          let y = x;
+          x += 1;
+          println!("{} {}", x, y);
+      }
+      ```
+    answer: ["6 5"]
+    explanation: i32는 Copy 타입이라 `let y = x;`가 값을 복사하고 x는 그대로 유효하다. 이후 x를 1 늘려도 y의 복사본은 영향을 받지 않는다. 따라서 x는 6, y는 5다. Q1과 달리 컴파일 오류가 없다.
+  - id: Q3
+    type: text
+    concept: 반환값으로 소유권 돌려받기
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 컴파일 오류가 난다면 `error`라고 쓰시오.
+
+      ```rust
+      fn add_world(mut s: String) -> String {
+          s.push_str(" world");
+          s
+      }
+
+      fn main() {
+          let a = String::from("hello");
+          let a = add_world(a);
+          println!("{}", a);
+      }
+      ```
+    answer: ["hello world"]
+    explanation: add_world(a)를 호출하면 원래 a의 소유권이 함수로 넘어가지만 함수가 s를 반환해 소유권을 돌려준다. 반환값은 새 변수 a(같은 이름으로 가린 shadowing)에 담기므로 이후 a는 유효하다. 이동된 이전 a는 더 이상 쓰이지 않는다. 출력은 hello world다.
+  - id: Q4
+    type: text
+    concept: E0382
+    prompt: |
+      다음 프로그램은 컴파일되지 않는다. 컴파일러가 보고하는 오류 코드(`E`로 시작하는 5글자)를 쓰시오.
+
+      ```rust
+      fn consume(s: String) -> usize {
+          s.len()
+      }
+
+      fn main() {
+          let a = String::from("hello");
+          let n = consume(a);
+          println!("{} {}", a, n);
+      }
+      ```
+    answer: ["E0382"]
+    normalize: [case_insensitive]
+    explanation: consume(a)를 호출하는 순간 a의 소유권이 함수의 매개변수 s로 넘어간다. 그 뒤 println!에서 a를 쓰면 "borrow of moved value" 오류이고 코드는 E0382다. 컴파일러 메시지는 값이 이동한 지점(consume(a))과 이동 후 사용한 지점(println!)을 함께 알려 준다.
+  - id: Q5
+    type: text
+    concept: 이동된 변수에 재대입
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 컴파일 오류가 난다면 `error`라고 쓰시오.
+
+      ```rust
+      fn main() {
+          let mut a = String::from("one");
+          let b = a;
+          a = String::from("two");
+          println!("{} {}", a, b);
+      }
+      ```
+    answer: ["two one"]
+    explanation: "`let b = a;`로 a의 값이 b로 이동해 a는 잠시 무효가 된다. 그러나 a는 mut 변수이므로 `a = String::from(\"two\");`로 새 값을 넣으면 다시 유효해진다. 이동된 변수도 재대입은 허용되고 \"읽기\"만 금지된다. 따라서 a는 two, b는 one이고 출력은 two one이다."

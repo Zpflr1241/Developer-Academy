@@ -1,0 +1,25 @@
+id: R04-E06
+title: Copy 여부와 Drop 순서 예측
+language: rust
+unit: R04
+type: concept
+tags: [copy, drop, scope, move]
+level: 2
+estimated_minutes: 20
+objectives:
+  - 타입이 Copy인지 판별한다
+  - 스코프 종료와 이동, 명시적 drop 호출에 따른 drop 호출 순서를 예측한다
+prerequisites: [R04-L02, R04-L03, R04-L04]
+related_lessons: [R04-L02, R04-L04]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published

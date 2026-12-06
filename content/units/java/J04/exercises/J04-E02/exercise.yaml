@@ -1,0 +1,33 @@
+id: J04-E02
+title: 성적 배열 통계 메서드 구현
+language: java
+unit: J04
+type: implementation
+tags: [array, loop, accumulate, empty-input, integer-division]
+level: 1
+estimated_minutes: 25
+objectives:
+  - 배열을 순회해 최댓값, 평균, 조건을 만족하는 원소 수를 구한다
+  - 빈 배열 입력을 명세대로 처리한다
+  - 정수 나눗셈의 함정을 피해 평균을 double로 계산한다
+prerequisites: [J04-L01]
+related_lessons: [J04-L01]
+grading:
+  mode: unit_test
+environment:
+  runtime: java17
+files:
+  editable: [ScoreStats.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "average가 정수 나눗셈 결과를 double로 바꿔 소수 부분을 잃는다"}
+  - {id: M2, path: mutants/M2, description: "max가 마지막 원소를 순회에서 빠뜨린다"}
+  - {id: M3, path: mutants/M3, description: "countAtLeast가 기준 이상이 아니라 기준 초과만 센다"}
+  - {id: M4, path: mutants/M4, description: "빈 배열에서 average가 0.0 대신 NaN을 반환한다"}
+  - {id: M5, path: mutants/M5, description: "max가 입력 배열을 정렬해 원본 순서를 바꾼다"}
+version: 1.0.0
+status: published

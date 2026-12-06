@@ -1,0 +1,14 @@
+id: R04-L01-X02
+title: "실행 중에 길이가 정해지는 Vec과 용량"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    start =  6, len =   9, 마지막 값 = 1
+    start =  7, len =  17, 마지막 값 = 1
+    start = 27, len = 112, 마지막 값 = 1
+    처음: len = 0, capacity = 2
+    두 개 추가: len = 2, capacity = 2
+    세 개 추가: len = 3, capacity >= 3 ? true
+    Vec<u64> 변수 자체의 크기: 24 바이트

@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+# scripts/copy-monaco.mjs가 node_modules/monaco-editor에서 복사하는 자산
+public/monaco/
+test-results/
+playwright-report/
+e2e/.tmp/

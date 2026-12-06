@@ -1,0 +1,31 @@
+id: R04-E05
+title: 튜플로 소유권과 계산 결과 함께 반환하기
+language: rust
+unit: R04
+type: implementation
+tags: [ownership, tuple, copy, vec, return]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 컬렉션의 소유권을 호출자에게 되돌려 주면서 계산 결과를 함께 반환하는 함수를 구현한다
+  - Copy 타입 인자는 호출 후에도 호출자가 계속 쓸 수 있음을 활용한다
+prerequisites: [R03, R04-L03, R04-L04, R04-L05]
+related_lessons: [R04-L04, R04-L05]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "sum_with가 음수를 더하지 않는다"}
+  - {id: M2, path: mutants/M2, description: "max_with_index가 최댓값이 여러 개일 때 첫 위치가 아니라 마지막 위치를 반환한다"}
+  - {id: M3, path: mutants/M3, description: "max_with_index가 빈 벡터에서 -1이 아니라 0을 반환한다"}
+  - {id: M4, path: mutants/M4, description: "repeat_append가 추가 후 길이가 아니라 원래 길이를 반환한다"}
+version: 1.0.0
+status: published

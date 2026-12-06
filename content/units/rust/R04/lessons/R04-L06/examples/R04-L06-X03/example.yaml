@@ -1,0 +1,9 @@
+id: R04-L06-X03
+title: "반복문 안에서 이동한 변수에 새 값을 넣어 다시 쓰기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    그룹 수: 3
+    [["one", "two"], ["three", "four"], ["five"]]

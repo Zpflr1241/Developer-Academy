@@ -1,0 +1,31 @@
+id: R04-E03
+title: 소유권을 받고 돌려주는 함수 구현
+language: rust
+unit: R04
+type: implementation
+tags: [ownership, move, string, vec, return]
+level: 1
+estimated_minutes: 25
+objectives:
+  - String과 Vec의 소유권을 인자로 받아 변환한 뒤 반환하는 함수를 구현한다
+  - 두 값 중 하나를 골라 반환할 때 선택되지 않은 값이 함수 안에서 해제됨을 이해한다
+prerequisites: [R03, R04-L03]
+related_lessons: [R04-L03, R04-L05]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "longer_of가 길이가 같을 때 첫째가 아니라 둘째를 반환한다"}
+  - {id: M2, path: mutants/M2, description: "longer_of가 바이트 수가 아니라 글자 수(chars().count())로 비교한다"}
+  - {id: M3, path: mutants/M3, description: "push_squares가 제곱이 아니라 i 자체를 추가한다"}
+  - {id: M4, path: mutants/M4, description: "append_tag가 구분자 '-'를 붙이지 않고 숫자만 이어 붙인다"}
+version: 1.0.0
+status: published

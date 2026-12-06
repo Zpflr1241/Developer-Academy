@@ -1,0 +1,7 @@
+id: R04-L04-X04
+title: "Drop을 구현한 타입은 Copy가 될 수 없다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0184", "the type has a destructor"]

@@ -1,0 +1,14 @@
+id: J04-L01-X01
+title: 배열의 기본값, length, 인덱스 순회
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    [0, 0, 0]
+    [false, false]
+    [0.0, 0.0]
+    [null, null]
+    length = 4
+    sum = 333
+    last = 88

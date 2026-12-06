@@ -1,0 +1,8 @@
+id: J04-L04-X05
+title: charAt의 인덱스 범위 오류
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["범위 밖"]
+  error_contains: ["StringIndexOutOfBoundsException"]

@@ -1,0 +1,9 @@
+id: J04-L06-X03
+title: assertEquals의 인자 순서와 실패 메시지
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    올바른 순서: expected: <60> but was: <3>
+    뒤바뀐 순서: expected: <3> but was: <60>

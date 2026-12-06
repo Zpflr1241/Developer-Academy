@@ -1,0 +1,7 @@
+id: J04-L05-X04
+title: StringBuilder는 String 변수에 대입할 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types", "StringBuilder cannot be converted to String"]

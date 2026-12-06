@@ -1,0 +1,35 @@
+id: R04-E07
+title: 반복문과 인덱스 접근의 이동 오류 수정
+language: rust
+unit: R04
+type: debugging
+tags: [E0382, E0507, into_iter, 컬렉션 소비, 인덱스 접근]
+level: 2
+estimated_minutes: 30
+objectives:
+  - for 반복이 Vec을 소비한다는 사실을 이용해 소비 전에 필요한 값을 먼저 계산하도록 순서를 바꾼다
+  - Vec<String>에서 인덱스로 원소를 꺼낼 수 없는 E0507 오류를 remove 또는 소비하는 for 반복으로 해결한다
+  - 같은 오류 계열이라도 함수마다 알맞은 수정 방법이 다름을 판단한다
+prerequisites: [R04-L03, R04-L06]
+related_lessons: [R04-L03, R04-L06]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-clone, type: max_count, pattern: "\\.clone\\(\\)", max: 0,
+       description: "clone 호출은 사용하지 않는다 (0회)"}
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: compile_error
+  expected_errors: [E0382, E0507]
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "move_first_to_end가 remove 대신 swap_remove를 써서 나머지 단어의 순서가 바뀐다"}
+  - {id: M2, path: mutants/M2, description: "longest_word가 >= 로 비교해 길이가 같으면 나중 단어를 고른다"}
+  - {id: M3, path: mutants/M3, description: "join_with_count가 이름의 개수 대신 이어 붙인 문자열의 바이트 길이를 돌려준다"}
+version: 1.0.0
+status: published

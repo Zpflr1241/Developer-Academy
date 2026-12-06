@@ -1,0 +1,8 @@
+id: J04-L06-X04
+title: 빈 배열 경계를 놓친 구현
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["빈 배열을 넘긴다"]
+  error_contains: ["ArrayIndexOutOfBoundsException", "Index 0 out of bounds for length 0"]

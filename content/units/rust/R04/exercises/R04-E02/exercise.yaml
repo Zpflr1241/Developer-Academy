@@ -1,0 +1,25 @@
+id: R04-E02
+title: Move 이후 사용 가능 여부 예측
+language: rust
+unit: R04
+type: concept
+tags: [move, e0382, ownership]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 대입과 함수 호출 이후 어떤 변수가 유효한지 판단한다
+  - 코드의 컴파일 여부와 출력 결과를 예측하고 E0382의 의미를 설명한다
+prerequisites: [R03, R04-L02, R04-L03]
+related_lessons: [R04-L03]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published
