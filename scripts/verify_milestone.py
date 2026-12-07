@@ -503,12 +503,13 @@ def g_hygiene(ctx: Context) -> list[dict]:
         lines = [ln for ln in text.splitlines() if len(ln) <= 2000]
         for pattern, label in SECRET_PATTERNS:
             needs_at = label == "이메일 주소"
-            for ln in lines:
+            for line_no, ln in enumerate(lines, 1):
                 if needs_at and "@" not in ln:
                     continue
                 m = pattern.search(ln)
                 if m:
-                    hits.append(f"{rel}: {label} ({m.group(0)[:24]}…)")
+                    # 검출한 값은 보고서에 옮겨 적지 않는다 (증거 파일이 그 값을 다시 퍼뜨리지 않도록 위치와 종류만 남긴다)
+                    hits.append(f"{rel}:{line_no}: {label} (길이 {len(m.group(0))}자, 값은 가림)")
                     break
     check(c, "개인정보·자격증명으로 보이는 문자열 없음 (추적 파일 전체)", not hits, hits[:6])
     forbidden = [f for f in files if f.startswith("data/") or f.endswith(".env") or "/.env." in f or f.endswith(".db") or f.endswith(".sqlite")]
