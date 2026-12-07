@@ -8,13 +8,15 @@ import { RELATION_LABEL, relationsFor, type Relation } from "@/lib/graph";
 import { useApi } from "@/lib/hooks";
 import { ASSESSMENT_KIND_LABEL, TRACK_LABEL, formatPercent, itemStatus } from "@/lib/labels";
 
+// 관계는 텍스트 배지가 알려 준다. 배경 농도는 직접 관계(진함)와 간접 관계(옅음)를 구분하는 보조 표시다.
+// 한쪽 면만 굵게 칠하는 강조 테두리는 쓰지 않는다.
 const RELATION_CLASS: Record<Relation, string> = {
-  selected: "border-l-accent bg-accent-soft",
-  prerequisite: "border-l-warning bg-warning-soft",
-  "prerequisite-indirect": "border-l-warning/60",
-  successor: "border-l-success bg-success-soft",
-  "successor-indirect": "border-l-success/60",
-  none: "border-l-transparent",
+  selected: "bg-accent-soft ring-1 ring-inset ring-accent/35",
+  prerequisite: "bg-warning-soft",
+  "prerequisite-indirect": "bg-warning-soft/45",
+  successor: "bg-success-soft",
+  "successor-indirect": "bg-success-soft/45",
+  none: "",
 };
 
 function UnitCard({ unit, relation, dimmed, onSelect, selected }: { unit: UnitSummary; relation: Relation; dimmed: boolean; selected: boolean; onSelect: () => void }) {
@@ -24,7 +26,7 @@ function UnitCard({ unit, relation, dimmed, onSelect, selected }: { unit: UnitSu
       data-testid={`unit-card-${unit.id}`}
       data-relation={relation}
       className={cx(
-        "flex gap-3 border-b border-l-4 border-b-border px-3 py-2.5 transition-opacity",
+        "flex gap-3 border-b border-b-border px-3 py-2.5 transition-opacity",
         RELATION_CLASS[relation],
         dimmed && "opacity-55",
       )}

@@ -173,11 +173,20 @@ mark {
   text-underline-offset: 2px;
   text-decoration-thickness: 1px;
 }
+/* 본문의 인용문은 강의에서 "참고" 용도로 쓰인다. 한쪽 면 강조선 대신 옅은 바탕의 상자로 구분한다. */
 .prose-da blockquote {
   margin: 1em 0;
-  padding: 0.2em 1em;
-  border-left: 3px solid var(--border-strong);
+  padding: 0.55em 1em;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
   color: var(--muted);
+}
+.prose-da blockquote > :first-child {
+  margin-top: 0;
+}
+.prose-da blockquote > :last-child {
+  margin-bottom: 0;
 }
 .prose-da hr {
   border: 0;
