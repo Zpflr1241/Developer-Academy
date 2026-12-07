@@ -1145,7 +1145,7 @@
         {
           "check": "개인정보·자격증명으로 보이는 문자열 없음 (추적 파일 전체)",
           "ok": false,
-          "detail": "['platform/server/tests/test_content_validate.py: 이메일 주소 (honggildong@somecompany.…)', 'platform/server/tests/test_content_validate.py: 휴대전화 번호 ((값 가림)…)']"
+          "detail": "['platform/server/tests/test_content_validate.py: 이메일 주소 ((값 가림)…)', 'platform/server/tests/test_content_validate.py: 휴대전화 번호 ((값 가림)…)']"
         },
         {
           "check": "학습자 데이터·환경 파일·DB 파일이 추적되지 않음",
