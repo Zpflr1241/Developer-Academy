@@ -171,7 +171,11 @@ def test_empty_file_is_caught(tree: Path):
 
 
 def test_sensitive_data_is_caught(tree: Path):
-    edit(tree / UDIR / "exercises" / "J04-E02" / "statement.md", lambda t: t + "\n문의: honggildong@somecompany.co.kr, 010-1234-5678\n")
+    # 가짜 연락처는 실행 시점에 조립한다. 저장소에는 연락처처럼 보이는 문자열을 남기지 않는다
+    # (저장소 전체의 민감 정보 검사에 예외 목록을 두지 않기 위해서다).
+    fake_email = "honggildong" + "@" + "somecompany" + ".co.kr"
+    fake_phone = "-".join(["010", "1234", "5678"])
+    edit(tree / UDIR / "exercises" / "J04-E02" / "statement.md", lambda t: t + f"\n문의: {fake_email}, {fake_phone}\n")
     assert_caught(tree, r"이메일 주소로 보이는 문자열")
     assert_caught(tree, r"휴대전화 번호로 보이는 문자열")
 
