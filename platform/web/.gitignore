@@ -1,6 +1,6 @@
 node_modules/
-.next/
-.next-e2e/
+# .next, .next-e2e 등 distDir을 바꾼 빌드 산출물 전체
+.next*/
 out/
 next-env.d.ts
 *.tsbuildinfo
@@ -9,3 +9,5 @@ public/monaco/
 test-results/
 playwright-report/
 e2e/.tmp/
+# 검토용 임시 스크립트
+*.tmp.mjs

@@ -111,11 +111,11 @@ export const RECENT_KIND_LABEL: Record<string, string> = {
   assessment: "평가",
 };
 
-export const MASTERY_PARTS: { key: "practice" | "assessment" | "independent" | "review"; label: string; weight: number }[] = [
-  { key: "practice", label: "실습 문제 해결", weight: 40 },
-  { key: "assessment", label: "단원 평가", weight: 25 },
-  { key: "independent", label: "힌트 없는 독립 해결", weight: 20 },
-  { key: "review", label: "누적 복습", weight: 15 },
+export const MASTERY_PARTS: { key: "practice" | "assessment" | "independent" | "review"; label: string; short: string; weight: number }[] = [
+  { key: "practice", label: "실습 문제 해결", short: "실습", weight: 40 },
+  { key: "assessment", label: "단원 평가", short: "평가", weight: 25 },
+  { key: "independent", label: "힌트 없는 독립 해결", short: "독립", weight: 20 },
+  { key: "review", label: "누적 복습", short: "복습", weight: 15 },
 ];
 
 /** 추천 항목의 앱 내 경로. 대상이 없으면 null. */

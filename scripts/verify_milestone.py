@@ -358,18 +358,32 @@ def g_frontend(ctx: Context) -> list[dict]:
                                 ("unit_test", [NPM, "test"], 900), ("build", [NPM, "run", "build"], 1800)):
         code, out = ctx.run(f"G08-{name}", argv, cwd=WEB, timeout=timeout)
         check(c, f"npm {name}", code == 0, tail(out, 3))
-    # 런타임 외부 네트워크 의존 금지: 빌드 산출물과 소스에 CDN·외부 글꼴 주소가 없어야 한다
-    hits: list[str] = []
-    for base in (WEB / "src", WEB / "app", WEB / ".next" / "static"):
-        if not base.is_dir():
-            continue
-        for p in base.rglob("*"):
-            if p.is_file() and p.suffix in {".ts", ".tsx", ".js", ".mjs", ".css"} and p.stat().st_size < 30 * 1024 * 1024:
-                text = p.read_text(encoding="utf-8", errors="ignore")
-                for needle in ("cdn.jsdelivr.net/npm/monaco-editor", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com/"):
-                    if needle in text:
-                        hits.append(f"{p.relative_to(WEB).as_posix()}: {needle}")
-    check(c, "런타임 외부 CDN·외부 글꼴 의존 없음", not hits, hits[:5])
+    # 런타임 외부 네트워크 의존 금지 (정적 확인). 실제 요청이 0건인지는 G11의 브라우저 E2E가 모든 테스트에서 단언한다.
+    def scan(bases: list[Path], needles: tuple[str, ...]) -> list[str]:
+        found: list[str] = []
+        for base in bases:
+            if not base.is_dir():
+                continue
+            for p in base.rglob("*"):
+                if p.is_file() and p.suffix in {".ts", ".tsx", ".js", ".mjs", ".css", ".html"} and p.stat().st_size < 30 * 1024 * 1024:
+                    text = p.read_text(encoding="utf-8", errors="ignore")
+                    found += [f"{p.relative_to(WEB).as_posix()}: {n}" for n in needles if n in text]
+        return found
+
+    cdn = ("cdn.jsdelivr.net", "unpkg.com", "cdnjs.cloudflare.com")
+    fonts_analytics = ("fonts.googleapis.com", "fonts.gstatic.com", "googletagmanager.com", "google-analytics.com")
+    # (1) 직접 작성한 소스에는 외부 CDN·글꼴·분석 도구 주소가 전혀 없어야 한다
+    hits = scan([WEB / "src"], cdn + fonts_analytics)
+    check(c, "작성한 소스(src/)에 외부 CDN·글꼴·분석 도구 주소 없음", not hits, hits[:5])
+    # (2) 빌드 산출물에 외부 글꼴·분석 도구 주소가 없어야 한다
+    hits = scan([WEB / ".next" / "static", WEB / ".next" / "server" / "app"], fonts_analytics)
+    check(c, "빌드 산출물에 외부 글꼴·분석 도구 주소 없음", not hits, hits[:5])
+    # (3) Monaco 편집기는 로컬 자산으로 불러오도록 설정되어 있어야 한다.
+    #     (번들에 포함된 @monaco-editor/loader의 기본 CDN 주소 문자열은 이 설정으로 덮어쓰이며, 실제 요청 여부는 G11이 확인한다)
+    src_text = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in (WEB / "src").rglob("*.tsx")) if (WEB / "src").is_dir() else ""
+    local_loader = re.search(r"loader\.config\(\s*\{\s*paths:\s*\{\s*vs:\s*[\"']/monaco/vs[\"']", src_text) is not None
+    check(c, "Monaco 편집기를 로컬 자산(/monaco/vs)에서 불러오도록 설정", local_loader and (WEB / "public" / "monaco" / "vs" / "loader.js").is_file(),
+          f"loader.config 설정={local_loader}, public/monaco/vs/loader.js 존재={(WEB / 'public' / 'monaco' / 'vs' / 'loader.js').is_file()}")
     return c
 
 
@@ -449,6 +463,12 @@ def g_e2e(ctx: Context) -> list[dict]:
     check(c, "브라우저 E2E 통과 (실제 브라우저 + 실제 서버 + 실제 콘텐츠)", code == 0 and expected >= 6 and bad == 0,
           f"통과 {expected}, 실패·불안정 {bad}, 건너뜀 {skipped} / {tail(out, 2)}")
     check(c, "건너뛴 E2E 테스트 없음", skipped == 0 and bool(titles), f"skipped={skipped}")
+    # 런타임 외부 네트워크 의존 금지: 모든 E2E 테스트가 "외부 도메인 요청 0건"을 자동으로 단언하는 공용 픽스처를 써야 한다
+    fixtures = (WEB / "e2e" / "fixtures.ts").read_text(encoding="utf-8") if (WEB / "e2e" / "fixtures.ts").is_file() else ""
+    enforces = "auto: true" in fixtures and "외부 도메인 요청" in fixtures and "toEqual([])" in fixtures
+    bypass = [p.name for p in specs if not re.search(r"import\s*\{[^}]*\btest\b[^}]*\}\s*from\s*[\"']\./fixtures[\"']", p.read_text(encoding="utf-8"))]
+    check(c, "모든 E2E 테스트가 브라우저의 외부 도메인 요청 0건을 단언한다 (오프라인 동작)", enforces and not bypass,
+          f"픽스처 단언={enforces}, 공용 픽스처를 쓰지 않는 파일={bypass}")
     joined = " | ".join(t for t, st in titles if st == "passed")
     for label, words in (("교육과정 탐색", ["교육과정"]), ("교재 열람", ["교재", "강의"]), ("검색", ["검색"]),
                          ("코드 제출·채점 (Java)", ["Java"]), ("코드 제출·채점 (Rust)", ["Rust"]), ("퀴즈", ["퀴즈"]),

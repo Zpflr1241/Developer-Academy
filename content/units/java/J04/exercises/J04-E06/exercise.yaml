@@ -18,7 +18,7 @@ grading:
 environment:
   runtime: java17
   limits:
-    run_timeout_s: 3
+    run_timeout_s: 10
 files:
   editable: [Main.java]
 starter:

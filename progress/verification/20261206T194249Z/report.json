@@ -1,0 +1,203 @@
+{
+  "milestone": 1,
+  "complete": false,
+  "verdict": "미완료",
+  "timestamp": "20261206T194249Z",
+  "commit": "6f35d9b1f14e252cd00955f271a1dc851d93aea4",
+  "runner": "docker",
+  "duration_s": 56.0,
+  "summary": {
+    "gates": 12,
+    "passed": 1,
+    "failed": 0,
+    "not_run": 11,
+    "checks": 17,
+    "checks_passed": 17
+  },
+  "representative_units": {},
+  "gates": [
+    {
+      "id": "G01",
+      "key": "specs",
+      "title": "전체 제작 명세 문서와 작업 상태 파일",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G02",
+      "key": "curriculum_plan",
+      "title": "전체 교육과정 명세와 300문제 제작 계획",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G03",
+      "key": "content_schema",
+      "title": "저장소 구조와 콘텐츠 스키마",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G04",
+      "key": "grader",
+      "title": "Java·Rust 채점기와 격리 실행 환경",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G05",
+      "key": "representative_java",
+      "title": "Java 대표 단원 J04 완성",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G06",
+      "key": "representative_rust",
+      "title": "Rust 대표 단원 R04 완성",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G07",
+      "key": "backend",
+      "title": "API 서버와 학습자 데이터 저장소",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G08",
+      "key": "frontend",
+      "title": "웹 프런트엔드 빌드와 테스트",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "platform/web/package.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "npm 의존성 버전 고정 (범위 지정자 없음)",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "package-lock.json 존재",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "기술 스택: next",
+          "ok": true,
+          "detail": "16.5.0"
+        },
+        {
+          "check": "기술 스택: react",
+          "ok": true,
+          "detail": "19.3.1"
+        },
+        {
+          "check": "기술 스택: typescript",
+          "ok": true,
+          "detail": "6.0.3"
+        },
+        {
+          "check": "기술 스택: tailwindcss",
+          "ok": true,
+          "detail": "4.3.5"
+        },
+        {
+          "check": "기술 스택: @monaco-editor/react",
+          "ok": true,
+          "detail": "4.7.0"
+        },
+        {
+          "check": "기술 스택: mermaid",
+          "ok": true,
+          "detail": "12.4.1"
+        },
+        {
+          "check": "기술 스택: katex",
+          "ok": true,
+          "detail": "0.19.1"
+        },
+        {
+          "check": "npm typecheck",
+          "ok": true,
+          "detail": "> devacademy-web@0.1.0 typecheck / > tsc --noEmit"
+        },
+        {
+          "check": "npm lint",
+          "ok": true,
+          "detail": "> devacademy-web@0.1.0 lint / > eslint ."
+        },
+        {
+          "check": "npm unit_test",
+          "ok": true,
+          "detail": "      Tests  24 passed (24) /    Start at  04:43:18 /    Duration  2.91s (import 87%, transform 8%, worker 3%, tests 2%)"
+        },
+        {
+          "check": "npm build",
+          "ok": true,
+          "detail": "└ ƒ /units/[id] / ○  (Static)   prerendered as static content / ƒ  (Dynamic)  server-rendered on demand"
+        },
+        {
+          "check": "작성한 소스(src/)에 외부 CDN·글꼴·분석 도구 주소 없음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "빌드 산출물에 외부 글꼴·분석 도구 주소 없음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "Monaco 편집기를 로컬 자산(/monaco/vs)에서 불러오도록 설정",
+          "ok": true,
+          "detail": "loader.config 설정=True, public/monaco/vs/loader.js 존재=True"
+        }
+      ],
+      "duration_s": 56.0
+    },
+    {
+      "id": "G09",
+      "key": "integration",
+      "title": "교재 열람부터 제출·채점까지 통합 테스트 (P0 기능)",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G10",
+      "key": "backup_restore",
+      "title": "학습 데이터 저장 및 백업·복원",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G11",
+      "key": "e2e_browser",
+      "title": "실제 브라우저 주요 사용자 흐름",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    },
+    {
+      "id": "G12",
+      "key": "hygiene",
+      "title": "저장소 위생 (민감 정보, 커밋, 버전 고정, 라이선스)",
+      "status": "not_run",
+      "checks": [],
+      "duration_s": 0
+    }
+  ],
+  "logs": "progress/verification/20261206T194249Z/logs"
+}

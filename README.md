@@ -53,8 +53,10 @@ platform\server\.venv\Scripts\python.exe scripts\run_platform.py
 
 ```powershell
 cd platform\server; .venv\Scripts\python.exe -m devacademy.api --port 8000
-cd platform\web;    $env:API_BASE_URL="http://127.0.0.1:8000"; npm run start
+cd platform\web;    npm run start
 ```
+
+웹 서버가 API를 호출하는 주소는 **빌드할 때** 고정된다(기본 `http://127.0.0.1:8000`). API 포트를 바꾸려면 `$env:API_BASE_URL="http://127.0.0.1:<포트>"`를 지정하고 `npm run build`를 다시 실행한다. `scripts\run_platform.py`는 `--api-port`가 빌드된 주소와 다르면 자동으로 다시 빌드한다.
 
 ### 다른 기기에서 접속하려면
 

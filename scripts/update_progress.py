@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "progress" / "milestone1.json"
 PROGRESS = ROOT / "docs" / "PROGRESS.md"
 STATUS = ROOT / "progress" / "status.json"
+REPORT_DOC = ROOT / "progress" / "reports" / "milestone1-report.md"  # 종료 보고서 (있으면 같은 구간을 함께 갱신)
 BEGIN, END = "<!-- BEGIN:VERIFICATION -->", "<!-- END:VERIFICATION -->"
 
 
@@ -51,13 +52,16 @@ def main() -> int:
     lines.append(END)
     block = "\n".join(lines)
 
-    text = PROGRESS.read_text(encoding="utf-8").replace("\r\n", "\n")
-    if BEGIN not in text or END not in text:
-        print("docs/PROGRESS.md에 검증 결과 구간 표시가 없다.", file=sys.stderr)
-        return 1
-    head, rest = text.split(BEGIN, 1)
-    _, tail = rest.split(END, 1)
-    PROGRESS.write_text(head + block + tail, encoding="utf-8", newline="\n")
+    for target in (PROGRESS, REPORT_DOC):
+        if not target.is_file():
+            continue
+        text = target.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if BEGIN not in text or END not in text:
+            print(f"{target.relative_to(ROOT)}에 검증 결과 구간 표시가 없다.", file=sys.stderr)
+            return 1
+        head, rest = text.split(BEGIN, 1)
+        _, tail = rest.split(END, 1)
+        target.write_text(head + block + tail, encoding="utf-8", newline="\n")
 
     status = json.loads(STATUS.read_text(encoding="utf-8"))
     status["evidence"] = {

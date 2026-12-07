@@ -64,14 +64,14 @@ function UnitTable({ units }: { units: Progress["units"] }) {
   if (!units.length) return <EmptyState>아직 진도 기록이 있는 단원이 없다.</EmptyState>;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[720px] text-sm">
+      <table className="w-full min-w-[760px] text-sm">
         <thead>
           <tr className="border-b border-border text-left text-xs text-muted">
             <th className="py-2 pr-3 font-medium">단원</th>
             <th className="py-2 pr-3 font-medium">상태</th>
-            <th className="w-44 py-2 pr-3 font-medium">강의</th>
-            <th className="w-44 py-2 pr-3 font-medium">문제</th>
-            <th className="py-2 pr-3 font-medium">숙달도</th>
+            <th className="w-32 py-2 pr-3 font-medium">강의</th>
+            <th className="w-32 py-2 pr-3 font-medium">문제</th>
+            <th className="whitespace-nowrap py-2 pr-3 font-medium">숙달도</th>
             <th className="py-2 font-medium">구성</th>
           </tr>
         </thead>
@@ -79,7 +79,7 @@ function UnitTable({ units }: { units: Progress["units"] }) {
           {units.map((u) => (
             <tr key={u.id} className="border-b border-border align-middle" data-testid={`progress-unit-${u.id}`}>
               <td className="py-2 pr-3">
-                <Link href={`/units/${u.id}`} className="hover:underline">
+                <Link href={`/units/${u.id}`} className="whitespace-nowrap hover:underline">
                   <span className="mr-1.5 font-mono text-xs text-muted">{u.id}</span>
                   {u.title}
                 </Link>
@@ -94,9 +94,9 @@ function UnitTable({ units }: { units: Progress["units"] }) {
               <td className="py-2 pr-3">
                 <ProgressBar value={u.progress.exercises_passed} max={u.progress.exercises_total} label={`${u.id} 문제 진도`} />
               </td>
-              <td className="py-2 pr-3 font-semibold tabular-nums">{formatPercent(u.progress.mastery)}</td>
+              <td className="whitespace-nowrap py-2 pr-3 font-semibold tabular-nums">{formatPercent(u.progress.mastery)}</td>
               <td className="py-2 text-xs text-muted">
-                {MASTERY_PARTS.map((p) => `${p.label.split(" ")[0]} ${formatPercent(u.progress.mastery_parts[p.key], 1)}`).join(" · ")}
+                {MASTERY_PARTS.map((p) => `${p.short} ${formatPercent(u.progress.mastery_parts[p.key], 1)}`).join(" · ")}
               </td>
             </tr>
           ))}
@@ -132,12 +132,12 @@ function Recent({ items }: { items: Progress["recent"] }) {
 export default function DashboardPage() {
   const { data, error, loading, reload } = useApi("progress", api.progress);
   return (
-    <div className="mx-auto max-w-6xl">
+    <div className="mx-auto max-w-7xl">
       <PageHeader title="대시보드" />
       {loading ? <Loading /> : null}
       {error ? <ErrorBox title="진도 정보를 불러오지 못했다" error={error} onRetry={reload} /> : null}
       {data ? (
-        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0">
             <div className="mb-6">
               <NextCard next={data.next} />

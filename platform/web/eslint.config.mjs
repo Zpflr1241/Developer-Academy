@@ -6,13 +6,13 @@ export default defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
-    ".next/**",
-    ".next-e2e/**",
+    ".next*/**",
     "out/**",
     "build/**",
     "public/**",
     "test-results/**",
     "playwright-report/**",
     "next-env.d.ts",
+    "**/*.tmp.mjs",
   ]),
 ]);
