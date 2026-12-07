@@ -1,18 +1,18 @@
 {
   "milestone": 1,
-  "complete": false,
-  "verdict": "미완료",
-  "timestamp": "20261207T001551Z",
-  "commit": "3916fc5039a0f78e323dd71e9d69174da63553f6",
+  "complete": true,
+  "verdict": "완료",
+  "timestamp": "20261207T003103Z",
+  "commit": "4ff05c833e6ec3a04a58e34d322789cff521541d",
   "runner": "docker",
-  "duration_s": 702.9,
+  "duration_s": 719.5,
   "summary": {
     "gates": 12,
-    "passed": 11,
-    "failed": 1,
+    "passed": 12,
+    "failed": 0,
     "not_run": 0,
     "checks": 207,
-    "checks_passed": 206
+    "checks_passed": 207
   },
   "representative_units": {
     "unit_J04": {
@@ -384,7 +384,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 0.1
+      "duration_s": 0.0
     },
     {
       "id": "G02",
@@ -569,7 +569,7 @@
         {
           "check": "검증기가 심어 둔 결함을 잡아낸다 (스키마 위반, 깨진 링크, 순환, 계획 불일치, 자리 표시자, 민감 정보 등)",
           "ok": true,
-          "detail": "37 passed in 63.81s (0:01:03)"
+          "detail": "37 passed in 73.90s (0:01:13)"
         },
         {
           "check": "학습자 데이터와 콘텐츠 분리 (.gitignore에 /data/)",
@@ -582,7 +582,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 67.3
+      "duration_s": 75.9
     },
     {
       "id": "G04",
@@ -603,7 +603,7 @@
         {
           "check": "채점기 테스트 통과 (Java·Rust × stdio·unit_test·test_quality, quiz, 컴파일 오류 판정)",
           "ok": true,
-          "detail": "48 passed in 96.98s (0:01:36)"
+          "detail": "48 passed in 147.79s (0:02:27)"
         },
         {
           "check": "샌드박스 보안 테스트가 건너뛰어지지 않음 (네트워크 차단, 비특권, 읽기 전용, 시간·출력·메모리·프로세스 제한, 정리)",
@@ -631,7 +631,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 98.1
+      "duration_s": 148.9
     },
     {
       "id": "G05",
@@ -720,7 +720,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 123.2
+      "duration_s": 116.7
     },
     {
       "id": "G06",
@@ -809,7 +809,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 85.2
+      "duration_s": 78.8
     },
     {
       "id": "G07",
@@ -850,10 +850,10 @@
         {
           "check": "API·저장소 테스트 통과",
           "ok": true,
-          "detail": "101 passed in 80.21s (0:01:20)"
+          "detail": "101 passed in 72.33s (0:01:12)"
         }
       ],
-      "duration_s": 81.8
+      "duration_s": 73.4
     },
     {
       "id": "G08",
@@ -924,7 +924,7 @@
         {
           "check": "npm unit_test",
           "ok": true,
-          "detail": "      Tests  24 passed (24) /    Start at  09:23:54 /    Duration  4.88s (import 96%, transform 2%, worker 1%, tests 1%)"
+          "detail": "      Tests  24 passed (24) /    Start at  09:39:36 /    Duration  4.44s (import 97%, transform 2%, worker 1%, tests 1%)"
         },
         {
           "check": "npm build",
@@ -947,7 +947,7 @@
           "detail": "loader.config 설정=True, public/monaco/vs/loader.js 존재=True"
         }
       ],
-      "duration_s": 50.1
+      "duration_s": 39.2
     },
     {
       "id": "G09",
@@ -1011,7 +1011,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 109.2
+      "duration_s": 116.7
     },
     {
       "id": "G10",
@@ -1066,7 +1066,7 @@
         {
           "check": "브라우저 E2E 통과 (실제 브라우저 + 실제 서버 + 실제 콘텐츠)",
           "ok": true,
-          "detail": "통과 11, 실패·불안정 0, 건너뜀 0 / (node:24608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
+          "detail": "통과 11, 실패·불안정 0, 건너뜀 0 / (node:8932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "check": "건너뛴 E2E 테스트 없음",
@@ -1119,13 +1119,13 @@
           "detail": "해당 시나리오의 통과한 테스트가 없다"
         }
       ],
-      "duration_s": 84.7
+      "duration_s": 68.1
     },
     {
       "id": "G12",
       "key": "hygiene",
       "title": "저장소 위생 (민감 정보, 커밋, 버전 고정, 라이선스)",
-      "status": "failed",
+      "status": "passed",
       "checks": [
         {
           "check": "프로젝트 전용 Git 저장소",
@@ -1135,7 +1135,7 @@
         {
           "check": "Git 체크포인트 (커밋 5개 이상)",
           "ok": true,
-          "detail": "8개"
+          "detail": "13개"
         },
         {
           "check": "작업 트리의 변경 사항이 모두 커밋됨 (progress/ 제외)",
@@ -1144,8 +1144,8 @@
         },
         {
           "check": "개인정보·자격증명으로 보이는 문자열 없음 (추적 파일 전체)",
-          "ok": false,
-          "detail": "['platform/server/tests/test_content_validate.py: 이메일 주소 ((값 가림)…)', 'platform/server/tests/test_content_validate.py: 휴대전화 번호 ((값 가림)…)']"
+          "ok": true,
+          "detail": "[]"
         },
         {
           "check": "학습자 데이터·환경 파일·DB 파일이 추적되지 않음",
@@ -1168,8 +1168,8 @@
           "detail": ""
         }
       ],
-      "duration_s": 2.1
+      "duration_s": 0.7
     }
   ],
-  "logs": "progress/verification/20261207T001551Z/logs"
+  "logs": "progress/verification/20261207T003103Z/logs"
 }

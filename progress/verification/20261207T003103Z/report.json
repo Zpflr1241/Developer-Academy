@@ -1,0 +1,1175 @@
+{
+  "milestone": 1,
+  "complete": true,
+  "verdict": "완료",
+  "timestamp": "20261207T003103Z",
+  "commit": "4ff05c833e6ec3a04a58e34d322789cff521541d",
+  "runner": "docker",
+  "duration_s": 719.5,
+  "summary": {
+    "gates": 12,
+    "passed": 12,
+    "failed": 0,
+    "not_run": 0,
+    "checks": 207,
+    "checks_passed": 207
+  },
+  "representative_units": {
+    "unit_J04": {
+      "exercises": 8,
+      "examples": 25,
+      "mutants": 20
+    },
+    "unit_R04": {
+      "exercises": 12,
+      "examples": 31,
+      "mutants": 32
+    }
+  },
+  "gates": [
+    {
+      "id": "G01",
+      "key": "specs",
+      "title": "전체 제작 명세 문서와 작업 상태 파일",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "문서 존재: CLAUDE.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: CLAUDE.md",
+          "ok": true,
+          "detail": "4098자 (최소 1500자)"
+        },
+        {
+          "check": "자리 표시자 없음: CLAUDE.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "CLAUDE.md: 'docs/' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "CLAUDE.md: 'verify_milestone' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "CLAUDE.md: '파일 소유' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: AGENTS.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: AGENTS.md",
+          "ok": true,
+          "detail": "4173자 (최소 2500자)"
+        },
+        {
+          "check": "자리 표시자 없음: AGENTS.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "AGENTS.md: '검증' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "AGENTS.md: '체크리스트' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: README.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: README.md",
+          "ok": true,
+          "detail": "4532자 (최소 1500자)"
+        },
+        {
+          "check": "자리 표시자 없음: README.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/LEARNER_PROFILE.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/LEARNER_PROFILE.md",
+          "ok": true,
+          "detail": "3040자 (최소 1200자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/LEARNER_PROFILE.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/CURRICULUM.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/CURRICULUM.md",
+          "ok": true,
+          "detail": "119350자 (최소 3000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/CURRICULUM.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/CONTENT_SPEC.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/CONTENT_SPEC.md",
+          "ok": true,
+          "detail": "8043자 (최소 3000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/CONTENT_SPEC.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/EXERCISE_SPEC.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/EXERCISE_SPEC.md",
+          "ok": true,
+          "detail": "8800자 (최소 3000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/EXERCISE_SPEC.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/TEST_SPEC.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/TEST_SPEC.md",
+          "ok": true,
+          "detail": "7013자 (최소 2500자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/TEST_SPEC.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "docs/TEST_SPEC.md: 'stdio' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/TEST_SPEC.md: 'unit_test' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/TEST_SPEC.md: 'test_quality' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/TEST_SPEC.md: 'quiz' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/TEST_SPEC.md: '변이' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: docs/PROJECT_SPEC.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/PROJECT_SPEC.md",
+          "ok": true,
+          "detail": "3698자 (최소 2000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/PROJECT_SPEC.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/ARCHITECTURE.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/ARCHITECTURE.md",
+          "ok": true,
+          "detail": "10604자 (최소 4000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/ARCHITECTURE.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "docs/ARCHITECTURE.md: '기술 스택' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/ARCHITECTURE.md: '저장소 구조' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/ARCHITECTURE.md: '신뢰 경계' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/ARCHITECTURE.md: '채점 인터페이스' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/ARCHITECTURE.md: '라이선스' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: docs/QUALITY_GATE.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/QUALITY_GATE.md",
+          "ok": true,
+          "detail": "4444자 (최소 2000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/QUALITY_GATE.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "docs/QUALITY_GATE.md: '완료 판정' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/QUALITY_GATE.md: 'verify_milestone' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: docs/PROGRESS.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/PROGRESS.md",
+          "ok": true,
+          "detail": "9192자 (최소 1500자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/PROGRESS.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "docs/PROGRESS.md: '전체 제작 목표' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '완료된 산출물' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '검증을 완료한 산출물' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '미완료 산출물' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '기술적 부채' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '다음 작업' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "docs/PROGRESS.md: '14일 제작 일정' 기록",
+          "ok": true,
+          "detail": "해당 내용이 문서에 없다"
+        },
+        {
+          "check": "문서 존재: docs/API.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/API.md",
+          "ok": true,
+          "detail": "19376자 (최소 3000자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/API.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문서 존재: docs/AUTHORING_GUIDE.md",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "문서 분량: docs/AUTHORING_GUIDE.md",
+          "ok": true,
+          "detail": "2437자 (최소 1500자)"
+        },
+        {
+          "check": "자리 표시자 없음: docs/AUTHORING_GUIDE.md",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "기계 판독용 작업 상태 파일: progress/status.json",
+          "ok": true,
+          "detail": "파일 없음"
+        },
+        {
+          "check": "status.json 필수 항목",
+          "ok": true,
+          "detail": "누락: []"
+        },
+        {
+          "check": "status.json 작업 목록",
+          "ok": true,
+          "detail": "25개"
+        },
+        {
+          "check": "원본 명세 보존: MASTER_SPEC.md",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 0.0
+    },
+    {
+      "id": "G02",
+      "key": "curriculum_plan",
+      "title": "전체 교육과정 명세와 300문제 제작 계획",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "계획 검증기 통과 (스키마, ID, 단원별 수량, 선수 단원 DAG, 일정)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "Java 정규 실습 문제 정확히 150개",
+          "ok": true,
+          "detail": "150"
+        },
+        {
+          "check": "Rust 정규 실습 문제 정확히 150개",
+          "ok": true,
+          "detail": "150"
+        },
+        {
+          "check": "전체 300문제",
+          "ok": true,
+          "detail": "300"
+        },
+        {
+          "check": "주 유형 분포 120/48/45/36/27/24",
+          "ok": true,
+          "detail": "{\"implementation\": 120, \"concept\": 48, \"debugging\": 45, \"algorithm\": 36, \"review\": 27, \"testing\": 24}"
+        },
+        {
+          "check": "난이도 분포 60/90/90/45/15",
+          "ok": true,
+          "detail": "[60, 90, 90, 45, 15]"
+        },
+        {
+          "check": "Java 단원 24개·강의 90~120개",
+          "ok": true,
+          "detail": "단원 24, 강의 110"
+        },
+        {
+          "check": "Rust 단원 20개·강의 80~100개",
+          "ok": true,
+          "detail": "단원 20, 강의 95"
+        },
+        {
+          "check": "예제 계획 Java 150~200·Rust 120~180",
+          "ok": true,
+          "detail": "Java 184, Rust 162"
+        },
+        {
+          "check": "docs/CURRICULUM.md가 계획 데이터와 일치 (생성 문서 최신)",
+          "ok": true,
+          "detail": "docs/CURRICULUM.md 최신"
+        }
+      ],
+      "duration_s": 1.1
+    },
+    {
+      "id": "G03",
+      "key": "content_schema",
+      "title": "저장소 구조와 콘텐츠 스키마",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "스키마: unit.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: lesson.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: example.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: exercise.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: quiz.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: assessment.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: curriculum-units.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: exercise-plan.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "스키마: program.schema.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/curriculum/program.yaml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/curriculum/java/units.yaml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/curriculum/rust/units.yaml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/curriculum/java/exercise-plan.yaml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/curriculum/rust/exercise-plan.yaml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/units",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: content/assessments",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: platform/server/devacademy",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: platform/web",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: platform/runner/images",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: scripts",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: docs",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "저장소 구조: progress",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "콘텐츠 정적 검증 오류 0건 (스키마, ID 중복, 선수 학습, 내부 링크, 필수 파일, 자리 표시자)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "검증기가 심어 둔 결함을 잡아낸다 (스키마 위반, 깨진 링크, 순환, 계획 불일치, 자리 표시자, 민감 정보 등)",
+          "ok": true,
+          "detail": "37 passed in 73.90s (0:01:13)"
+        },
+        {
+          "check": "학습자 데이터와 콘텐츠 분리 (.gitignore에 /data/)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "학습자 데이터가 저장소에 추적되지 않음",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 75.9
+    },
+    {
+      "id": "G04",
+      "key": "grader",
+      "title": "Java·Rust 채점기와 격리 실행 환경",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "실행 환경 준비 (docker)",
+          "ok": true,
+          "detail": "  }, /   \"isolated\": true / }"
+        },
+        {
+          "check": "격리 실행 환경 사용 (Docker 샌드박스)",
+          "ok": true,
+          "detail": "{\"java\": true, \"rust\": true}"
+        },
+        {
+          "check": "채점기 테스트 통과 (Java·Rust × stdio·unit_test·test_quality, quiz, 컴파일 오류 판정)",
+          "ok": true,
+          "detail": "48 passed in 147.79s (0:02:27)"
+        },
+        {
+          "check": "샌드박스 보안 테스트가 건너뛰어지지 않음 (네트워크 차단, 비특권, 읽기 전용, 시간·출력·메모리·프로세스 제한, 정리)",
+          "ok": true,
+          "detail": "skipped=0"
+        },
+        {
+          "check": "채점 환경 정의: platform/runner/images/java/Dockerfile",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "채점 환경 정의: platform/runner/images/rust/Dockerfile",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "채점 환경 정의: platform/runner/images/limited-run",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "채점 환경 정의: platform/runner/lib/versions.json",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 148.9
+    },
+    {
+      "id": "G05",
+      "key": "representative_java",
+      "title": "Java 대표 단원 J04 완성",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "J04 단원 매니페스트",
+          "ok": true,
+          "detail": "unit.yaml 없음"
+        },
+        {
+          "check": "강의 6개 모두 제작",
+          "ok": true,
+          "detail": "6개"
+        },
+        {
+          "check": "정규 실습 문제 8개 모두 제작",
+          "ok": true,
+          "detail": "8개"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 2, \"implementation\": 2, \"debugging\": 1, \"algorithm\": 1, \"review\": 1, \"testing\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[3, 3, 2, 0, 0]"
+        },
+        {
+          "check": "채점 방식 4종(stdio, unit_test, test_quality, quiz)이 모두 쓰임",
+          "ok": true,
+          "detail": "['quiz', 'stdio', 'test_quality', 'unit_test']"
+        },
+        {
+          "check": "실행 가능한 예제 14개 이상",
+          "ok": true,
+          "detail": "19개"
+        },
+        {
+          "check": "의도적 오류 예제가 강의마다 1개 이상",
+          "ok": true,
+          "detail": "6개"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단·학습 후 평가 제작",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "J04 정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 실제 채점 환경에서 전체 테스트 통과 (8개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태(미완성·결함·컴파일 오류)와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (20건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (25개)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 116.7
+    },
+    {
+      "id": "G06",
+      "key": "representative_rust",
+      "title": "Rust 대표 단원 R04 완성",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "R04 단원 매니페스트",
+          "ok": true,
+          "detail": "unit.yaml 없음"
+        },
+        {
+          "check": "강의 6개 모두 제작",
+          "ok": true,
+          "detail": "6개"
+        },
+        {
+          "check": "정규 실습 문제 12개 모두 제작",
+          "ok": true,
+          "detail": "12개"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 3, \"implementation\": 4, \"debugging\": 3, \"testing\": 1, \"review\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[4, 4, 3, 1, 0]"
+        },
+        {
+          "check": "채점 방식 4종(stdio, unit_test, test_quality, quiz)이 모두 쓰임",
+          "ok": true,
+          "detail": "['quiz', 'stdio', 'test_quality', 'unit_test']"
+        },
+        {
+          "check": "실행 가능한 예제 16개 이상",
+          "ok": true,
+          "detail": "18개"
+        },
+        {
+          "check": "의도적 오류 예제가 강의마다 1개 이상",
+          "ok": true,
+          "detail": "13개"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단·학습 후 평가 제작",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "R04 정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 실제 채점 환경에서 전체 테스트 통과 (12개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태(미완성·결함·컴파일 오류)와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (32건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (31개)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 78.8
+    },
+    {
+      "id": "G07",
+      "key": "backend",
+      "title": "API 서버와 학습자 데이터 저장소",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "구성 요소: platform/server/devacademy/api",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "구성 요소: platform/server/devacademy/store",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "구성 요소: platform/server/requirements.txt",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "구성 요소: scripts/backup.py",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "Python 의존성 버전 고정 (==)",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "백엔드 테스트 파일 존재",
+          "ok": true,
+          "detail": "['test_api_content.py', 'test_api_exercises.py', 'test_api_grading.py', 'test_api_progress.py', 'test_api_rules.py', 'test_store_backup.py', 'test_store_db.py']"
+        },
+        {
+          "check": "API·저장소 테스트 통과",
+          "ok": true,
+          "detail": "101 passed in 72.33s (0:01:12)"
+        }
+      ],
+      "duration_s": 73.4
+    },
+    {
+      "id": "G08",
+      "key": "frontend",
+      "title": "웹 프런트엔드 빌드와 테스트",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "platform/web/package.json",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "npm 의존성 버전 고정 (범위 지정자 없음)",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "package-lock.json 존재",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "기술 스택: next",
+          "ok": true,
+          "detail": "16.5.0"
+        },
+        {
+          "check": "기술 스택: react",
+          "ok": true,
+          "detail": "19.3.1"
+        },
+        {
+          "check": "기술 스택: typescript",
+          "ok": true,
+          "detail": "6.0.3"
+        },
+        {
+          "check": "기술 스택: tailwindcss",
+          "ok": true,
+          "detail": "4.3.5"
+        },
+        {
+          "check": "기술 스택: @monaco-editor/react",
+          "ok": true,
+          "detail": "4.7.0"
+        },
+        {
+          "check": "기술 스택: mermaid",
+          "ok": true,
+          "detail": "12.4.1"
+        },
+        {
+          "check": "기술 스택: katex",
+          "ok": true,
+          "detail": "0.19.1"
+        },
+        {
+          "check": "npm typecheck",
+          "ok": true,
+          "detail": "> devacademy-web@0.1.0 typecheck / > tsc --noEmit"
+        },
+        {
+          "check": "npm lint",
+          "ok": true,
+          "detail": "> devacademy-web@0.1.0 lint / > eslint ."
+        },
+        {
+          "check": "npm unit_test",
+          "ok": true,
+          "detail": "      Tests  24 passed (24) /    Start at  09:39:36 /    Duration  4.44s (import 97%, transform 2%, worker 1%, tests 1%)"
+        },
+        {
+          "check": "npm build",
+          "ok": true,
+          "detail": "└ ƒ /units/[id] / ○  (Static)   prerendered as static content / ƒ  (Dynamic)  server-rendered on demand"
+        },
+        {
+          "check": "작성한 소스(src/)에 외부 CDN·글꼴·분석 도구 주소 없음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "빌드 산출물에 외부 글꼴·분석 도구 주소 없음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "Monaco 편집기를 로컬 자산(/monaco/vs)에서 불러오도록 설정",
+          "ok": true,
+          "detail": "loader.config 설정=True, public/monaco/vs/loader.js 존재=True"
+        }
+      ],
+      "duration_s": 39.2
+    },
+    {
+      "id": "G09",
+      "key": "integration",
+      "title": "교재 열람부터 제출·채점까지 통합 테스트 (P0 기능)",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "통합 테스트 실행 (실제 API 서버 프로세스 + 실제 콘텐츠 + Docker 채점)",
+          "ok": true,
+          "detail": "None"
+        },
+        {
+          "check": "통합 테스트가 격리 채점 환경에서 실행됨",
+          "ok": true,
+          "detail": "docker"
+        },
+        {
+          "check": "P0-1 전체 교육과정 및 선수 학습 관계 탐색 (2/2 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-2 이론 교재 열람 및 검색 (3/3 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-3 코드 편집 및 저장 (1/1 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-4 Java/Rust 코드 컴파일 및 실행 (3/3 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-5 자동 채점 및 테스트 결과 표시 (6/6 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-6 문제별 힌트 및 해설 열람 (2/2 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-7 학습 진도 기록 (3/3 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "P0-8 진단 평가 및 시작점 추천 (2/2 단계)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "Java·Rust 대표 단원의 모든 문제를 API로 제출해 채점 통과",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 116.7
+    },
+    {
+      "id": "G10",
+      "key": "backup_restore",
+      "title": "학습 데이터 저장 및 백업·복원",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "백업·복원 검증 단계가 실행됨",
+          "ok": true,
+          "detail": "4단계"
+        },
+        {
+          "check": "학습 데이터 백업 내보내기",
+          "ok": true,
+          "detail": "{\"drafts\": 15, \"submissions\": 41, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 12, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 48}"
+        },
+        {
+          "check": "새 환경은 비어 있고, 손상된 백업은 거부되며 데이터가 바뀌지 않는다",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "백업을 복원하면 진도·제출·초안·힌트·평가·메모가 원본과 같다",
+          "ok": true,
+          "detail": "{\"drafts\": 15, \"submissions\": 41, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 12, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 48}"
+        },
+        {
+          "check": "백업 CLI(scripts/backup.py)로 내보내기·검증·복원 왕복",
+          "ok": true,
+          "detail": "export → verify → restore(새 디렉터리) → export 결과 동일"
+        },
+        {
+          "check": "학습 데이터 저장 (초안, 진도, 제출, 메모가 저장되고 재조회됨)",
+          "ok": true,
+          "detail": "4단계 통과"
+        }
+      ],
+      "duration_s": 0.0
+    },
+    {
+      "id": "G11",
+      "key": "e2e_browser",
+      "title": "실제 브라우저 주요 사용자 흐름",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "브라우저 E2E 테스트 존재 (platform/web/e2e)",
+          "ok": true,
+          "detail": "e2e 테스트 파일 없음"
+        },
+        {
+          "check": "브라우저 E2E 통과 (실제 브라우저 + 실제 서버 + 실제 콘텐츠)",
+          "ok": true,
+          "detail": "통과 11, 실패·불안정 0, 건너뜀 0 / (node:8932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
+        },
+        {
+          "check": "건너뛴 E2E 테스트 없음",
+          "ok": true,
+          "detail": "skipped=0"
+        },
+        {
+          "check": "모든 E2E 테스트가 브라우저의 외부 도메인 요청 0건을 단언한다 (오프라인 동작)",
+          "ok": true,
+          "detail": "픽스처 단언=True, 공용 픽스처를 쓰지 않는 파일=[]"
+        },
+        {
+          "check": "E2E 시나리오: 교육과정 탐색",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 교재 열람",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 검색",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 코드 제출·채점 (Java)",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 코드 제출·채점 (Rust)",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 퀴즈",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 진단 평가·시작점 추천",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        },
+        {
+          "check": "E2E 시나리오: 백업·복원",
+          "ok": true,
+          "detail": "해당 시나리오의 통과한 테스트가 없다"
+        }
+      ],
+      "duration_s": 68.1
+    },
+    {
+      "id": "G12",
+      "key": "hygiene",
+      "title": "저장소 위생 (민감 정보, 커밋, 버전 고정, 라이선스)",
+      "status": "passed",
+      "checks": [
+        {
+          "check": "프로젝트 전용 Git 저장소",
+          "ok": true,
+          "detail": "C:\\dev\\01_personal\\learn__"
+        },
+        {
+          "check": "Git 체크포인트 (커밋 5개 이상)",
+          "ok": true,
+          "detail": "13개"
+        },
+        {
+          "check": "작업 트리의 변경 사항이 모두 커밋됨 (progress/ 제외)",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "개인정보·자격증명으로 보이는 문자열 없음 (추적 파일 전체)",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "학습자 데이터·환경 파일·DB 파일이 추적되지 않음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "빈 파일 없음",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "채점기 외부 의존성의 버전·체크섬·라이선스 기록",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "의존성 라이선스 표 (docs/ARCHITECTURE.md)",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "duration_s": 0.7
+    }
+  ],
+  "logs": "progress/verification/20261207T003103Z/logs"
+}

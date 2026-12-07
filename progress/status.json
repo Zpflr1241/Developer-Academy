@@ -3,9 +3,10 @@
   "updated": "2026-12-07",
   "goal": {
     "final": "외부 AI 없이 26주 독학이 가능한 Java·Rust 교육과정(정규 실습 문제 300개, 단원 44개, 프로젝트 12개)과 개인용 웹 학습 플랫폼",
-    "current_milestone": "M1",
+    "current_milestone": "M2",
     "milestone_definition": "명세 확정, 저장소 구조와 스키마, 플랫폼 P0, Java·Rust 채점기, 대표 단원 J04·R04, 실제 콘텐츠 통합 테스트, 백업·복원 검증",
-    "completion_rule": "scripts/verify_milestone.py 12개 게이트 전부 통과 (progress/milestone1.json)"
+    "completion_rule": "scripts/verify_milestone.py 12개 게이트 전부 통과 (progress/milestone1.json)",
+    "last_completed_milestone": "M1"
   },
   "decisions": [
     {
@@ -63,8 +64,8 @@
     {
       "id": "M1",
       "title": "수직 슬라이스",
-      "status": "in_progress",
-      "verified": false
+      "status": "complete",
+      "verified": true
     },
     {
       "id": "M2",
@@ -328,10 +329,11 @@
     "강의의 설명용 코드 조각과 참고 URL은 자동 검증 대상이 아님"
   ],
   "next_actions": [
-    "M1 판정이 완료가 아니면 실패 게이트 해결",
-    "J01~J03 제작 배치 (문제 17, 강의 13)",
+    "J01~J03 제작 배치 (문제 17, 강의 13). J01에 플랫폼 사용법과 테스트 결과 읽는 법 포함",
     "R01~R03 제작 배치 (문제 17, 강의 13)",
-    "integration 채점 방식과 외부 의존성 이미지 설계"
+    "J05~J08, J09~J12 제작 배치",
+    "integration 채점 방식과 외부 의존성 샌드박스 이미지 설계 (J16·R13 이후 단원 선행 조건)",
+    "P1 기능 중 오답 노트와 누적 복습 일정"
   ],
   "subagents": [
     {
@@ -386,7 +388,52 @@
     }
   ],
   "evidence": {
-    "verdict": "미실행",
-    "note": "scripts/verify_milestone.py 전체 실행 후 scripts/update_progress.py가 갱신한다"
+    "milestone_report": "progress/milestone1.json",
+    "latest_run": "progress/verification/20261207T003103Z/report.json",
+    "logs": "progress/verification/20261207T003103Z/logs",
+    "timestamp": "20261207T003103Z",
+    "commit": "4ff05c833e6ec3a04a58e34d322789cff521541d",
+    "runner": "docker",
+    "verdict": "완료",
+    "gates_passed": 12,
+    "gates_total": 12,
+    "checks_passed": 207,
+    "checks_total": 207,
+    "gates": {
+      "G01": "passed",
+      "G02": "passed",
+      "G03": "passed",
+      "G04": "passed",
+      "G05": "passed",
+      "G06": "passed",
+      "G07": "passed",
+      "G08": "passed",
+      "G09": "passed",
+      "G10": "passed",
+      "G11": "passed",
+      "G12": "passed"
+    }
+  },
+  "verification_history": [
+    {
+      "timestamp": "20261207T001551Z",
+      "commit": "3916fc5",
+      "verdict": "미완료",
+      "gates_passed": 11,
+      "checks": "206/207",
+      "note": "G12: 검증기 테스트 소스의 가짜 연락처 문자열을 민감 정보 검사가 검출"
+    },
+    {
+      "timestamp": "20261207T003103Z",
+      "commit": "4ff05c8",
+      "verdict": "완료",
+      "gates_passed": 12,
+      "checks": "207/207",
+      "note": "가짜 연락처를 실행 시점에 조립하도록 테스트 수정, 검사 보고서가 검출 값을 옮겨 적지 않도록 수정 후 재실행"
+    }
+  ],
+  "reports": {
+    "milestone1": "progress/reports/milestone1-report.md",
+    "independent_review": "progress/review/2026-12-07-m1-independent-review.md"
   }
 }
