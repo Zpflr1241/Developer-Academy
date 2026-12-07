@@ -389,10 +389,10 @@
   ],
   "evidence": {
     "milestone_report": "progress/milestone1.json",
-    "latest_run": "progress/verification/20261207T003103Z/report.json",
-    "logs": "progress/verification/20261207T003103Z/logs",
-    "timestamp": "20261207T003103Z",
-    "commit": "4ff05c833e6ec3a04a58e34d322789cff521541d",
+    "latest_run": "progress/verification/20261207T004653Z/report.json",
+    "logs": "progress/verification/20261207T004653Z/logs",
+    "timestamp": "20261207T004653Z",
+    "commit": "5586c5fccf7666126c5ee015c98eb11337b8484a",
     "runner": "docker",
     "verdict": "완료",
     "gates_passed": 12,
@@ -430,6 +430,14 @@
       "gates_passed": 12,
       "checks": "207/207",
       "note": "가짜 연락처를 실행 시점에 조립하도록 테스트 수정, 검사 보고서가 검출 값을 옮겨 적지 않도록 수정 후 재실행"
+    },
+    {
+      "timestamp": "20261207T004653Z",
+      "commit": "5586c5f",
+      "verdict": "완료",
+      "gates_passed": 12,
+      "checks": "207/207",
+      "note": "디자인 검사 지적 2건(한쪽 면 강조 테두리) 수정 후 전체 재판정"
     }
   ],
   "reports": {
