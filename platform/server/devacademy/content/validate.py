@@ -34,6 +34,10 @@ PLAN_STARTER_TO_STATE = {
 PLACEHOLDER = re.compile(r"\bTODO\b|\bTBD\b|\bFIXME\b|\bXXX\b|작성 예정|추후 작성|추후 보완|lorem ipsum", re.IGNORECASE)
 # 시작 코드의 미구현 표시(todo!("구현하세요"))는 자리 표시자가 아니다
 PLACEHOLDER_OK = re.compile(r"todo!\(")
+# 텍스트 콘텐츠에 있어서는 안 되는 문자: 탭·줄바꿈을 뺀 제어 문자, 대체 문자(U+FFFD), 비문자(U+FFFE, U+FFFF).
+# 편집 도구가 이스케이프 표기(정규식의 단어 경계, 유니코드 이스케이프 등)를 실제 문자로 바꿔 저장한 흔적을 잡는다.
+# 이 정의 자체가 같은 문제를 겪지 않도록 코드 포인트 번호로 조립한다.
+STRAY_CHARS = re.compile("[" + "".join(chr(c) for c in (*range(0x00, 0x09), 0x0B, 0x0C, *range(0x0E, 0x20), 0x7F, 0xFFFD, 0xFFFE, 0xFFFF)) + "]")
 SENSITIVE = [
     (re.compile(r"[A-Za-z0-9._%+-]+@(?!example\.(?:com|org|net)\b)[A-Za-z0-9.-]+\.(?:com|net|org|kr|io)\b"), "이메일 주소로 보이는 문자열"),
     (re.compile(r"\b01[016789]-?\d{3,4}-?\d{4}\b"), "휴대전화 번호로 보이는 문자열"),
@@ -649,6 +653,11 @@ class Validator:
             except UnicodeDecodeError:
                 self.err(p, "UTF-8로 읽을 수 없다")
                 continue
+            stray = STRAY_CHARS.search(text)
+            if stray:
+                line_no = text.count("\n", 0, stray.start()) + 1
+                self.err(p, f"{line_no}행: 제어 문자 또는 비문자 U+{ord(stray.group(0)):04X}가 있다 "
+                            "(이스케이프 표기가 실제 문자로 바뀌어 저장되지 않았는지 확인한다)")
             for line_no, line in enumerate(text.split("\n"), 1):
                 if PLACEHOLDER.search(line) and not PLACEHOLDER_OK.search(line):
                     self.err(p, f"{line_no}행: 자리 표시자 문구가 남아 있다: {line.strip()[:60]}")

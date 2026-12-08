@@ -415,8 +415,11 @@ def g_integration(ctx: Context) -> list[dict]:
         failing = [s["name"] + ": " + s["detail"][:200] for s in rep.get("steps", []) if s["feature"] == fid and not s["ok"]]
         check(c, f"{fid} {f.get('title', '')} ({f.get('passed', 0)}/{f.get('steps', 0)} 단계)", f.get("ok") is True, "; ".join(failing[:3]))
     flow = [s for s in rep.get("steps", []) if "모범 답안이 API 제출에서 통과" in s["name"]]
-    check(c, "Java·Rust 대표 단원의 모든 문제를 API로 제출해 채점 통과", len(flow) == 2 and all(s["ok"] for s in flow),
-          "; ".join(s["detail"][:200] for s in flow if not s["ok"]))
+    authored = sorted(p.parent.name for p in (ROOT / "content" / "units").glob("*/*/unit.yaml"))
+    covered = sorted(s["name"].split()[0] for s in flow)
+    check(c, f"제작된 단원 {len(authored)}개(대표 단원 J04·R04 포함)의 모든 문제를 API로 제출해 채점 통과",
+          covered == authored and set(REPRESENTATIVE.values()) <= set(covered) and all(s["ok"] for s in flow),
+          f"제출 확인된 단원 {covered}; " + "; ".join(s["detail"][:200] for s in flow if not s["ok"]))
     return c
 
 

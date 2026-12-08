@@ -5,8 +5,8 @@ API 서버를 임시 학습 데이터 디렉터리로 실제 프로세스로 띄
 "교육과정 탐색 → 교재 열람·검색 → 코드 편집·저장 → 컴파일·실행 → 제출·자동 채점 → 힌트·해설 →
 진도 기록 → 진단 평가·시작점 추천 → 백업·복원"의 전체 흐름을 검증한다.
 
-대표 단원(J04, R04)의 **모든** 정규 실습 문제를 API로 제출해 모범 답안은 통과하고 시작 코드는
-통과하지 못하는지 확인한다. 채점은 실제 채점 환경(Docker 샌드박스)에서 수행한다.
+제작된 모든 단원의 **모든** 정규 실습 문제를 API로 제출해 모범 답안은 통과하고 시작 코드는
+통과하지 못하는지 확인한다. 힌트·해설·평가 같은 세부 흐름은 대표 단원(J04, R04)으로 확인한다. 채점은 실제 채점 환경(Docker 샌드박스)에서 수행한다.
 
     python scripts/integration_test.py [--json 결과파일] [--runner docker|local-unsafe] [--keep]
 
@@ -37,7 +37,7 @@ import httpx  # noqa: E402
 from devacademy.content.repository import ContentRepository  # noqa: E402
 
 PYTHON = SERVER_DIR / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-UNITS = ["J04", "R04"]
+REPRESENTATIVE = ["J04", "R04"]  # 세부 흐름(힌트, 해설, 평가, 메모)을 확인하는 단원
 P0 = {
     "P0-1": "전체 교육과정 및 선수 학습 관계 탐색",
     "P0-2": "이론 교재 열람 및 검색",
@@ -137,6 +137,9 @@ def correct_quiz_answers(questions: list[dict]) -> dict:
 
 
 def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner) -> None:
+    UNITS = sorted(repo.units)  # 제작된 모든 단원
+    assert set(REPRESENTATIVE) <= set(UNITS), f"대표 단원이 제작되어 있지 않다: {UNITS}"
+    planned_only = next((uid for uid in repo.unit_plans if uid not in repo.units), None)
     data1 = workdir / "data1"
     data1.mkdir()
     srv = Server(data1, runner_mode, workdir / "server1.log")
@@ -176,14 +179,16 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
                 assert all(x["available"] for x in u["lessons"] + u["exercises"]), uid
                 assert {p["id"] for p in u["prerequisite_units"]} == set(plan["prerequisites"])
                 assert {a["kind"] for a in u["assessments"]} == {"unit_pre", "unit_post"}
-            planned = ok(c.get("/api/units/J05"))
-            assert planned["available"] is False and len(planned["exercises"]) == 8
-            assert not any(x["available"] for x in planned["exercises"])
+            if planned_only:
+                planned = ok(c.get(f"/api/units/{planned_only}"))
+                assert planned["available"] is False
+                assert len(planned["exercises"]) == repo.unit_plans[planned_only]["exercise_count"]
+                assert not any(x["available"] for x in planned["exercises"])
             ok(c.get("/api/units/J99"), 404)
 
         # ── P0-2 교재 ──
         lesson_examples: list[tuple[str, dict]] = []
-        with t.step("P0-2", "대표 단원의 모든 강의 열람"):
+        with t.step("P0-2", f"제작된 단원 {len(UNITS)}개의 모든 강의 열람"):
             for uid in UNITS:
                 for lesson in repo.unit_lessons(uid):
                     doc = ok(c.get(f"/api/lessons/{lesson.id}"))
@@ -196,7 +201,8 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
                         lesson_examples.append((xid, ex))
             first = ok(c.get("/api/lessons/J04-L01"))
             assert first["prev"] is None and first["next"]["id"] == "J04-L02"
-            ok(c.get("/api/lessons/J05-L01"), 404)
+            if planned_only:
+                ok(c.get(f"/api/lessons/{planned_only}-L01"), 404)
         with t.step("P0-2", "강의 예제 실행 (Java·Rust, 정상·오류 예제)") as s:
             picks = []
             for lang in ("java", "rust"):
@@ -389,13 +395,13 @@ def run_flow(repo: ContentRepository, runner_mode: str, workdir: Path, t: Runner
         with ThreadPoolExecutor(max_workers=2) as pool:
             starter_results = list(pool.map(submit_starter, [e for e in code_exercises if e.id not in (java_ex.id,)]))
             solution_results = list(pool.map(submit_solution, all_exercises))
-        with t.step("P0-5", f"대표 단원 시작 코드 {len(starter_results)}개는 API 제출에서 통과하지 못한다") as s:
+        with t.step("P0-5", f"제작된 단원의 시작 코드 {len(starter_results)}개는 API 제출에서 통과하지 못한다") as s:
             bad = [f"{i}: {d}" for i, good, d in starter_results if not good]
             assert not bad, bad
             s.detail = f"{len(starter_results)}개 확인"
-        for lang, prefix in (("Java", "J04"), ("Rust", "R04")):
-            mine = [x for x in solution_results if x[0].startswith(prefix)]
-            with t.step("P0-5", f"{lang} 대표 단원 {prefix}의 모든 문제({len(mine)}개) 모범 답안이 API 제출에서 통과한다") as s:
+        for prefix in UNITS:
+            mine = [x for x in solution_results if x[0].startswith(prefix + "-")]
+            with t.step("P0-5", f"{prefix} 단원의 모든 문제({len(mine)}개) 모범 답안이 API 제출에서 통과한다") as s:
                 assert len(mine) == repo.unit_plans[prefix]["exercise_count"], f"{len(mine)}개만 제출됨"
                 bad = [f"{i}: {d}" for i, good, d in mine if not good]
                 assert not bad, bad

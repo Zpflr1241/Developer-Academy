@@ -170,6 +170,20 @@ def test_empty_file_is_caught(tree: Path):
     assert_caught(tree, r"J04-E02/wrong-answers\.md.*빈 파일")
 
 
+def test_control_character_from_mangled_escape_is_caught(tree: Path):
+    """정규식의 단어 경계 표기가 백스페이스 문자로 바뀌어 저장된 경우를 잡는다."""
+    target = tree / UDIR / "exercises" / "J04-E02" / "statement.md"
+    edit(target, lambda s: s + "\n패턴: " + chr(0x08) + "else" + chr(0x08) + "\n")
+    assert_caught(tree, r"J04-E02/statement\.md.*제어 문자 또는 비문자 U\+0008")
+
+
+def test_noncharacter_from_mangled_unicode_escape_is_caught(tree: Path):
+    """유니코드 이스케이프가 실제 문자(U+FFFF)로 바뀌어 저장된 경우를 잡는다."""
+    target = next((tree / UDIR / "lessons" / "J04-L04" / "examples").glob("*/Main.java"))
+    edit(target, lambda s: s + "\n// char max = '" + chr(0xFFFF) + "';\n")
+    assert_caught(tree, r"Main\.java.*제어 문자 또는 비문자 U\+FFFF")
+
+
 def test_sensitive_data_is_caught(tree: Path):
     # 가짜 연락처는 실행 시점에 조립한다. 저장소에는 연락처처럼 보이는 문자열을 남기지 않는다
     # (저장소 전체의 민감 정보 검사에 예외 목록을 두지 않기 위해서다).

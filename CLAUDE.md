@@ -5,7 +5,7 @@
 ## 세션을 시작하면
 
 1. `docs/PROGRESS.md`와 `progress/status.json`을 읽어 현재 마일스톤, 완료·검증된 산출물, 다음 작업을 확인한다.
-2. `python scripts/verify_milestone.py --list`로 게이트 목록을 보고, 가장 최근 판정은 `progress/milestone1.json`에서 확인한다.
+2. `python scripts/verify_milestone.py --list`로 게이트 목록을 보고, 가장 최근 판정은 `progress/milestone1.json`에서 확인한다. 단원별 제작 상태는 `python scripts/verify_units.py --list`와 `progress/units.json`에서 확인한다.
 3. 이미 검증된 산출물을 다시 만들지 않는다. 다음 작업 목록의 맨 위부터 이어서 진행한다.
 
 ## 세부 명세 위치
@@ -62,6 +62,7 @@ cd platform/server && .venv/Scripts/python.exe -m devacademy.runner.cli unit J04
 cd platform/server && .venv/Scripts/python.exe -m pytest tests -q                  # 서버·채점기 테스트
 cd platform/web && npm run typecheck && npm run lint && npm run build              # 프런트엔드
 platform/server/.venv/Scripts/python.exe scripts/integration_test.py              # 실제 콘텐츠 통합 테스트
+platform/server/.venv/Scripts/python.exe scripts/verify_units.py J01 J02           # 단원 제작 완료 판정 (--list: 단원별 상태)
 platform/server/.venv/Scripts/python.exe scripts/verify_milestone.py              # 마일스톤 판정
 ```
 
