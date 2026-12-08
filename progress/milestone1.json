@@ -2,10 +2,10 @@
   "milestone": 1,
   "complete": true,
   "verdict": "완료",
-  "timestamp": "20261208T020456Z",
-  "commit": "ab838652083fd50a8f4166c9c3c849f5b4d38471",
+  "timestamp": "20261208T040214Z",
+  "commit": "d5db14762504a60eeda5d1f3a41d71314690af3c",
   "runner": "docker",
-  "duration_s": 993.7,
+  "duration_s": 940.7,
   "summary": {
     "gates": 12,
     "passed": 12,
@@ -291,7 +291,7 @@
         {
           "check": "문서 분량: docs/PROGRESS.md",
           "ok": true,
-          "detail": "16434자 (최소 1500자)"
+          "detail": "16371자 (최소 1500자)"
         },
         {
           "check": "자리 표시자 없음: docs/PROGRESS.md",
@@ -384,7 +384,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 0.0
+      "duration_s": 0.1
     },
     {
       "id": "G02",
@@ -443,7 +443,7 @@
           "detail": "docs/CURRICULUM.md 최신"
         }
       ],
-      "duration_s": 1.1
+      "duration_s": 1.7
     },
     {
       "id": "G03",
@@ -569,7 +569,7 @@
         {
           "check": "검증기가 심어 둔 결함을 잡아낸다 (스키마 위반, 깨진 링크, 순환, 계획 불일치, 자리 표시자, 민감 정보 등)",
           "ok": true,
-          "detail": "41 passed in 58.70s"
+          "detail": "41 passed in 130.91s (0:02:10)"
         },
         {
           "check": "학습자 데이터와 콘텐츠 분리 (.gitignore에 /data/)",
@@ -582,7 +582,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 61.1
+      "duration_s": 140.6
     },
     {
       "id": "G04",
@@ -603,7 +603,7 @@
         {
           "check": "채점기 테스트 통과 (Java·Rust × stdio·unit_test·test_quality, quiz, 컴파일 오류 판정)",
           "ok": true,
-          "detail": "51 passed in 127.82s (0:02:07)"
+          "detail": "52 passed in 114.46s (0:01:54)"
         },
         {
           "check": "샌드박스 보안 테스트가 건너뛰어지지 않음 (네트워크 차단, 비특권, 읽기 전용, 시간·출력·메모리·프로세스 제한, 정리)",
@@ -631,7 +631,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 128.9
+      "duration_s": 117.0
     },
     {
       "id": "G05",
@@ -720,7 +720,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 152.7
+      "duration_s": 137.2
     },
     {
       "id": "G06",
@@ -809,7 +809,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 101.8
+      "duration_s": 87.1
     },
     {
       "id": "G07",
@@ -850,10 +850,10 @@
         {
           "check": "API·저장소 테스트 통과",
           "ok": true,
-          "detail": "101 passed in 107.15s (0:01:47)"
+          "detail": "101 passed in 71.41s (0:01:11)"
         }
       ],
-      "duration_s": 108.3
+      "duration_s": 72.3
     },
     {
       "id": "G08",
@@ -924,7 +924,7 @@
         {
           "check": "npm unit_test",
           "ok": true,
-          "detail": "      Tests  24 passed (24) /    Start at  11:14:35 /    Duration  5.53s (import 94%, transform 3%, worker 1%, tests 1%)"
+          "detail": "      Tests  24 passed (24) /    Start at  13:11:57 /    Duration  5.43s (import 97%, transform 2%, worker 1%, tests 1%)"
         },
         {
           "check": "npm build",
@@ -947,7 +947,7 @@
           "detail": "loader.config 설정=True, public/monaco/vs/loader.js 존재=True"
         }
       ],
-      "duration_s": 55.0
+      "duration_s": 51.1
     },
     {
       "id": "G09",
@@ -986,7 +986,7 @@
           "detail": ""
         },
         {
-          "check": "P0-5 자동 채점 및 테스트 결과 표시 (9/9 단계)",
+          "check": "P0-5 자동 채점 및 테스트 결과 표시 (12/12 단계)",
           "ok": true,
           "detail": ""
         },
@@ -1006,12 +1006,12 @@
           "detail": ""
         },
         {
-          "check": "제작된 단원 5개(대표 단원 J04·R04 포함)의 모든 문제를 API로 제출해 채점 통과",
+          "check": "제작된 단원 8개(대표 단원 J04·R04 포함)의 모든 문제를 API로 제출해 채점 통과",
           "ok": true,
-          "detail": "제출 확인된 단원 ['J01', 'J02', 'J03', 'J04', 'R04']; "
+          "detail": "제출 확인된 단원 ['J01', 'J02', 'J03', 'J04', 'R01', 'R02', 'R03', 'R04']; "
         }
       ],
-      "duration_s": 242.5
+      "duration_s": 213.0
     },
     {
       "id": "G10",
@@ -1027,7 +1027,7 @@
         {
           "check": "학습 데이터 백업 내보내기",
           "ok": true,
-          "detail": "{\"drafts\": 27, \"submissions\": 74, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 25, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 81}"
+          "detail": "{\"drafts\": 40, \"submissions\": 107, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 38, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 114}"
         },
         {
           "check": "새 환경은 비어 있고, 손상된 백업은 거부되며 데이터가 바뀌지 않는다",
@@ -1037,7 +1037,7 @@
         {
           "check": "백업을 복원하면 진도·제출·초안·힌트·평가·메모가 원본과 같다",
           "ok": true,
-          "detail": "{\"drafts\": 27, \"submissions\": 74, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 25, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 81}"
+          "detail": "{\"drafts\": 40, \"submissions\": 107, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 38, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 114}"
         },
         {
           "check": "백업 CLI(scripts/backup.py)로 내보내기·검증·복원 왕복",
@@ -1066,7 +1066,7 @@
         {
           "check": "브라우저 E2E 통과 (실제 브라우저 + 실제 서버 + 실제 콘텐츠)",
           "ok": true,
-          "detail": "통과 17, 실패·불안정 0, 건너뜀 0 / (node:7236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
+          "detail": "통과 20, 실패·불안정 0, 건너뜀 0 / (node:27968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "check": "건너뛴 E2E 테스트 없음",
@@ -1119,7 +1119,7 @@
           "detail": "해당 시나리오의 통과한 테스트가 없다"
         }
       ],
-      "duration_s": 140.6
+      "duration_s": 117.1
     },
     {
       "id": "G12",
@@ -1135,7 +1135,7 @@
         {
           "check": "Git 체크포인트 (커밋 5개 이상)",
           "ok": true,
-          "detail": "28개"
+          "detail": "35개"
         },
         {
           "check": "작업 트리의 변경 사항이 모두 커밋됨 (progress/ 제외)",
@@ -1168,8 +1168,8 @@
           "detail": ""
         }
       ],
-      "duration_s": 1.7
+      "duration_s": 3.4
     }
   ],
-  "logs": "progress/verification/20261208T020456Z/logs"
+  "logs": "progress/verification/20261208T040214Z/logs"
 }

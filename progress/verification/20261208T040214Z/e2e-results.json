@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\dev\\01_personal\\learn__\\platform\\web\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=line,json"
+    ],
+    "configFile": "C:\\dev\\01_personal\\learn__\\platform\\web\\playwright.config.ts",
+    "rootDir": "C:/dev/01_personal/learn__/platform/web/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/dev/01_personal/learn__/platform/web/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/dev/01_personal/learn__/platform/web/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 480000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\dev\\01_personal\\learn__\\platform\\web\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e",
+        "snapshotDir": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 480000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3100",
+          "channel": "msedge",
+          "headless": true,
+          "acceptDownloads": true,
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          },
+          "locale": "ko-KR",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "line"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "browse.spec.ts",
+      "file": "browse.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "1. 교육과정 탐색: 두 트랙, J04 선택 시 선수 단원 J03 강조, 단원 상세 이동",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:09.171Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c72c9889f434a3c409e-93d38d50306a68746119",
+          "file": "browse.spec.ts",
+          "line": 5,
+          "column": 1
+        },
+        {
+          "title": "2-1. 교재 열람(Java J04-L02): 본문, 코드, Mermaid, 예제 실행, 완료 표시 유지",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4688,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:11.365Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c72c9889f434a3c409e-4c32e97b639f82980eee",
+          "file": "browse.spec.ts",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "2-2. 교재 열람(Rust R04-L03): 본문 렌더링과 오류 예제 실행",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2856,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:16.071Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c72c9889f434a3c409e-b3251ee781db8b683583",
+          "file": "browse.spec.ts",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "3. 검색: '별칭' 검색 → 결과에서 강의로 이동",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1639,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:18.944Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5c72c9889f434a3c409e-d18bc58f8e19aee10df8",
+          "file": "browse.spec.ts",
+          "line": 94,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "exercise.spec.ts",
+      "file": "exercise.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "4. 코드 문제(Java J04-E02): 초안 저장 → 실패 제출 → 힌트 → 모범 답안 통과 → 해설 열림",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20417,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:20.618Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9bb080cafa7995fd41c-aa50f66509368e09d2e7",
+          "file": "exercise.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "5. 코드 문제(Rust R04-E03): 모범 답안 제출 → 통과",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7368,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[e2e] R04-E03 제출 응답 시간: 4.7초\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:41.049Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9bb080cafa7995fd41c-e0aadf52d03139d5a31e",
+          "file": "exercise.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "4-2. 표준 입출력 문제(Java J04-E05): 표준 입력으로 실행 → 기대·실제 출력 비교",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:48.434Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9bb080cafa7995fd41c-24baa18a43bdf39659b0",
+          "file": "exercise.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "8. 진도: 대시보드에 통과한 문제 수 반영",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:52.913Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\dev\\01_personal\\learn__\\platform\\web\\e2e\\exercise.spec.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b9bb080cafa7995fd41c-25471a8e7a85bd20c4b3",
+          "file": "exercise.spec.ts",
+          "line": 137,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "lessons-render.spec.ts",
+      "file": "lessons-render.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "2-3. 강의 렌더링 점검 대상: 제작된 단원과 강의가 있다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 222,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:16:53.698Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-a2213609cf4e28424c9b",
+          "file": "lessons-render.spec.ts",
+          "line": 37,
+          "column": 1
+        },
+        {
+          "title": "2-3. 강의 렌더링(J01): 강의 4개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "J01-L01",
+                      "duration": 1911
+                    },
+                    {
+                      "title": "J01-L02",
+                      "duration": 873
+                    },
+                    {
+                      "title": "J01-L03",
+                      "duration": 910
+                    },
+                    {
+                      "title": "J01-L04",
+                      "duration": 1026
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:16:53.932Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-962056e5da250d16e6b2",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(J02): 강의 5개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 285000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6516,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "J02-L01",
+                      "duration": 1512
+                    },
+                    {
+                      "title": "J02-L02",
+                      "duration": 979
+                    },
+                    {
+                      "title": "J02-L03",
+                      "duration": 1240
+                    },
+                    {
+                      "title": "J02-L04",
+                      "duration": 1197
+                    },
+                    {
+                      "title": "J02-L05",
+                      "duration": 1314
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:16:58.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-5d89940bdde2f90d9f56",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(J03): 강의 4개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "J03-L01",
+                      "duration": 1830
+                    },
+                    {
+                      "title": "J03-L02",
+                      "duration": 1560
+                    },
+                    {
+                      "title": "J03-L03",
+                      "duration": 1074
+                    },
+                    {
+                      "title": "J03-L04",
+                      "duration": 1242
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:05.415Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-27ad3bdce42e22da8e6d",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(J04): 강의 6개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 330000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6836,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "J04-L01",
+                      "duration": 1343
+                    },
+                    {
+                      "title": "J04-L02",
+                      "duration": 985
+                    },
+                    {
+                      "title": "J04-L03",
+                      "duration": 1419
+                    },
+                    {
+                      "title": "J04-L04",
+                      "duration": 1195
+                    },
+                    {
+                      "title": "J04-L05",
+                      "duration": 951
+                    },
+                    {
+                      "title": "J04-L06",
+                      "duration": 700
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:11.400Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-62ddbe155fdffecf663f",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(R01): 강의 5개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 285000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5696,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R01-L01",
+                      "duration": 1134
+                    },
+                    {
+                      "title": "R01-L02",
+                      "duration": 766
+                    },
+                    {
+                      "title": "R01-L03",
+                      "duration": 955
+                    },
+                    {
+                      "title": "R01-L04",
+                      "duration": 1492
+                    },
+                    {
+                      "title": "R01-L05",
+                      "duration": 1103
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:18.248Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-1807fad25bd9d782970b",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(R02): 강의 4개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R02-L01",
+                      "duration": 2576
+                    },
+                    {
+                      "title": "R02-L02",
+                      "duration": 1251
+                    },
+                    {
+                      "title": "R02-L03",
+                      "duration": 1215
+                    },
+                    {
+                      "title": "R02-L04",
+                      "duration": 1114
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:23.961Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-0513a905b229a8d2a2ea",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(R03): 강의 4개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R03-L01",
+                      "duration": 2040
+                    },
+                    {
+                      "title": "R03-L02",
+                      "duration": 1038
+                    },
+                    {
+                      "title": "R03-L03",
+                      "duration": 1182
+                    },
+                    {
+                      "title": "R03-L04",
+                      "duration": 1152
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:30.456Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-812eb9f4ad971276602e",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        },
+        {
+          "title": "2-3. 강의 렌더링(R04): 강의 6개의 도식·수식·예제가 오류 없이 그려진다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 330000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7307,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R04-L01",
+                      "duration": 1946
+                    },
+                    {
+                      "title": "R04-L02",
+                      "duration": 1117
+                    },
+                    {
+                      "title": "R04-L03",
+                      "duration": 1011
+                    },
+                    {
+                      "title": "R04-L04",
+                      "duration": 929
+                    },
+                    {
+                      "title": "R04-L05",
+                      "duration": 834
+                    },
+                    {
+                      "title": "R04-L06",
+                      "duration": 1166
+                    }
+                  ],
+                  "startTime": "2026-12-08T04:17:36.166Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1bed167247b2dcb925c-1057620c3f6c7c02799e",
+          "file": "lessons-render.spec.ts",
+          "line": 43,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "quiz-assessment-backup.spec.ts",
+      "file": "quiz-assessment-backup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "6. 퀴즈(J04-E01): 응답 → 제출 → 문항별 결과",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1903,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:17:43.530Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e32afd0849eafa8189e-45241926d16e011ac066",
+          "file": "quiz-assessment-backup.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "7. 진단 평가(DIAG-JAVA): 일부 응답 → 점수와 시작점 추천",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3217,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:17:45.452Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e32afd0849eafa8189e-01a830dbc637403c248d",
+          "file": "quiz-assessment-backup.spec.ts",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "9. 백업·복원: 내려받기 → 형식·체크섬 확인 → 복원 업로드 → 결과와 건수",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 480000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1442,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-08T04:17:48.684Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6e32afd0849eafa8189e-69cf1e355962b4268948",
+          "file": "quiz-assessment-backup.spec.ts",
+          "line": 66,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T04:15:57.496Z",
+    "duration": 114317.906,
+    "expected": 20,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

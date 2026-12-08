@@ -83,8 +83,9 @@
     {
       "id": "M4",
       "title": "Rust 전체 (R01~R03, R05~R20)",
-      "status": "not_started",
-      "verified": false
+      "status": "in_progress",
+      "verified": false,
+      "note": "진입 단원 R01~R03 완료 (단원 판정, 새 단원을 포함한 M1 게이트 재판정 통과). R05~R20 남음"
     },
     {
       "id": "M5",
@@ -254,8 +255,14 @@
       "id": "T40",
       "milestone": "M4",
       "title": "R01~R03 제작",
-      "owner": "미배정",
-      "status": "todo"
+      "owner": "총괄 + 제작 에이전트 10 + 독립 검증 에이전트 6",
+      "status": "done",
+      "issue": "SUL-176",
+      "evidence": [
+        "progress/verification/20261208T035554Z/units-report.json",
+        "progress/verification/20261208T040214Z/report.json"
+      ],
+      "note": "단원 판정 R01·R02·R03 각 24/24 (Docker, 커밋된 상태 15949f9). 새 단원을 포함한 verify_milestone 전체 12/12 통과 (d5db147)"
     },
     {
       "id": "T41",
@@ -316,15 +323,15 @@
     "API 서버, 학습자 데이터 저장소, 백업·복원(API, CLI)",
     "웹 프런트엔드 P0 화면, 브라우저 E2E",
     "검증 스크립트: check_curriculum_plan, validate_content, integration_test, verify_milestone",
-    "단원 J01 (강의 4, 문제 4, 평가 2), J02 (강의 5, 문제 6, 평가 2), J03 (강의 4, 문제 7, 평가 2), J04 (강의 6, 문제 8, 평가 2), R04 (강의 6, 문제 12, 평가 2)",
+    "단원 J01 (강의 4, 문제 4, 평가 2), J02 (강의 5, 문제 6, 평가 2), J03 (강의 4, 문제 7, 평가 2), J04 (강의 6, 문제 8, 평가 2), R01 (강의 5, 문제 4, 평가 2), R02 (강의 4, 문제 6, 평가 2), R03 (강의 4, 문제 7, 평가 2), R04 (강의 6, 문제 12, 평가 2)",
     "단원 완료 판정 스크립트 verify_units.py, 제작된 모든 단원 대상 통합 테스트, 브라우저 강의 렌더링 점검"
   ],
   "verified": "evidence.gates에서 passed인 게이트에 대응하는 산출물 (docs/PROGRESS.md 4절의 대응표)",
   "incomplete": [
     {
-      "item": "Java 단원 20개(J05~J24), Rust 단원 19개의 강의·문제·평가 (문제 263개, 강의 180개)",
+      "item": "Java 단원 20개(J05~J24), Rust 단원 16개(R05~R20)의 강의·문제·평가 (문제 246개, 강의 167개)",
       "reason": "M2~M4 범위",
-      "next": "T40, T21부터"
+      "next": "T21부터"
     },
     {
       "item": "프로젝트 12개, 중간·최종 평가 10회, 보충 교재 11종",
@@ -354,8 +361,9 @@
     "J03-E07의 난이도(Lv.3)가 강의 예제 때문에 낮게 체감될 수 있음"
   ],
   "next_actions": [
-    "R01~R03 제작 배치 (문제 17, 강의 13)",
-    "J05~J08, J09~J12 제작 배치",
+    "J05~J08 제작 배치 (M2 2차)",
+    "R05~R08 제작 배치",
+    "J09~J12 제작 배치",
     "integration 채점 방식과 외부 의존성 샌드박스 이미지 설계 (J16·R13 이후 단원 선행 조건)",
     "통합 테스트·렌더링 점검의 실행 범위 옵션 (단원 15개를 넘기 전)",
     "P1 기능 중 오답 노트와 누적 복습 일정"
@@ -420,14 +428,24 @@
       "role": "M2 1차 배치 독립 검증 6개 (단원별 강의 1, 문제+평가 1)",
       "model": "opus",
       "scope": "해당 콘텐츠 검토와 결함 수정"
+    },
+    {
+      "role": "Rust 진입 배치 제작 10개 (R01 강의 2묶음: opus / R02 강의 2묶음, R03 강의 2묶음, R01·R02 문제+평가, R03 문제 2묶음: sonnet)",
+      "model": "opus, sonnet",
+      "scope": "content/units/rust/R01~R03"
+    },
+    {
+      "role": "Rust 진입 배치 독립 검증 6개 (단원별 강의 1, 문제+평가 1)",
+      "model": "opus",
+      "scope": "해당 콘텐츠 검토와 결함 수정"
     }
   ],
   "evidence": {
     "milestone_report": "progress/milestone1.json",
-    "latest_run": "progress/verification/20261208T020456Z/report.json",
-    "logs": "progress/verification/20261208T020456Z/logs",
-    "timestamp": "20261208T020456Z",
-    "commit": "ab838652083fd50a8f4166c9c3c849f5b4d38471",
+    "latest_run": "progress/verification/20261208T040214Z/report.json",
+    "logs": "progress/verification/20261208T040214Z/logs",
+    "timestamp": "20261208T040214Z",
+    "commit": "d5db14762504a60eeda5d1f3a41d71314690af3c",
     "runner": "docker",
     "verdict": "완료",
     "gates_passed": 12,
@@ -481,18 +499,29 @@
       "gates_passed": 12,
       "checks": "207/207",
       "note": "M2 1차 배치(J01~J03)와 바뀐 판정 도구를 포함한 전체 재판정. 통합 테스트 5개 단원 37문제 제출, 브라우저 E2E 17개"
+    },
+    {
+      "timestamp": "20261208T040214Z",
+      "commit": "d5db147",
+      "verdict": "완료",
+      "gates_passed": 12,
+      "checks": "207/207",
+      "note": "Rust 진입 단원(R01~R03)을 포함한 전체 재판정. 통합 테스트 8개 단원 54문제 제출, 브라우저 E2E 20개, 채점기 테스트 52개"
     }
   ],
   "reports": {
     "milestone1": "progress/reports/milestone1-report.md",
     "independent_review": "progress/review/2026-12-07-m1-independent-review.md",
     "m2_batch1": "progress/reports/m2-batch1-report.md",
-    "independent_review_m2_batch1": "progress/review/2026-12-08-m2-batch1-review.md"
+    "independent_review_m2_batch1": "progress/review/2026-12-08-m2-batch1-review.md",
+    "rust_entry_batch": "progress/reports/rust-entry-batch-report.md",
+    "independent_review_rust_entry_batch": "progress/review/2026-12-08-rust-entry-batch-review.md"
   },
   "linear": {
     "project": "P-SUL-11",
     "issues": {
-      "M2 1차 배치 J01~J03": "SUL-174"
+      "M2 1차 배치 J01~J03": "SUL-174",
+      "Rust 진입 단원 R01~R03": "SUL-176"
     }
   },
   "unit_verification_history": [
@@ -565,11 +594,49 @@
       "verdict": "완료",
       "checks": "48/48",
       "note": "커밋된 상태(40cf761) 기준"
+    },
+    {
+      "timestamp": "20261208T033836Z",
+      "units": [
+        "R01"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 직후(커밋 전 작업 트리, 기준 커밋 1fc88c5)"
+    },
+    {
+      "timestamp": "20261208T033925Z",
+      "units": [
+        "R02"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 직후(커밋 전 작업 트리, 기준 커밋 1fc88c5)"
+    },
+    {
+      "timestamp": "20261208T035438Z",
+      "units": [
+        "R03"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 직후(커밋 전 작업 트리, 기준 커밋 4c22fe1)"
+    },
+    {
+      "timestamp": "20261208T035554Z",
+      "units": [
+        "R01",
+        "R02",
+        "R03"
+      ],
+      "verdict": "완료",
+      "checks": "72/72",
+      "note": "커밋된 상태(15949f9) 기준 재실행"
     }
   ],
   "units": {
     "ledger": "progress/units.json",
-    "updated": "20261208T020143Z",
+    "updated": "20261208T035554Z",
     "totals": {
       "java": {
         "units_complete": 4,
@@ -577,9 +644,9 @@
         "exercises": 25
       },
       "rust": {
-        "units_complete": 1,
-        "lessons": 6,
-        "exercises": 12
+        "units_complete": 4,
+        "lessons": 19,
+        "exercises": 29
       }
     },
     "complete": [
@@ -587,6 +654,9 @@
       "J02",
       "J03",
       "J04",
+      "R01",
+      "R02",
+      "R03",
       "R04"
     ],
     "incomplete": []
