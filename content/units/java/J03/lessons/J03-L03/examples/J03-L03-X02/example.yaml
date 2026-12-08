@@ -1,0 +1,16 @@
+id: J03-L03-X02
+title: for의 continue와 while의 continue는 갱신식 처리가 다르다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    for i=0
+    for i=2
+    for i=4
+    while j=1
+    while j=3
+    while j=5
+    bad k=0
+    bad k=1
+    k=2 steps=10

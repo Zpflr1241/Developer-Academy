@@ -1,0 +1,15 @@
+id: J03-L02-X01
+title: while, for, do-while의 실행 순서
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    while 본문 i=0
+    while 본문 i=1
+    while 본문 i=2
+    for 본문 j=0
+    for 본문 j=1
+    for 본문 j=2
+    do-while 본문 k=5
+    i=3, k=6

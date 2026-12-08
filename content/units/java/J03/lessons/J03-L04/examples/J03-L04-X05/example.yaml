@@ -1,0 +1,13 @@
+id: J03-L04-X05
+title: hasNext와 hasNextInt로 토큰 종류를 가려 읽는다
+language: java
+kind: runnable
+files: [Main.java]
+stdin: |
+  12 abc 7
+  x9 4
+expected:
+  stdout: |
+    정수가 아닌 토큰: abc
+    정수가 아닌 토큰: x9
+    정수 3개, 기타 2개

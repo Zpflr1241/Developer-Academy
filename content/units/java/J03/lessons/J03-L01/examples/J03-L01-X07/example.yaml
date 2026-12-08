@@ -1,0 +1,8 @@
+id: J03-L01-X07
+title: null 문자열을 switch의 대상으로 쓰면 NullPointerException이 발생한다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["명령 처리 시작"]
+  error_contains: ["NullPointerException"]

@@ -1,0 +1,10 @@
+id: J03-L01-X03
+title: switch 식과 yield, 문자열 switch
+language: java
+kind: runnable
+files: [Main.java]
+stdin: "2024 2 stop\n"
+expected:
+  stdout: |
+    2024년 2월은 29일
+    stop -> 중지

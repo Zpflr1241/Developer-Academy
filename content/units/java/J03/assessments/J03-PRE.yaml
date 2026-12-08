@@ -1,0 +1,160 @@
+id: J03-PRE
+kind: unit_pre
+title: J03 사전 진단
+description: 조건문, 반복문, 제어 흐름 단원을 시작하기 전에 분기 선택, 반복 횟수, break와 continue, 반복 비용에 대해 이미 알고 있는 내용을 확인한다.
+track: java
+unit: J03
+questions:
+  - id: J03-PRE-Q01
+    unit: J03
+    concept: if-else 사슬의 평가 순서
+    level: 1
+    type: single
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      int score = 85;
+      if (score >= 60) {
+          System.out.print("C");
+      } else if (score >= 80) {
+          System.out.print("B");
+      } else if (score >= 90) {
+          System.out.print("A");
+      }
+      ```
+    options:
+      - {id: A, text: "A"}
+      - {id: B, text: "B"}
+      - {id: C, text: "C"}
+      - {id: D, text: "아무것도 출력되지 않는다"}
+    answer: [C]
+    explanation: if-else 사슬은 위에서부터 조건을 검사해 처음 참이 되는 분기 하나만 실행하고 나머지는 건너뛴다. 85는 첫 조건 score >= 60을 만족하므로 C만 출력된다. 더 좁은 조건(90 이상, 80 이상)을 앞에 두어야 의도한 등급이 나온다.
+  - id: J03-PRE-Q02
+    unit: J03
+    concept: switch 문의 fall-through
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력은? (출력 문자를 그대로 쓴다)
+
+      ```java
+      int k = 2;
+      switch (k) {
+          case 1:
+              System.out.print("a");
+          case 2:
+              System.out.print("b");
+          case 3:
+              System.out.print("c");
+              break;
+          default:
+              System.out.print("d");
+      }
+      ```
+    answer: ["bc"]
+    explanation: 전통적인 switch 문은 일치한 case 레이블로 점프한 뒤 break를 만날 때까지 아래 case의 문장을 계속 실행한다. k가 2이므로 case 2의 b를 출력하고 break가 없어 case 3의 c까지 실행한 뒤 break로 빠져나온다. case 1의 a와 default의 d는 실행되지 않는다.
+  - id: J03-PRE-Q03
+    unit: J03
+    concept: for 문의 반복 횟수
+    level: 1
+    type: single
+    prompt: |
+      다음 for 문의 몸체는 몇 번 실행되는가?
+
+      ```java
+      for (int i = 1; i < 10; i += 3) {
+          // 몸체
+      }
+      ```
+    options:
+      - {id: A, text: "3번"}
+      - {id: B, text: "4번"}
+      - {id: C, text: "9번"}
+      - {id: D, text: "10번"}
+    answer: [A]
+    explanation: i는 1, 4, 7로 변하고 다음 값 10은 i < 10을 만족하지 않아 종료한다. 몸체는 i가 1, 4, 7일 때 3번 실행된다. 증가량이 1이 아니면 (종료값 - 시작값)을 그대로 횟수로 쓸 수 없다.
+  - id: J03-PRE-Q04
+    unit: J03
+    concept: 자릿수 분해 반복
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력은? (공백으로 구분된 두 값을 그대로 쓴다)
+
+      ```java
+      int n = 4072;
+      int s = 0;
+      while (n > 0) {
+          s += n % 10;
+          n /= 10;
+      }
+      System.out.println(s + " " + n);
+      ```
+    answer: ["13 0"]
+    explanation: n % 10은 끝자리, n /= 10은 끝자리를 떼어 낸 수다. n은 4072, 407, 40, 4, 0으로 변하며 끝자리 2, 7, 0, 4를 더하면 s는 13이다. 반복은 n이 0이 되면 끝나므로 마지막 n은 0이다.
+  - id: J03-PRE-Q05
+    unit: J03
+    concept: break와 continue의 효과
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      int sum = 0;
+      for (int i = 1; i <= 10; i++) {
+          if (i % 3 == 0) {
+              continue;
+          }
+          if (i > 7) {
+              break;
+          }
+          sum += i;
+      }
+      System.out.println(sum);
+      ```
+    answer: ["19"]
+    explanation: continue는 이번 반복의 나머지를 건너뛰고 다음 반복으로 가고, break는 반복 전체를 끝낸다. 3의 배수 3, 6은 건너뛰고 8에서 break하므로 더해지는 값은 1, 2, 4, 5, 7이고 합은 19다.
+  - id: J03-PRE-Q06
+    unit: J03
+    concept: 중첩 반복에서 안쪽 break의 범위
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 실행한 뒤 count의 값은?
+
+      ```java
+      int count = 0;
+      for (int i = 0; i < 3; i++) {
+          for (int j = 0; j < 3; j++) {
+              if (j == i) {
+                  break;
+              }
+              count++;
+          }
+      }
+      ```
+    options:
+      - {id: A, text: "0"}
+      - {id: B, text: "3"}
+      - {id: C, text: "6"}
+      - {id: D, text: "9"}
+    answer: [B]
+    explanation: 레이블 없는 break는 자신을 감싼 가장 안쪽 반복 하나만 끝낸다. i가 0이면 j가 0에서 바로 break해 0번, i가 1이면 j=0에서 1번 센 뒤 break, i가 2이면 j=0, 1에서 2번 센 뒤 break한다. 합계는 0 + 1 + 2 = 3이다. 바깥 반복은 영향을 받지 않고 계속 돈다.
+  - id: J03-PRE-Q07
+    unit: J03
+    concept: 약수 쌍의 대칭성과 시도 범위
+    level: 2
+    type: single
+    prompt: |
+      자연수 n이 소수인지 나눗셈으로 판별할 때 2부터 n-1까지 모두 나누어 보지 않고 √n 이하까지만 나누어 보아도 충분한 이유는?
+    options:
+      - {id: A, text: "n의 약수의 개수는 언제나 짝수이므로 작은 쪽 절반만 확인하면 충분하기 때문이다"}
+      - {id: B, text: "√n보다 큰 수로 나누면 몫이 너무 작아져 나누어떨어지는지 판별할 수 없기 때문이다"}
+      - {id: C, text: "n보다 작은 소수는 모두 √n 이하에 있어 그 위로는 나눌 수가 없기 때문이다"}
+      - {id: D, text: "n이 합성수이면 n = x * y인 두 약수 중 작은 쪽은 반드시 √n 이하이기 때문이다"}
+    answer: [D]
+    explanation: 합성수 n = x * y(x <= y)에서 x * x <= x * y = n이므로 가장 작은 약수 x는 √n 이하다. √n 이하에서 약수가 없으면 n은 소수다. 약수의 개수가 짝수라는 말은 완전제곱수에서 틀리고(예, 9의 약수는 1, 3, 9), √n보다 큰 수로 나누어도 나머지는 정상적으로 계산되며(예, 12 % 6은 0), n보다 작은 소수는 √n보다 클 수 있다(예, n = 30일 때 7).
+version: 1.0.0
+status: published

@@ -1,0 +1,11 @@
+id: J03-L04-X06
+title: 개수가 먼저 주어진 입력이 모자라면 NoSuchElementException이 발생한다
+language: java
+kind: runtime_error
+files: [Main.java]
+stdin: |
+  3
+  10 20
+expected:
+  stdout_contains: ["1번째까지 합=30"]
+  error_contains: ["NoSuchElementException"]

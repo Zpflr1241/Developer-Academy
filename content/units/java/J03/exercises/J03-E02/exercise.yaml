@@ -1,0 +1,37 @@
+id: J03-E02
+title: switch 식으로 택배 요금 계산
+language: java
+unit: J03
+type: implementation
+tags: [switch-expression, arrow-case, if-else-chain, boundary, invalid-input]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 크기 등급과 지역 코드의 요금표를 화살표 switch 식으로 옮긴다
+  - 무게 구간의 경계를 if-else 사슬로 정확히 나눈다
+  - 정의되지 않은 등급, 지역, 무게를 예외 대신 명세된 값 -1로 처리한다
+prerequisites: [J03-L01]
+related_lessons: [J03-L01]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: uses-arrow-case, type: require_regex, pattern: 'case\s[^;:\n]*->',
+       description: "화살표 case(case ... ->)를 사용한다"}
+environment:
+  runtime: java17
+files:
+  editable: [ParcelFee.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "M 등급의 기본 요금이 4500원으로 잘못되어 있다"}
+  - {id: M2, path: mutants/M2, description: "5kg을 0원 구간이 아니라 1000원 구간으로 분류한다(경계 무게 오류)"}
+  - {id: M3, path: mutants/M3, description: "정의되지 않은 지역 코드를 -1이 아니라 추가 요금 0원으로 처리한다"}
+  - {id: M4, path: mutants/M4, description: "30kg을 넘는 무게를 거부하지 않고 4000원 구간으로 계산한다"}
+  - {id: M5, path: mutants/M5, description: "정의되지 않은 등급의 -1을 합계에 그대로 더해 -1이 아닌 값을 반환한다"}
+  - {id: M6, path: mutants/M6, description: "지역 4를 1000원이 아니라 3000원 구간으로 분류한다"}
+version: 1.0.0
+status: published

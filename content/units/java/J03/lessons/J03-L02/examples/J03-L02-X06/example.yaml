@@ -1,0 +1,18 @@
+id: J03-L02-X06
+title: 끝나지 않는 반복의 원인을 횟수 상한을 두고 관찰한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    steps=9 x=0.8999999999999999
+    steps=10 x=0.9999999999999999
+    steps=11 x=1.0999999999999999
+    steps=12 x=1.2
+    x==1.0 : false
+    i=2147483645
+    i=2147483646
+    i=2147483647
+    i=-2147483648
+    i=-2147483647
+    i=-2147483646

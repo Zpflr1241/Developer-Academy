@@ -1,0 +1,11 @@
+id: J03-L04-X01
+title: n회 반복과 제곱근 회 반복의 횟수 비교
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    n=1009 소수 A=true B=true | A 반복 1007회, B 반복 30회
+    n=10007 소수 A=true B=true | A 반복 10005회, B 반복 99회
+    n=100003 소수 A=true B=true | A 반복 100001회, B 반복 315회
+    n=1000003 소수 A=true B=true | A 반복 1000001회, B 반복 999회

@@ -1,0 +1,33 @@
+id: J03-E04
+title: 끝나지 않는 반복과 경계 조건 결함 수정
+language: java
+unit: J03
+type: debugging
+tags: [infinite-loop, continue, off-by-one, loop-invariant, stdio]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 일부 입력에서만 끝나지 않는 반복의 원인을 갱신식이 실행되지 않는 경로에서 찾는다
+  - 종료 조건의 off-by-one을 구간 끝값을 넣어 보는 입력으로 찾는다
+  - 반복 불변식과 줄어드는 양으로 수정한 반복이 맞고 끝난다는 것을 설명한다
+prerequisites: [J03-L02, J03-L03]
+related_lessons: [J03-L02, J03-L03]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+  limits:
+    run_timeout_s: 2
+files:
+  editable: [Main.java]
+starter:
+  state: buggy
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "continue 앞에 n++를 넣어 무한 루프는 고쳤지만 종료 조건이 n < b라 끝값 b를 빠뜨린다"}
+  - {id: M2, path: mutants/M2, description: "종료 조건은 n <= b로 고쳤지만 3의 배수에서 n++ 없이 continue해 무한 루프가 남는다"}
+  - {id: M3, path: mutants/M3, description: "무한 루프를 고치고 n <= b로 반복한 뒤 b를 한 번 더 세어 끝값을 두 번 센다"}
+version: 1.0.0
+status: published

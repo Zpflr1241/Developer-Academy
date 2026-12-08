@@ -1,0 +1,14 @@
+id: J03-L01-X02
+title: 전통적 switch의 fall-through와 화살표 switch
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    [break 누락]
+    쓰기 권한
+    관리 권한
+    [break 있음]
+    쓰기 권한
+    [화살표 switch]
+    쓰기 권한

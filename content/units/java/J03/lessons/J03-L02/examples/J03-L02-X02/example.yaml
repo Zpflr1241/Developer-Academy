@@ -1,0 +1,12 @@
+id: J03-L02-X02
+title: 시작값, 비교, 증가폭에 따른 반복 횟수
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    i=0; i<n; i++      : 5
+    i=0; i<=n; i++     : 6
+    i=1; i<=n; i++     : 5
+    i=3; i<20; i+=4    : 5 (공식 5)
+    i=10; i>0; i-=3    : 4 (공식 4)

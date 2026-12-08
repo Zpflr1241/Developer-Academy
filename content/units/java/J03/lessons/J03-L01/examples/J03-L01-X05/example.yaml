@@ -1,0 +1,7 @@
+id: J03-L01-X05
+title: 모든 경우를 다루지 않은 switch 식은 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["the switch expression does not cover all possible input values"]

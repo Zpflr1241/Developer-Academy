@@ -1,0 +1,54 @@
+id: J03-E06
+title: 깊게 중첩된 조건문 평탄화
+language: java
+unit: J03
+type: review
+tags: [guard-clause, switch-expression, refactoring, nesting, duplication]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 중첩 if-else에서 예외 경우를 보호절(조기 return)로 먼저 걸러 중첩 깊이를 줄인다
+  - 값 하나를 고르는 분기를 화살표 switch 식으로 바꾼다
+  - 여러 분기에 복사된 같은 조건(회원 할인, 주말 가산)을 한 번만 쓰도록 모은다
+  - 평탄화 전후의 결과가 모든 입력에서 같은지 테스트로 확인한다
+prerequisites: [J03-L01]
+related_lessons: [J03-L01]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-tabs, type: forbid_regex, pattern: '\t',
+       description: "들여쓰기에 탭을 쓰지 않고 공백 4칸을 쓴다"}
+    - {id: four-space-indent, type: forbid_regex, pattern: '^(?: {4})* {1,3}(?=\S)',
+       description: "모든 줄의 들여쓰기는 공백 4칸 단위(4, 8, 12, ...칸)다"}
+    - {id: shallow-nesting, type: forbid_regex, pattern: '^ {20,}(\} else )?(if|for|while|switch)\b',
+       description: "공백 20칸 이상 들여쓴 줄에서 if, for, while, switch가 시작하지 않는다 (메서드 본문은 8칸에서 시작하므로 중첩은 3단계까지. switch의 case 줄도 한 단계로 센다)"}
+    - {id: one-control-per-line, type: forbid_regex, pattern: '\b(if|else|for|while|switch)\b[^\n{]*\{[^\n}]*\b(if|for|while|switch)\b',
+       description: "제어문의 블록 안에 다른 제어문을 같은 줄에 이어 쓰지 않는다"}
+    - {id: else-budget, type: max_count, pattern: '\belse\b', max: 3,
+       description: "else는 전체에서 3번 이하로 쓴다"}
+    - {id: uses-arrow-switch, type: require_regex,
+       pattern: '\bswitch\s*\([^)]*\)\s*\{\s*(case|default)\b[^;{]*->',
+       description: "화살표(->) switch 식을 사용한다"}
+  rubric:
+    - {id: real-nesting, description: "서식을 바꾸지 않고도(한 줄에 몰아 쓰거나 들여쓰기를 줄이지 않고) 실제 중첩이 3단계 이하다"}
+    - {id: guard-first, description: "잘못된 입력과 특수 경우를 메서드 앞쪽의 보호절로 먼저 처리해 본문이 정상 경로만 읽히게 했다"}
+    - {id: no-repeated-condition, description: "같은 조건(회원 여부, 주말 여부, 결제 여부)이 여러 분기에 복사되어 있지 않고 한 번만 검사한다"}
+    - {id: order-matters, description: "보호절의 순서를 바꾸면 결과가 달라지는 입력(나이 3 + 요일 9, 단계 3 + 미결제)을 직접 찾아 순서를 정한 근거를 말할 수 있다"}
+    - {id: behavior-preserved, description: "고칠 때마다 테스트를 다시 실행했고, 시작 코드와 새 코드가 같은 결과를 내는 입력을 몇 개 손으로 확인했다"}
+environment:
+  runtime: java17
+files:
+  editable: [FlowCleanup.java]
+starter:
+  state: passing
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "무료 연령 보호절을 입력 검증보다 앞에 두어 나이 3세 + 잘못된 요일이 -1이 아니라 0을 반환한다"}
+  - {id: M2, path: mutants/M2, description: "어린이 경계를 age <= 13으로 바꿔 13세가 어린이 요금이 된다"}
+  - {id: M3, path: mutants/M3, description: "결제 확인을 배송 완료보다 앞에 두어 미결제 단계 3이 배송 완료가 아닌 결제 대기가 된다"}
+  - {id: M4, path: mutants/M4, description: "단계 0에서 재고 분기를 빠뜨려 재고가 없어도 출고 준비를 반환한다"}
+  - {id: M5, path: mutants/M5, description: "65세 이상에게도 회원 할인을 적용해 2000원을 반환한다"}
+version: 1.0.0
+status: published

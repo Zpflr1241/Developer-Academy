@@ -1,0 +1,33 @@
+id: J03-E03
+title: 숫자 맞히기 판정기 구현
+language: java
+unit: J03
+type: implementation
+tags: [while, hasNextInt, termination-condition, stdio, sentinel]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 정답을 맞히는 것과 입력이 끝나는 것, 두 종료 조건을 하나의 반복 조건으로 표현한다
+  - 반복마다 시도 횟수를 갱신하고 종료 시점의 값이 off-by-one이 되지 않게 한다
+  - 정답을 맞힌 뒤에는 남은 입력을 읽지 않고 끝낸다
+prerequisites: [J03-L02, J03-L04]
+related_lessons: [J03-L02, J03-L04]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+files:
+  editable: [Main.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "정답을 맞힌 뒤에도 남은 입력을 계속 읽어 UP/DOWN을 더 출력한다"}
+  - {id: M2, path: mutants/M2, description: "정답을 맞힌 추측을 시도 횟수에 세지 않아 횟수가 1 작다(off-by-one)"}
+  - {id: M3, path: mutants/M3, description: "UP과 DOWN의 방향이 반대로 출력된다"}
+  - {id: M4, path: mutants/M4, description: "끝까지 못 맞혔을 때 FAIL 줄을 출력하지 않는다"}
+  - {id: M5, path: mutants/M5, description: "입력이 끝났는지 검사하지 않아 못 맞히는 입력에서 입력 부족 예외로 종료한다"}
+version: 1.0.0
+status: published

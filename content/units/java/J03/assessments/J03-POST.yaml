@@ -1,0 +1,244 @@
+id: J03-POST
+kind: unit_post
+title: J03 학습 후 평가
+description: 조건문, 반복문, 제어 흐름 단원을 학습한 뒤 분기 선택, 반복 횟수와 출력 예측, 반복 불변식, break와 continue 추적, 반복 비용 판단 능력을 확인한다.
+track: java
+unit: J03
+questions:
+  - id: J03-POST-Q01
+    unit: J03
+    concept: 화살표 switch 식과 yield
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      int day = 6;
+      String t = switch (day) {
+          case 1, 2, 3, 4, 5 -> "weekday";
+          case 6, 7 -> {
+              String x = "week";
+              yield x + "end";
+          }
+          default -> "invalid";
+      };
+      System.out.println(t);
+      ```
+    answer: ["weekend"]
+    explanation: 화살표 switch 식은 일치한 case 하나만 실행하고 fall-through가 없다. day가 6이므로 case 6, 7의 블록이 실행되고 블록에서는 yield로 식의 값을 낸다. x + "end"는 weekend이고 t에 대입되어 출력된다.
+  - id: J03-POST-Q02
+    unit: J03
+    concept: switch 식의 완전성
+    level: 3
+    type: single
+    prompt: |
+      다음 코드를 컴파일하고 실행하면?
+
+      ```java
+      int x = 2;
+      int y = switch (x) {
+          case 1 -> 10;
+          case 2 -> 20;
+      };
+      System.out.println(y);
+      ```
+    options:
+      - {id: A, text: "20이 출력된다"}
+      - {id: B, text: "x가 3일 때만 런타임 예외가 나므로 지금은 20이 출력된다"}
+      - {id: C, text: "컴파일 오류가 난다 (switch 식이 모든 값을 덮지 않는다)"}
+      - {id: D, text: "10과 20이 차례로 출력된다"}
+    answer: [C]
+    explanation: switch 식은 값을 만들어 내야 하므로 가능한 모든 입력에 대해 case가 있어야 하고, int처럼 값이 무한한 타입은 default가 필요하다. 이를 컴파일러가 검사해 default가 없으면 컴파일 오류가 난다. 실행 중 x 값에 따라 결과가 달라지는 문제가 아니다. 화살표 switch 식에는 fall-through도 없다.
+  - id: J03-POST-Q03
+    unit: J03
+    concept: 중괄호 없는 if와 else의 결합
+    level: 3
+    type: single
+    prompt: |
+      다음 코드의 출력은? (들여쓰기는 실행에 영향을 주지 않는다)
+
+      ```java
+      int a = 5, b = 0;
+      if (a > 3)
+          if (b > 3)
+              System.out.println("X");
+      else
+          System.out.println("Y");
+      System.out.println("Z");
+      ```
+    options:
+      - {id: A, text: "Y만 출력된다"}
+      - {id: B, text: "Y와 Z가 차례로 출력된다"}
+      - {id: C, text: "Z만 출력된다"}
+      - {id: D, text: "X와 Z가 차례로 출력된다"}
+    answer: [B]
+    explanation: else는 가장 가까운 짝 없는 if에 결합한다. 들여쓰기와 달리 이 else는 안쪽 if (b > 3)의 else다. a > 3은 참이라 안쪽 if에 들어가고 b > 3은 거짓이므로 else의 Y가 출력된다. 마지막 줄의 Z는 if와 무관한 문장이라 항상 출력된다. 중괄호를 쓰면 이런 오해를 막을 수 있다.
+  - id: J03-POST-Q04
+    unit: J03
+    concept: 반복 횟수와 종료 후 변수 값
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력은? (공백으로 구분된 두 값을 그대로 쓴다)
+
+      ```java
+      int i = 0;
+      int c = 0;
+      while (i < 20) {
+          i += 6;
+          c++;
+      }
+      System.out.println(i + " " + c);
+      ```
+    answer: ["24 4"]
+    explanation: 반복 조건은 몸체를 실행하기 전에 검사한다. i는 0에서 6, 12, 18까지는 20보다 작아 계속 돌고 18에서 한 번 더 몸체를 실행해 24가 된 뒤 조건이 거짓이 된다. 몸체는 i가 0, 6, 12, 18일 때 실행되어 c는 4다. 종료 시점의 i는 20이 아니라 20을 넘은 24다.
+  - id: J03-POST-Q05
+    unit: J03
+    concept: 반복 불변식
+    level: 3
+    type: single
+    prompt: |
+      다음 코드에서 for 문의 몸체가 시작되는 시점(조건 검사를 통과한 직후)마다 항상 성립하는 불변식은?
+
+      ```java
+      int sum = 0;
+      for (int i = 1; i <= n; i++) {
+          sum += i;
+      }
+      ```
+    options:
+      - {id: A, text: "sum은 1부터 i - 1까지의 합이다"}
+      - {id: B, text: "sum은 1부터 i까지의 합이다"}
+      - {id: C, text: "sum은 1부터 n까지의 합이다"}
+      - {id: D, text: "sum은 i * (i + 1) / 2보다 항상 크다"}
+    answer: [A]
+    explanation: 몸체가 시작되는 시점에는 i번째 값이 아직 더해지지 않았으므로 sum은 1부터 i - 1까지의 합이다. 첫 반복에서 i가 1이면 sum은 0이고 빈 합과 일치한다. 몸체가 끝나면 sum은 1부터 i까지의 합이 되고 i++로 불변식이 다시 성립한다. 반복이 끝난 뒤(i가 n + 1)에야 sum이 1부터 n까지의 합이다.
+  - id: J03-POST-Q06
+    unit: J03
+    concept: 무한 루프의 원인
+    level: 3
+    type: single
+    prompt: |
+      다음 코드를 실행하면 어떻게 되는가?
+
+      ```java
+      int i = 0;
+      while (i < 5) {
+          if (i % 2 == 0) {
+              continue;
+          }
+          i++;
+      }
+      System.out.println(i);
+      ```
+    options:
+      - {id: A, text: "5를 출력하고 정상 종료한다"}
+      - {id: B, text: "컴파일 오류가 난다 (continue 뒤 문장에 도달할 수 없다)"}
+      - {id: C, text: "6을 출력하고 정상 종료한다"}
+      - {id: D, text: "i가 0일 때 continue가 i++를 건너뛰어 끝나지 않는다"}
+    answer: [D]
+    explanation: i가 0이면 i % 2 == 0이라 continue가 실행되어 i++를 건너뛰고 조건 검사로 돌아간다. i가 바뀌지 않으므로 같은 상황이 영원히 반복된다. 갱신식이 조건문 뒤에 있을 때 continue가 그 갱신을 건너뛰는 것이 대표적인 무한 루프 원인이다. continue 뒤 문장은 if 안의 조건부 실행이라 컴파일러가 도달 불가로 판단하지 않는다.
+  - id: J03-POST-Q07
+    unit: J03
+    concept: break와 continue가 섞인 중첩 반복 추적
+    level: 3
+    type: text
+    prompt: |
+      다음 코드의 출력은? (출력된 값을 공백으로 구분해 순서대로 쓴다)
+
+      ```java
+      for (int i = 1; i <= 3; i++) {
+          int j = 0;
+          while (j < 4) {
+              j++;
+              if (j == i) {
+                  continue;
+              }
+              if (i + j > 5) {
+                  break;
+              }
+              System.out.print(i * 10 + j + " ");
+          }
+      }
+      ```
+    answer: ["12 13 14 21 23 31 32"]
+    explanation: continue와 break는 둘 다 가장 안쪽 반복인 while에 작용한다. j++가 continue보다 앞에 있으므로 continue 뒤에도 j는 늘어나 반복이 끝난다. i가 1이면 j=1은 j == i라 건너뛰고 j=2, 3, 4에서 합이 5 이하라 12, 13, 14를 출력한 뒤 j < 4가 거짓이 되어 끝난다. i가 2이면 j=1에서 21, j=2는 건너뛰고 j=3에서 23, j=4에서 합 6이 5를 넘어 break한다. i가 3이면 j=1, 2에서 31, 32를 출력하고 j=3은 건너뛰며 j=4에서 합 7로 break한다. break는 while만 끝내므로 바깥 for는 매번 다음 i로 이어진다.
+  - id: J03-POST-Q08
+    unit: J03
+    concept: 입력이 끝날 때까지 읽는 반복
+    level: 2
+    type: text
+    prompt: |
+      다음 코드에서 표준 입력으로 아래 두 줄이 주어졌을 때 출력은?
+
+      입력:
+      ```
+      3 4
+      5
+      ```
+
+      ```java
+      Scanner sc = new Scanner(System.in);
+      int sum = 0;
+      while (sc.hasNextInt()) {
+          sum += sc.nextInt();
+      }
+      System.out.println(sum);
+      ```
+    answer: ["12"]
+    explanation: hasNextInt()는 다음 토큰이 int로 읽힐 수 있는지 검사하고 입력이 끝나면 false를 반환한다. 줄이 바뀌어도 공백처럼 토큰을 구분하므로 3, 4, 5를 차례로 읽어 12를 출력하고 입력이 끝나 반복이 종료된다. 읽기 전에 hasNextInt()로 확인하면 입력 끝에서 예외 없이 종료할 수 있다.
+  - id: J03-POST-Q09
+    unit: J03
+    concept: 반복 횟수의 크기 비교
+    level: 3
+    type: single
+    prompt: |
+      n이 10^10(100억)인 소수일 때 소수임을 확인하는 데 필요한 나눗셈 횟수를 비교한다. 방식 1은 i를 2부터 n - 1까지, 방식 2는 i * i <= n인 i까지(2부터) 나누어 본다. 대략 맞는 것은?
+    options:
+      - {id: A, text: "방식 1이 약 10^10번, 방식 2가 약 5 x 10^9번이다"}
+      - {id: B, text: "방식 1이 약 10^10번, 방식 2가 약 10^5번이다"}
+      - {id: C, text: "방식 1이 약 10^5번, 방식 2가 약 10^10번이다"}
+      - {id: D, text: "두 방식 모두 약 10^5번이다"}
+    answer: [B]
+    explanation: 방식 1은 n에 비례해 약 10^10번이다. 방식 2는 √n에 비례하고 √(10^10)은 10^5이다. 따라서 약 10만 번으로 방식 1의 10만분의 1이다. 두 방식의 비용은 n과 √n처럼 증가 속도가 달라서 n이 커질수록 차이도 커진다.
+  - id: J03-POST-Q10
+    unit: J03
+    concept: i * i 비교에서 int 오버플로
+    level: 3
+    type: text
+    prompt: |
+      다음 코드의 출력은? (true 또는 false)
+
+      ```java
+      int i = 50000;
+      long n = 2_000_000_000L;
+      System.out.println(i * i <= n);
+      ```
+    answer: ["true"]
+    explanation: i * i는 int끼리의 곱이라 int로 계산된다. 50000의 제곱은 2500000000으로 int 최댓값 2147483647을 넘어 2의 보수 표현에서 음수(-1794967296)로 감긴다. 이 음수를 long으로 넓혀 n과 비교하면 참이다. 수학적으로는 2500000000이 n보다 크므로 거짓이어야 한다. 올바른 비교는 (long) i * i <= n처럼 곱하기 전에 long으로 바꾸거나 i를 long으로 선언하는 것이다.
+  - id: J03-POST-Q11
+    unit: J03
+    concept: 중첩 반복의 실행 횟수
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 실행한 뒤 count의 값은?
+
+      ```java
+      int count = 0;
+      for (int i = 1; i <= 5; i++) {
+          for (int j = i; j <= 5; j++) {
+              count++;
+          }
+      }
+      ```
+    options:
+      - {id: A, text: "10"}
+      - {id: B, text: "20"}
+      - {id: C, text: "15"}
+      - {id: D, text: "25"}
+    answer: [C]
+    explanation: 안쪽 반복의 시작값이 바깥 반복 변수 i이므로 i가 1일 때 5번, 2일 때 4번, 3일 때 3번, 4일 때 2번, 5일 때 1번 실행된다. 합은 5 + 4 + 3 + 2 + 1 = 15다. 안쪽 반복의 횟수가 바깥 변수에 따라 달라지면 행 수 x 열 수로 곱할 수 없고 행마다 더해야 한다.
+version: 1.0.0
+status: published

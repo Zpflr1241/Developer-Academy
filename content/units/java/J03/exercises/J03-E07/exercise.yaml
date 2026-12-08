@@ -1,0 +1,38 @@
+id: J03-E07
+title: 제곱근 범위 시도 나눗셈으로 구간 소수 세기
+language: java
+unit: J03
+type: algorithm
+tags: [prime, trial-division, sqrt-bound, long-overflow, time-complexity, break-continue]
+level: 3
+estimated_minutes: 45
+objectives:
+  - 약수 쌍의 대칭성을 근거로 `i * i <= n`인 i까지만 나누어 보면 충분함을 설명한다
+  - 수 하나에 n번 시도하는 풀이와 √n번 시도하는 풀이의 반복 횟수를 값의 크기로 어림해 비교한다
+  - 0, 1, 2, 짝수, 완전제곱수 같은 소수 판별의 경계를 처리한다
+  - i * i가 int 범위를 넘는 오버플로를 피하도록 반복 변수와 입력을 long으로 선택한다
+  - 입력이 여러 질의로 주어질 때 질의마다 독립적으로 반복해 결과를 출력한다
+prerequisites: [J02, J03-L02, J03-L03, J03-L04]
+related_lessons: [J03-L02, J03-L03, J03-L04]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+  limits:
+    run_timeout_s: 3
+files:
+  editable: [Main.java]
+starter:
+  state: none
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "i < n까지 모두 나누어 보아 큰 소수 하나에 수천억 번 반복해 제한 시간을 넘긴다"}
+  - {id: M2, path: mutants/M2, description: "1을 소수로 센다 (n < 1만 제외)"}
+  - {id: M3, path: mutants/M3, description: "i * i < n으로 비교해 완전제곱수(4, 9, 25, 큰 소수의 제곱)를 소수로 센다"}
+  - {id: M4, path: mutants/M4, description: "반복 변수 i를 int로 선언해 i * i가 int 범위에서 오버플로하고 큰 수에서 끝나지 않는다"}
+  - {id: M5, path: mutants/M5, description: "구간의 오른쪽 끝 b를 포함하지 않는다 (n < b)"}
+  - {id: M6, path: mutants/M6, description: "짝수를 모두 합성수로 처리해 소수 2를 세지 않는다"}
+version: 1.0.0
+status: published

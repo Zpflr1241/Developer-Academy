@@ -1,0 +1,13 @@
+id: J03-L02-X04
+title: 나머지와 나눗셈으로 자릿수를 분해한다
+language: java
+kind: runnable
+files: [Main.java]
+stdin: "4072\n"
+expected:
+  stdout: |
+    digit=2 rest=407 sum=2 reversed=2
+    digit=7 rest=40 sum=9 reversed=27
+    digit=0 rest=4 sum=9 reversed=270
+    digit=4 rest=0 sum=13 reversed=2704
+    4072 -> 자릿수 합 13, 뒤집은 수 2704

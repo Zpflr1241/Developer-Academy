@@ -1,0 +1,7 @@
+id: J03-L03-X07
+title: break 뒤의 문장은 도달할 수 없어 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["unreachable statement"]

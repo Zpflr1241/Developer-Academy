@@ -1,0 +1,14 @@
+id: J03-L04-X02
+title: i * i가 int 범위를 넘는 순간
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    i=46339 int곱=2147302921 long곱=2147302921
+    i=46340 int곱=2147395600 long곱=2147395600
+    i=46341 int곱=-2147479015 long곱=2147488281
+    i=46342 int곱=-2147386332 long곱=2147580964
+    i * i <= n : true
+    (long) i * i <= n : false
+    i <= n / i : false

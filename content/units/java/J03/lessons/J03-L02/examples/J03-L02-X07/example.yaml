@@ -1,0 +1,7 @@
+id: J03-L02-X07
+title: for의 반복 변수를 반복문 밖에서 쓰면 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["cannot find symbol", "symbol:   variable i"]

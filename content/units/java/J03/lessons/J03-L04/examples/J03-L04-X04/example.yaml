@@ -1,0 +1,12 @@
+id: J03-L04-X04
+title: hasNextInt로 입력이 끝날 때까지 읽는다
+language: java
+kind: runnable
+files: [Main.java]
+stdin: |
+  3 5 8
+  10
+    -2
+expected:
+  stdout: |
+    개수=5 합=24

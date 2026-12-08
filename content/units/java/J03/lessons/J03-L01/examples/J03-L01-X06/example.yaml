@@ -1,0 +1,8 @@
+id: J03-L01-X06
+title: 한쪽 분기에서만 대입한 지역 변수는 읽을 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+stdin: "70\n"
+expected:
+  error_contains: ["variable result might not have been initialized"]

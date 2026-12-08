@@ -1,0 +1,46 @@
+id: J03-E05
+title: 자릿수 분해로 회문 수와 자릿수 합 판정
+language: java
+unit: J03
+type: implementation
+tags: [digits, remainder, loop, accumulate, palindrome, long-overflow]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 나머지(`% 10`)와 나눗셈(`/ 10`)을 반복해 정수를 자릿수로 분해하고 뒤집은 수와 자릿수 합을 누적한다
+  - 반복 불변식으로 `while` 반복의 종료 조건과 누적 변수의 의미를 설명한다
+  - 0, 음수, 끝자리가 0인 수 같은 경계 입력을 명세대로 처리한다
+  - 뒤집은 수가 `int` 범위를 넘을 수 있음을 알고 누적 변수를 `long`으로 선택한다
+prerequisites: [J02, J03-L02]
+related_lessons: [J03-L02]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-string-conversion, type: forbid_regex,
+       pattern: 'String\.valueOf|Integer\.toString|Long\.toString|StringBuilder|StringBuffer|toCharArray|""\s*\+|\+\s*""',
+       description: "문자열 변환(String.valueOf, Integer.toString, \"\" + 값, StringBuilder, toCharArray)을 쓰지 않는다"}
+    - {id: uses-loop, type: require_regex, pattern: '\b(while|for)\b',
+       description: "반복문(while 또는 for)으로 자릿수를 분해한다"}
+  rubric:
+    - {id: invariant, description: "while 반복마다 '지금까지 뽑은 자릿수는 rev(또는 sum)에 반영되었고 아직 남은 자릿수는 rest에 있다'는 불변식을 한 문장으로 말할 수 있다"}
+    - {id: termination, description: "rest가 매 반복 10으로 나뉘어 0에 도달하므로 반복이 끝나는 이유를 설명할 수 있다"}
+    - {id: edge-values, description: "0, 음수, 끝자리가 0인 수(120), 1999999999를 손으로 추적해 결과를 예측해 보았다"}
+    - {id: no-duplication, description: "isPalindrome이 reverse를 호출하거나, 따로 계산한다면 그 이유를 설명할 수 있다"}
+environment:
+  runtime: java17
+files:
+  editable: [DigitTools.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "0을 회문으로 보지 않는다 (isPalindrome이 n > 0만 허용)"}
+  - {id: M2, path: mutants/M2, description: "digitSum이 음수의 나머지를 그대로 더해 음수 합을 반환한다"}
+  - {id: M3, path: mutants/M3, description: "isPalindrome이 절반만 뒤집는 방식에서 끝자리가 0인 수(10, 1210)를 회문으로 판정한다"}
+  - {id: M4, path: mutants/M4, description: "reverse의 누적 변수를 int로 두어 1999999999처럼 결과가 int 범위를 넘으면 오버플로가 난다"}
+  - {id: M5, path: mutants/M5, description: "isPalindrome이 음수의 절댓값으로 판정해 -121을 회문으로 본다"}
+  - {id: M6, path: mutants/M6, description: "reverse가 음수 입력에서 음수 결과(-321)를 반환한다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,14 @@
+id: J03-L03-X03
+title: 중첩 반복의 수행 횟수를 카운터로 확인한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    직사각형 4x5 = 20
+    i=1 안쪽 1회
+    i=2 안쪽 2회
+    i=3 안쪽 3회
+    i=4 안쪽 4회
+    삼각형 합계 = 10, n(n+1)/2 = 10
+    j < i 합계 = 6, n(n-1)/2 = 6

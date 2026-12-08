@@ -1,0 +1,17 @@
+id: J03-L03-X01
+title: break는 가장 안쪽 반복만 끝낸다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    i=1 j=1
+    i=1 j=2
+    i=1 안쪽 반복 종료, counted=2
+    i=2 j=1
+    i=2 j=2
+    i=2 안쪽 반복 종료, counted=4
+    i=3 j=1
+    i=3 j=2
+    i=3 안쪽 반복 종료, counted=6
+    전체 종료, counted=6

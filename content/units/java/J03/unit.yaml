@@ -1,0 +1,28 @@
+id: J03
+track: java
+title: 조건문, 반복문, 제어 흐름
+summary: if, switch 식, while/for/do-while, break/continue로 프로그램의 실행 경로를 설계한다. 반복의 종료 조건과 불변식을 명시하는 습관을 들이고, 분기와 반복이 바이트코드의 조건 점프로 어떻게 표현되는지 확인해 무한 루프와 경계 오류를 스스로 진단한다.
+objectives:
+- if-else 사슬과 Java 17 switch 식을 상황에 맞게 선택해 분기 로직을 구현한다
+- 반복문의 시작·종료 조건과 갱신식을 근거로 반복 횟수와 최종 변수 값을 예측한다
+- 중첩 반복에서 break, continue, 레이블의 효과를 추적한다
+- 입력이 끝날 때까지 읽는 반복과 감시값 반복을 구현한다
+- 무한 루프와 off-by-one 결함을 반복 불변식으로 분석해 수정한다
+lessons:
+- J03-L01
+- J03-L02
+- J03-L03
+- J03-L04
+exercises:
+- J03-E01
+- J03-E02
+- J03-E03
+- J03-E04
+- J03-E05
+- J03-E06
+- J03-E07
+assessments:
+  pre: J03-PRE
+  post: J03-POST
+version: 1.0.0
+status: published

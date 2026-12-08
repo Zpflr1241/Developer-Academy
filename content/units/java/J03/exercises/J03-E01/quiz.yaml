@@ -1,0 +1,93 @@
+questions:
+  - id: Q1
+    type: text
+    concept: 레이블 break와 continue 추적
+    level: 1
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (각 값 뒤에 공백이 붙어 출력되며, 앞뒤 공백은 채점에서 무시된다)
+
+      ```java
+      outer:
+      for (int i = 1; i <= 3; i++) {
+          for (int j = 1; j <= 3; j++) {
+              if (j == 2) continue;
+              if (i * j == 6) break outer;
+              System.out.print(i + "" + j + " ");
+          }
+      }
+      System.out.println();
+      ```
+    answer: ["11 13 21"]
+    explanation: i=1에서는 j=1이 11, j=2는 continue로 건너뛰고, j=3은 i*j가 3이라 13을 출력한다. i=2에서는 j=1이 21을 출력하고 j=2를 건너뛴 뒤 j=3에서 i*j가 6이 되어 break outer가 실행된다. 레이블이 붙은 바깥 반복 전체가 끝나므로 i=3은 시작도 하지 않는다. 출력은 11 13 21이다.
+  - id: Q2
+    type: single
+    concept: 레이블 없는 break의 범위
+    level: 1
+    prompt: |
+      Q1의 코드에서 `break outer;`만 `break;`로 바꾸고 나머지(레이블 `outer:` 선언 포함)는 그대로 둔다. 실행 결과는 어떻게 달라지는가?
+    options:
+      - {id: A, text: "달라지지 않는다. break는 항상 가장 바깥 반복까지 끝내므로 11 13 21만 출력된다"}
+      - {id: B, text: "컴파일 오류가 난다. 선언한 레이블을 사용하지 않았기 때문이다"}
+      - {id: C, text: "i=2의 안쪽 반복만 끝나고 i=3 반복이 이어져 31과 33이 추가로 출력된다"}
+      - {id: D, text: "i=2에서 j=3의 break 뒤에도 안쪽 반복이 이어져 23이 출력된다"}
+    answer: [C]
+    explanation: 레이블 없는 break는 자신을 직접 감싼 가장 안쪽 반복 하나만 끝낸다. i=2에서 j=3일 때 안쪽 for만 끝나고 바깥 for는 i++로 i=3을 시작한다. i=3에서는 j=1이 31, j=2는 continue, j=3은 i*j가 9라 33을 출력해 전체 출력은 11 13 21 31 33이 된다. A는 break의 범위를 잘못 아는 오개념이고, B는 사용하지 않은 레이블이 오류가 아니라는 점(javac는 경고도 내지 않는다)과 어긋난다. D는 break가 실행된 뒤에도 같은 안쪽 반복이 계속된다고 보는 오해다.
+  - id: Q3
+    type: text
+    concept: 레이블 붙은 continue로 센 반복 횟수
+    level: 2
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오.
+
+      ```java
+      int count = 0;
+      outer:
+      for (int i = 0; i < 4; i++) {
+          for (int j = 0; j < 4; j++) {
+              if (j > i) continue outer;
+              if ((i + j) % 2 == 1) continue;
+              count++;
+          }
+      }
+      System.out.println(count);
+      ```
+    answer: ["6"]
+    explanation: 변수 추적표로 i마다 센다. i=0은 j=0에서 합 0이 짝수라 count=1, j=1에서 j>i라 continue outer로 빠진다. i=1은 j=0(합 1, 홀수라 건너뜀), j=1(합 2, count=2), j=2에서 빠진다. i=2는 j=0(count=3), j=1(건너뜀), j=2(count=4), j=3에서 빠진다. i=3은 j=0(건너뜀), j=1(count=5), j=2(건너뜀), j=3(count=6)이고 j=4는 조건 j<4가 거짓이라 안쪽 반복이 끝난다. 최종 count는 6이다.
+  - id: Q4
+    type: single
+    concept: continue outer의 도착 지점
+    level: 2
+    prompt: |
+      Q3의 코드에서 i=1일 때 j=2가 되어 `continue outer;`가 실행된 직후, 다음으로 실행되는 것은 무엇인가?
+    options:
+      - {id: A, text: "바깥 for의 갱신식 i++를 실행해 i=2가 된 뒤 i < 4를 검사하고, 안쪽 반복을 j=0부터 새로 시작한다"}
+      - {id: B, text: "안쪽 for의 갱신식 j++를 실행해 j=3이 되고, i=1의 안쪽 반복이 이어진다"}
+      - {id: C, text: "바깥 for의 초기식 int i = 0부터 다시 실행해 처음부터 반복한다"}
+      - {id: D, text: "i를 증가시키지 않고 i=1의 안쪽 반복을 j=0부터 다시 시작한다"}
+    answer: [A]
+    explanation: continue outer는 레이블이 붙은 반복의 현재 한 바퀴를 끝내고 그 반복의 갱신식으로 간다. 바깥 for의 갱신식은 i++이므로 i=2가 되고 조건 i < 4를 검사한 뒤 새 본문이 시작되며, 본문 안의 안쪽 for는 초기식 int j = 0부터 다시 시작한다. B는 레이블 없는 continue의 동작이고, C는 초기식이 반복 시작에 한 번만 실행된다는 점과 어긋난다. D는 갱신식을 건너뛴다고 보는 오해로, 그렇다면 같은 i에서 영원히 끝나지 않는다.
+  - id: Q5
+    type: text
+    concept: 반복이 중간에 끝난 뒤의 변수 값
+    level: 2
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (i는 반복문 밖에서 선언했으므로 반복이 끝난 뒤에도 읽을 수 있다)
+
+      ```java
+      int steps = 0;
+      int i;
+      int j = 0;
+      outer:
+      for (i = 1; i <= 5; i++) {
+          j = 0;
+          while (true) {
+              steps++;
+              if (steps >= 10) break outer;
+              j += i;
+              if (j >= 6) break;
+          }
+      }
+      System.out.println(steps + " " + i + " " + j);
+      ```
+    answer: ["10 3 0"]
+    explanation: 추적표로 따라간다. i=1에서는 j가 1씩 늘어 steps가 6이 되었을 때 j=6이라 안쪽 반복만 break로 끝난다. i=2에서는 j가 2, 4, 6이 되며 steps가 7, 8, 9가 되고 j=6에서 안쪽 반복이 끝난다. i=3에서 j=0으로 초기화한 뒤 steps++로 10이 되는 순간 break outer가 실행된다. break outer는 갱신식 i++를 실행하지 않고 바깥 반복을 끝내므로 i는 3, j는 0으로 남는다. 출력은 10 3 0이다. i가 4로 보인다고 답하기 쉽지만 그렇지 않다.

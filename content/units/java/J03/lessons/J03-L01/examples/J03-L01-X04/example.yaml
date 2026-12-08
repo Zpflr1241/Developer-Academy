@@ -1,0 +1,10 @@
+id: J03-L01-X04
+title: 중첩된 조건문을 보호절 형태로 평탄화한다
+language: java
+kind: runnable
+files: [Main.java]
+stdin: "20 1\n"
+expected:
+  stdout: |
+    중첩: 할인 요금
+    평탄: 할인 요금

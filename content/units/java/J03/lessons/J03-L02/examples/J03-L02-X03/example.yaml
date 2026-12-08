@@ -1,0 +1,13 @@
+id: J03-L02-X03
+title: 합 누적 반복의 불변식을 매 회차 확인한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    i=1 sum=0 불변식 true
+    i=2 sum=1 불변식 true
+    i=3 sum=3 불변식 true
+    i=4 sum=6 불변식 true
+    i=5 sum=10 불변식 true
+    종료 i=6 sum=15 n(n+1)/2=15

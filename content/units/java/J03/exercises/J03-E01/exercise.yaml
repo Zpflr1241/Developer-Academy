@@ -1,0 +1,21 @@
+id: J03-E01
+title: 중첩 반복과 break·continue 실행 추적
+language: java
+unit: J03
+type: concept
+tags: [nested-loop, labeled-break, labeled-continue, trace-table]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 레이블 붙은 break가 안쪽 반복이 아니라 레이블이 붙은 바깥 반복 전체를 끝낸다는 것을 추적해 출력을 예측한다
+  - continue와 레이블 붙은 continue가 다음에 실행하는 위치(갱신식)를 구분해 반복 횟수를 센다
+  - 변수 추적표로 반복이 중간에 끝난 뒤의 변수 값을 예측한다
+prerequisites: [J03-L02, J03-L03]
+related_lessons: [J03-L03]
+grading: {mode: quiz, pass_score: 80}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

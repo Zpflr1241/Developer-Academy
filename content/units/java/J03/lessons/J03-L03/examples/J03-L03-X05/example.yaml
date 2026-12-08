@@ -1,0 +1,13 @@
+id: J03-L03-X05
+title: 조기 종료로 줄어드는 반복 횟수와 플래그·레이블 비교
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    끝까지 검사: 답=808, 검사 1000회
+    break 사용: 답=808, 검사 808회
+    플래그: 7, 24
+    플래그 검사 296회
+    레이블: 7, 24
+    레이블 검사 296회
