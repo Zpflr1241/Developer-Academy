@@ -265,7 +265,7 @@ def main() -> int:
         "logs": f"progress/verification/{stamp}/logs",
     }
     run_dir.mkdir(parents=True, exist_ok=True)
-    (run_dir / "units-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    (run_dir / "units-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     if args.runner == "docker":
         ledger = json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.is_file() else {"units": {}}
