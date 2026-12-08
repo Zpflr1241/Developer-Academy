@@ -1,0 +1,304 @@
+{
+  "kind": "units",
+  "complete": true,
+  "verdict": "완료",
+  "timestamp": "20261208T020143Z",
+  "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+  "runner": "docker",
+  "duration_s": 182.7,
+  "summary": {
+    "units": 2,
+    "units_complete": 2,
+    "checks": 48,
+    "checks_passed": 48
+  },
+  "units": [
+    {
+      "unit": "J04",
+      "title": "배열, 문자열, 메모리 구조",
+      "complete": true,
+      "checks": [
+        {
+          "check": "교육과정 계획에 있는 단원",
+          "ok": true,
+          "detail": "J04"
+        },
+        {
+          "check": "단원 매니페스트 unit.yaml",
+          "ok": true,
+          "detail": "없음"
+        },
+        {
+          "check": "계획된 강의 6개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['J04-L01', 'J04-L02', 'J04-L03', 'J04-L04', 'J04-L05', 'J04-L06']"
+        },
+        {
+          "check": "계획된 정규 실습 문제 8개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['J04-E01', 'J04-E02', 'J04-E03', 'J04-E04', 'J04-E05', 'J04-E06', 'J04-E07', 'J04-E08']"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 2, \"implementation\": 2, \"debugging\": 1, \"algorithm\": 1, \"review\": 1, \"testing\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[3, 3, 2, 0, 0]"
+        },
+        {
+          "check": "문제별 채점 방식이 계획과 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "실행 가능한 예제 14개 이상",
+          "ok": true,
+          "detail": "19개"
+        },
+        {
+          "check": "강의마다 실행 가능한 예제 2개 이상, 의도적 오류 예제 1개 이상",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단 제작 (5~8문항)",
+          "ok": true,
+          "detail": "8문항"
+        },
+        {
+          "check": "단원 학습 후 평가 제작 (8~12문항)",
+          "ok": true,
+          "detail": "11문항"
+        },
+        {
+          "check": "정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 채점 환경에서 전체 테스트 통과 (8개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (20건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (25개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "독립 검증 기록 (강의)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (강의)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-07-m1-independent-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (강의)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        },
+        {
+          "check": "독립 검증 기록 (문제·평가)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (문제·평가)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-07-m1-independent-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (문제·평가)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        }
+      ],
+      "stats": {
+        "lessons": 6,
+        "exercises": 8,
+        "examples": {
+          "runnable": 19,
+          "error": 6
+        },
+        "mutants_detected": 19,
+        "assessment_questions": {
+          "pre": 8,
+          "post": 11
+        },
+        "quiz_questions": 10
+      },
+      "duration_s": 108.1,
+      "uncommitted_content_changes": false
+    },
+    {
+      "unit": "R04",
+      "title": "스택, 힙, 소유권, Move, Copy",
+      "complete": true,
+      "checks": [
+        {
+          "check": "교육과정 계획에 있는 단원",
+          "ok": true,
+          "detail": "R04"
+        },
+        {
+          "check": "단원 매니페스트 unit.yaml",
+          "ok": true,
+          "detail": "없음"
+        },
+        {
+          "check": "계획된 강의 6개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['R04-L01', 'R04-L02', 'R04-L03', 'R04-L04', 'R04-L05', 'R04-L06']"
+        },
+        {
+          "check": "계획된 정규 실습 문제 12개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['R04-E01', 'R04-E02', 'R04-E03', 'R04-E04', 'R04-E05', 'R04-E06', 'R04-E07', 'R04-E08', 'R04-E09', 'R04-E10', 'R04-E11', 'R04-E12']"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 3, \"implementation\": 4, \"debugging\": 3, \"testing\": 1, \"review\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[4, 4, 3, 1, 0]"
+        },
+        {
+          "check": "문제별 채점 방식이 계획과 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "실행 가능한 예제 16개 이상",
+          "ok": true,
+          "detail": "18개"
+        },
+        {
+          "check": "강의마다 실행 가능한 예제 2개 이상, 의도적 오류 예제 1개 이상",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단 제작 (5~8문항)",
+          "ok": true,
+          "detail": "7문항"
+        },
+        {
+          "check": "단원 학습 후 평가 제작 (8~12문항)",
+          "ok": true,
+          "detail": "10문항"
+        },
+        {
+          "check": "정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 채점 환경에서 전체 테스트 통과 (12개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (32건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (31개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "독립 검증 기록 (강의)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (강의)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-07-m1-independent-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (강의)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        },
+        {
+          "check": "독립 검증 기록 (문제·평가)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (문제·평가)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-07-m1-independent-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (문제·평가)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        }
+      ],
+      "stats": {
+        "lessons": 6,
+        "exercises": 12,
+        "examples": {
+          "runnable": 18,
+          "error": 13
+        },
+        "mutants_detected": 31,
+        "assessment_questions": {
+          "pre": 7,
+          "post": 10
+        },
+        "quiz_questions": 16
+      },
+      "duration_s": 74.5,
+      "uncommitted_content_changes": false
+    }
+  ],
+  "logs": "progress/verification/20261208T020143Z/logs"
+}

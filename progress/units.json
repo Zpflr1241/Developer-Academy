@@ -4,10 +4,10 @@
       "title": "JDK, JVM, 컴파일 및 실행 과정",
       "complete": true,
       "checks": "24/24",
-      "timestamp": "20261208T010806Z",
-      "commit": "7dcd04f09a430418bea831b42a4b073860889113",
-      "uncommitted_content_changes": true,
-      "report": "progress/verification/20261208T010806Z/units-report.json",
+      "timestamp": "20261208T015735Z",
+      "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T015735Z/units-report.json",
       "lessons": 4,
       "exercises": 4,
       "examples": {
@@ -25,10 +25,10 @@
       "title": "변수, 자료형, 형변환, 연산자",
       "complete": true,
       "checks": "24/24",
-      "timestamp": "20261208T010641Z",
-      "commit": "7dcd04f09a430418bea831b42a4b073860889113",
-      "uncommitted_content_changes": true,
-      "report": "progress/verification/20261208T010641Z/units-report.json",
+      "timestamp": "20261208T015735Z",
+      "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T015735Z/units-report.json",
       "lessons": 5,
       "exercises": 6,
       "examples": {
@@ -46,10 +46,10 @@
       "title": "조건문, 반복문, 제어 흐름",
       "complete": true,
       "checks": "24/24",
-      "timestamp": "20261208T011517Z",
-      "commit": "f9dc6ecf3f90db739fb9230723a92827a8bf8fa8",
-      "uncommitted_content_changes": true,
-      "report": "progress/verification/20261208T011517Z/units-report.json",
+      "timestamp": "20261208T015735Z",
+      "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T015735Z/units-report.json",
       "lessons": 4,
       "exercises": 7,
       "examples": {
@@ -67,10 +67,10 @@
       "title": "배열, 문자열, 메모리 구조",
       "complete": true,
       "checks": "24/24",
-      "timestamp": "20261208T003141Z",
-      "commit": "8e9a3475a6bec3d689208868dd654e28936a4688",
-      "uncommitted_content_changes": true,
-      "report": "progress/verification/20261208T003141Z/units-report.json",
+      "timestamp": "20261208T020143Z",
+      "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T020143Z/units-report.json",
       "lessons": 6,
       "exercises": 8,
       "examples": {
@@ -83,6 +83,27 @@
         "post": 11
       },
       "quiz_questions": 10
+    },
+    "R04": {
+      "title": "스택, 힙, 소유권, Move, Copy",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T020143Z",
+      "commit": "40cf7619985afa7f2a7f86565f62d9c534ac2c68",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T020143Z/units-report.json",
+      "lessons": 6,
+      "exercises": 12,
+      "examples": {
+        "runnable": 18,
+        "error": 13
+      },
+      "mutants_detected": 31,
+      "assessment_questions": {
+        "pre": 7,
+        "post": 10
+      },
+      "quiz_questions": 16
     }
   },
   "totals": {
@@ -90,7 +111,12 @@
       "units_complete": 4,
       "lessons": 19,
       "exercises": 25
+    },
+    "rust": {
+      "units_complete": 1,
+      "lessons": 6,
+      "exercises": 12
     }
   },
-  "updated": "20261208T011517Z"
+  "updated": "20261208T020143Z"
 }
