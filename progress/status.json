@@ -312,6 +312,18 @@
       "title": "전체 통합 검증, Docker Compose 배포, 설치·유지보수 문서",
       "owner": "미배정",
       "status": "todo"
+    },
+    {
+      "id": "T70",
+      "milestone": "M2",
+      "title": "사용량 절감: 개선안 문서, 반복 결함 점검표, 정적 검증기 규칙, 역할별 요약 지침",
+      "owner": "총괄",
+      "status": "done",
+      "issue": "SUL-178",
+      "evidence": [
+        "progress/verification/20261208T054038Z/report.json"
+      ],
+      "note": "검증기 테스트 52개 통과, 기존 콘텐츠 정적 검증 오류 0건(경고 11건). 효과 측정은 다음 배치에서 scripts/usage_report.py로"
     }
   ],
   "completed": [
@@ -358,7 +370,9 @@
     "에이전트의 파일 편집 도구가 이스케이프 표기를 실제 문자로 바꿔 저장 (제어 문자·비문자는 검증기가 검출, 정상 문자로 바뀐 경우는 수동 확인)",
     "통합 테스트와 브라우저 렌더링 점검의 소요 시간이 제작된 단원 수에 비례",
     "들여쓰기 깊이 기반 정적 검사(J03-E06)의 서식 의존",
-    "J03-E07의 난이도(Lv.3)가 강의 예제 때문에 낮게 체감될 수 있음"
+    "J03-E07의 난이도(Lv.3)가 강의 예제 때문에 낮게 체감될 수 있음",
+    "정적 검증기 새 규칙의 경고 11건(R04-POST 선택지 길이 편향, R04-E06 정답 위치 편향, 3단계 힌트의 답안 코드 줄 9문제): 해당 단원을 다음에 손볼 때 수정",
+    "메인 세션 컨텍스트가 76만~89만 토큰에서만 자동 압축됨: 자동 압축 창 축소 권장 (docs/USAGE_PLAN.md 5절, 사용자 결정 대기)"
   ],
   "next_actions": [
     "J05~J08 제작 배치 (M2 2차)",
@@ -515,13 +529,15 @@
     "m2_batch1": "progress/reports/m2-batch1-report.md",
     "independent_review_m2_batch1": "progress/review/2026-12-08-m2-batch1-review.md",
     "rust_entry_batch": "progress/reports/rust-entry-batch-report.md",
-    "independent_review_rust_entry_batch": "progress/review/2026-12-08-rust-entry-batch-review.md"
+    "independent_review_rust_entry_batch": "progress/review/2026-12-08-rust-entry-batch-review.md",
+    "usage_plan": "docs/USAGE_PLAN.md"
   },
   "linear": {
     "project": "P-SUL-11",
     "issues": {
       "M2 1차 배치 J01~J03": "SUL-174",
-      "Rust 진입 단원 R01~R03": "SUL-176"
+      "Rust 진입 단원 R01~R03": "SUL-176",
+      "사용량 절감": "SUL-178"
     }
   },
   "unit_verification_history": [
@@ -660,5 +676,10 @@
       "R04"
     ],
     "incomplete": []
+  },
+  "remote": {
+    "url": "https://github.com/Zpflr1241/Developer-Academy",
+    "pushed": "916383a (2026-12-08, 사용자 요청)",
+    "policy": "이후 푸시는 사용자 지시가 있을 때만"
   }
 }

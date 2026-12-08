@@ -23,6 +23,8 @@
 | `docs/API.md` | 백엔드와 프런트엔드가 공유하는 HTTP 계약 |
 | `docs/QUALITY_GATE.md` | 품질 게이트와 마일스톤 완료 판정 기준 |
 | `docs/AUTHORING_GUIDE.md` | 콘텐츠 제작 에이전트의 작업 절차와 검증 명령 |
+| `docs/briefs/` | 제작 에이전트용 역할별 요약 지침 (강의, 문제·평가). 에이전트 프롬프트는 규격 문서 대신 이 요약을 먼저 읽게 한다 |
+| `docs/USAGE_PLAN.md` | 모델 사용량 현황, 절감 방안과 트레이드오프, 적용 상태 |
 | `docs/PROGRESS.md`, `progress/status.json` | 진행 상황, 검증 증거, 기술적 부채, 다음 작업 |
 | `AGENTS.md` | 독립 검증 에이전트용 검토 지침 |
 

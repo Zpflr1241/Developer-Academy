@@ -45,6 +45,53 @@ SENSITIVE = [
     (re.compile(r"(?i)\b(?:api[_-]?key|secret[_-]?key|access[_-]?token)\b\s*[:=]\s*['\"][A-Za-z0-9_\-]{16,}['\"]"), "자격증명으로 보이는 문자열"),
     (re.compile(r"\b(?:sk|pk)-[A-Za-z0-9]{20,}\b|\bAKIA[0-9A-Z]{16}\b|\bghp_[A-Za-z0-9]{30,}\b"), "API 키 형식의 문자열"),
 ]
+# 제작 환경의 경로 흔적: 에이전트가 저장소 밖 임시 디렉터리에서 얻은 출력을 그대로 인용하면 남는다.
+# 경로 구분자 두 가지를 모두 잡되, 이 정의가 편집 도구의 이스케이프 변환을 겪지 않도록 chr(92)로 조립한다.
+_SEP = "[/" + chr(92) * 2 + "]"
+HOST_PATH_TRACE = re.compile(
+    "[A-Za-z]:" + _SEP + "+Users" + _SEP + "|AppData" + _SEP + "|" + _SEP + "Temp" + _SEP + "+claude|/tmp/claude|"
+    + _SEP + "[.]claude" + _SEP + "|scratchpad", re.IGNORECASE)
+# rustc 1.96의 panic 출력은 thread 'main' (번호) panicked at ... 형태다. 번호 없이 인용한 것은 실제 출력이 아니다.
+# 이름 자리에 줄임표를 쓴 도식 표기('...')는 대상이 아니다.
+RUST_PANIC_NO_ID = re.compile("thread '[A-Za-z_][A-Za-z0-9_:]*' panicked at")
+CODE_SUFFIXES = (".java", ".rs")
+NOT_CODE_PREFIXES = ("//", "/*", "*", "import ", "use ", "package ", "#[", "@", "}", "{")
+CODE_LIKE = re.compile("[A-Za-z_].*[=(]")
+
+
+def _line_no(text: str, pos: int) -> int:
+    return text.count(chr(10), 0, pos) + 1
+
+
+def _squash(text: str) -> str:
+    return " ".join(str(text).split())
+
+
+def _code_lines(files: dict[str, str]) -> set[str]:
+    """소스 파일들에서 뜻이 있는 코드 줄(공백 정규화)을 모은다. 주석, import, 짧은 줄은 뺀다."""
+    out: set[str] = set()
+    for path, content in files.items():
+        if not path.endswith(CODE_SUFFIXES):
+            continue
+        for line in content.split(chr(10)):
+            n = _squash(line)
+            if len(n) >= 16 and not n.startswith(NOT_CODE_PREFIXES) and CODE_LIKE.search(n):
+                out.add(n)
+    return out
+
+
+def _tail_probability(probs: list[float], k: int) -> float:
+    """독립 시행별 성공 확률이 probs일 때 성공이 k번 이상일 확률."""
+    dist = [1.0]
+    for p in probs:
+        nxt = [0.0] * (len(dist) + 1)
+        for i, v in enumerate(dist):
+            nxt[i] += v * (1 - p)
+            nxt[i + 1] += v * p
+        dist = nxt
+    return sum(dist[k:])
+
+
 H2 = re.compile(r"^## +(.+?)\s*$", re.MULTILINE)
 FENCE = re.compile(r"^```.*?^```[ \t]*$", re.MULTILINE | re.DOTALL)
 JAVA_TEST = re.compile(r"@Test\b")
@@ -119,6 +166,7 @@ class Validator:
             self.err(f"units/{unit}", f"제작된 단원을 찾을 수 없다: {unit}")
         for u in units:
             self.check_unit(u)
+            self.check_question_reuse(u)
         if not unit:
             for aid, doc in repo.assessments.items():
                 if "/units/" not in doc.get("_path", "").replace("\\", "/"):
@@ -343,12 +391,15 @@ class Validator:
         editable = ex.editable()
         state = meta["starter"]["state"]
         starter, solution = ex.starter_files(), ex.solution_files()
+        if mode != "quiz":
+            self._check_hint_leak(ex, hints, starter, solution)
         if mode == "quiz":
             quiz = ex.quiz()
             if quiz is None:
                 self.err(ex.dir / "quiz.yaml", "quiz.yaml이 없다")
             elif self.schema(quiz, "quiz.schema.json", ex.dir / "quiz.yaml"):
                 self._check_questions(ex.dir / "quiz.yaml", quiz["questions"], id_prefix=None)
+                self._check_choice_bias(ex.dir / "quiz.yaml", quiz["questions"])
                 if not 3 <= len(quiz["questions"]) <= 6:
                     self.err(ex.dir / "quiz.yaml", f"퀴즈 문항은 3~6개여야 한다 ({len(quiz['questions'])}개)")
             if editable or state != "none":
@@ -470,6 +521,7 @@ class Validator:
             self.err(path, f"파일 이름과 id {aid}가 다르다")
         questions = doc["questions"]
         self._check_questions(path, questions, id_prefix=f"{aid}-Q")
+        self._check_choice_bias(path, questions)
         kind = doc["kind"]
         if kind in ("unit_pre", "unit_post"):
             lo, hi = (5, 8) if kind == "unit_pre" else (8, 12)
@@ -530,6 +582,88 @@ class Validator:
                     self.err(path, f"{qid}: 내용이 같은 선택지가 있다")
             if PLACEHOLDER.search(q.get("prompt", "") + q.get("explanation", "")):
                 self.err(path, f"{qid}: 자리 표시자 문구가 남아 있다")
+
+    def _check_choice_bias(self, path, questions: list[dict]) -> None:
+        """선택지 길이나 정답 위치로 정답을 추측할 수 있는 편향을 찾는다.
+
+        단일 선택 문항이 4개 이상인 파일에서, 정답이 유일하게 가장 긴 선택지인 문항 수와 정답이 가장 많이 몰린 위치의
+        문항 수가 무작위 배치에서 나올 확률을 계산한다. 1% 미만이면 오류, 5% 미만이면 경고다.
+        """
+        probs: list[float] = []
+        longest = 0
+        positions: dict[int, int] = {}
+        for q in questions:
+            opts = q.get("options") or []
+            answer = q.get("answer") or []
+            if q.get("type") != "single" or len(opts) < 3 or len(answer) != 1:
+                continue
+            lengths = {o["id"]: len(_squash(o["text"])) for o in opts}
+            if answer[0] not in lengths:
+                continue
+            probs.append(1 / len(opts))
+            if lengths[answer[0]] > max(v for k, v in lengths.items() if k != answer[0]):
+                longest += 1
+            idx = [o["id"] for o in opts].index(answer[0])
+            positions[idx] = positions.get(idx, 0) + 1
+        n = len(probs)
+        if n < 4:
+            return
+        p_len = _tail_probability(probs, longest)
+        top_idx, top = max(positions.items(), key=lambda kv: kv[1])
+        p_pos = min(1.0, round(1 / min(probs)) * _tail_probability(probs, top))
+        for p, message in (
+            (p_len, f"정답이 가장 긴 선택지인 문항이 단일 선택 {n}개 중 {longest}개다. 선택지 길이로 정답을 추측할 수 있다"),
+            (p_pos, f"정답이 {top_idx + 1}번째 선택지에 몰려 있다 (단일 선택 {n}개 중 {top}개). 정답 위치로 추측할 수 있다"),
+        ):
+            if p < 0.01:
+                self.err(path, f"{message} (무작위라면 이럴 확률 {p:.1%})")
+            elif p < 0.05:
+                self.warn(path, f"{message} (무작위라면 이럴 확률 {p:.1%})")
+
+    def check_question_reuse(self, unit) -> None:
+        """한 단원의 퀴즈와 다른 퀴즈·사전 진단·사후 평가 사이에 같은 문항(지문과 선택지가 같음)을 다시 쓰지 않았는지 본다."""
+        sources: list[tuple[str, list[dict]]] = []
+        for ex in self.repo.exercises.values():
+            if ex.unit == unit.id:
+                quiz = ex.quiz() if (ex.dir / "quiz.yaml").is_file() else None
+                if isinstance(quiz, dict) and isinstance(quiz.get("questions"), list):
+                    sources.append((self._rel(ex.dir / "quiz.yaml"), quiz["questions"]))
+        for doc in self.repo.assessments.values():
+            if doc.get("unit") == unit.id and doc.get("kind") in ("unit_pre", "unit_post") and isinstance(doc.get("questions"), list):
+                sources.append((self._rel(doc.get("_path", doc.get("id", ""))), doc["questions"]))
+        seen: dict[str, tuple[str, str]] = {}
+        for where, questions in sorted(sources, key=lambda x: x[0]):
+            for q in questions:
+                if not isinstance(q, dict) or "prompt" not in q:
+                    continue
+                key = _squash(q["prompt"]) + " || " + " | ".join(sorted(_squash(o.get("text", "")) for o in q.get("options") or []))
+                first = seen.get(key)
+                # 사전 진단과 사후 평가 사이의 재사용은 check_unit이 따로 보고한다. 여기서는 퀴즈가 낀 경우만 본다
+                if first and first[0] != where and "quiz.yaml" in (first[0] + where):
+                    self.err(where, f"{q.get('id')}: {first[0]}의 {first[1]}과 같은 문항이다 (퀴즈, 사전 진단, 사후 평가 사이에 문항을 다시 쓰지 않는다)")
+                else:
+                    seen.setdefault(key, (where, str(q.get("id"))))
+
+    def _check_hint_leak(self, ex: Exercise, hints: list[str], starter: dict[str, str], solution: dict[str, str]) -> None:
+        """힌트가 모범 답안에만 있는 코드 줄을 그대로 담고 있는지 본다.
+
+        1·2단계 힌트는 한 줄이라도 오류다. 3단계는 답안 고유 코드의 절반 이상(3줄 이상)이면 오류, 그보다 적으면 경고다.
+        """
+        only = _code_lines(solution) - _code_lines(starter)
+        if len(only) < 3 or len(hints) != 3:
+            return
+        for i, hint in enumerate(hints, 1):
+            hit = sorted(only & {_squash(line) for line in hint.split(chr(10))})
+            if not hit:
+                continue
+            path = ex.dir / "hints" / f"{i}.md"
+            sample = hit[0][:60]
+            if i < 3:
+                self.err(path, f"{i}단계 힌트가 모범 답안에만 있는 코드 줄을 그대로 담고 있다: {sample}")
+            elif len(hit) >= 3 and len(hit) * 2 >= len(only):
+                self.err(path, f"3단계 힌트가 모범 답안 고유 코드 {len(only)}줄 중 {len(hit)}줄을 그대로 담고 있다 (완성 코드를 주지 않는다)")
+            else:
+                self.warn(path, f"3단계 힌트가 모범 답안에만 있는 코드 줄 {len(hit)}개를 그대로 담고 있다 (핵심 판단을 노출하지 않는지 확인): {sample}")
 
     # ── 공통 검사 ──
     def _ancestor_units(self, unit_id: str) -> set[str]:
@@ -666,6 +800,14 @@ class Validator:
                 m = pattern.search(text)
                 if m:
                     self.err(p, f"{label}: {m.group(0)[:40]}")
+            trace = HOST_PATH_TRACE.search(text)
+            if trace:
+                self.err(p, f"{_line_no(text, trace.start())}행: 제작 환경의 경로 흔적이 있다 ({trace.group(0)[:24]}). "
+                            "인용한 출력은 cli run으로 플랫폼이 보여 주는 형태를 다시 받아 넣는다")
+            panic = RUST_PANIC_NO_ID.search(text)
+            if panic:
+                self.err(p, f"{_line_no(text, panic.start())}행: panic 출력 인용에 스레드 번호가 없다 ({panic.group(0)[:40]}). "
+                            "실제 출력은 thread 'main' (번호) panicked at 형태다. cli run 결과를 붙여 넣는다")
 
 
 def validate(root: Path, unit: str | None = None) -> dict:

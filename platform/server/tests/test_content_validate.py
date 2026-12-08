@@ -275,6 +275,96 @@ def test_crlf_line_endings_are_caught(tree: Path):
     assert_caught(tree, r"J04-E02/statement\.md.*CRLF")
 
 
+# ───────────── 독립 검증에서 반복된 결함을 잡는 규칙 ─────────────
+
+LESSON = UDIR / "lessons" / "J04-L01" / "lesson.md"
+BS = chr(92)
+
+
+def messages_for(root: Path, level: str = "errors") -> list[str]:
+    return [f"{e['path']}: {e['message']}" for e in validate(root, UNIT)[level]]
+
+
+def test_host_path_trace_in_quoted_output_is_caught(tree: Path):
+    quoted = "error: 인용한 출력 --> C:" + BS + "Users" + BS + "someone" + BS + "AppData" + BS + "Local" + BS + "Temp" + BS + "x" + BS + "Main.java:3"
+    edit(tree / LESSON, lambda s: s + chr(10) + quoted + chr(10))
+    assert_caught(tree, r"J04-L01/lesson[.]md.*제작 환경의 경로 흔적")
+
+
+def test_agent_temp_directory_trace_is_caught(tree: Path):
+    edit(tree / UDIR / "exercises" / "J04-E02" / "explanation.md", lambda s: s + chr(10) + "실행 위치: /tmp/claude/work/Main.java" + chr(10))
+    assert_caught(tree, r"J04-E02/explanation[.]md.*제작 환경의 경로 흔적")
+
+
+def test_panic_quote_without_thread_id_is_caught(tree: Path):
+    edit(tree / LESSON, lambda s: s + chr(10) + "thread 'main' panicked at src/main.rs:2:5:" + chr(10))
+    assert_caught(tree, r"J04-L01/lesson[.]md.*panic 출력 인용에 스레드 번호가 없다")
+
+
+def test_panic_quote_with_thread_id_or_schematic_name_is_accepted(tree: Path):
+    ok = "thread 'main' (4821) panicked at src/main.rs:2:5:" + chr(10) + "모양은 thread '...' panicked at 파일:줄:열 이다" + chr(10)
+    edit(tree / LESSON, lambda s: s + chr(10) + ok)
+    assert not [m for m in messages_for(tree) if "panic 출력 인용" in m]
+
+
+def _single_questions(doc: dict) -> list[dict]:
+    return [q for q in doc["questions"] if q["type"] == "single"]
+
+
+def test_correct_option_always_longest_is_caught(tree: Path):
+    def pad_answers(doc):
+        for q in _single_questions(doc):
+            for o in q["options"]:
+                o["text"] = o["text"][:20] if o["id"] not in q["answer"] else o["text"] + " " + "그리고 이 선택지에만 붙은 긴 부연 설명 " * 3
+    edit_yaml(tree / UDIR / "assessments" / "J04-PRE.yaml", pad_answers)
+    assert_caught(tree, r"J04-PRE[.]yaml.*정답이 가장 긴 선택지인 문항")
+
+
+def test_correct_option_always_in_same_position_is_caught(tree: Path):
+    def answers_first(doc):
+        for q in _single_questions(doc):
+            q["options"].sort(key=lambda o: o["id"] not in q["answer"])
+    edit_yaml(tree / UDIR / "assessments" / "J04-PRE.yaml", answers_first)
+    assert_caught(tree, r"J04-PRE[.]yaml.*정답이 1번째 선택지에 몰려 있다")
+
+
+def test_balanced_choices_raise_no_bias_error(tree: Path):
+    assert not [m for m in messages_for(tree) if "선택지에 몰려" in m or "가장 긴 선택지" in m]
+
+
+def test_quiz_question_reused_in_post_assessment_is_caught(tree: Path):
+    quiz = yaml.safe_load((tree / UDIR / "exercises" / "J04-E01" / "quiz.yaml").read_text(encoding="utf-8"))
+    src = next(q for q in quiz["questions"] if q["type"] == "single")
+
+    def reuse(doc):
+        q = doc["questions"][0]
+        q.update(type="single", prompt=src["prompt"], options=src["options"], answer=src["answer"])
+    edit_yaml(tree / UDIR / "assessments" / "J04-POST.yaml", reuse)
+    assert_caught(tree, r"J04-E01/quiz[.]yaml.*J04-POST[.]yaml의 J04-POST-Q01과 같은 문항이다")
+
+
+def _append_solution_to_hint(tree: Path, number: int) -> None:
+    ex = tree / UDIR / "exercises" / "J04-E02"
+    solution = (ex / "solution" / "ScoreStats.java").read_text(encoding="utf-8")
+    edit(ex / "hints" / f"{number}.md", lambda s: s + chr(10) + "```java" + chr(10) + solution + "```" + chr(10))
+
+
+def test_solution_code_in_first_hint_is_caught(tree: Path):
+    _append_solution_to_hint(tree, 1)
+    assert_caught(tree, r"J04-E02/hints/1[.]md.*1단계 힌트가 모범 답안에만 있는 코드 줄")
+
+
+def test_complete_solution_in_third_hint_is_caught(tree: Path):
+    _append_solution_to_hint(tree, 3)
+    assert_caught(tree, r"J04-E02/hints/3[.]md.*3단계 힌트가 모범 답안 고유 코드")
+
+
+def test_partial_solution_lines_in_third_hint_are_warned_not_failed(tree: Path):
+    # 실제 J04-E02의 3단계 힌트는 답안 고유 줄 일부만 담고 있다: 오류가 아니라 경고여야 한다
+    assert not [m for m in messages_for(tree) if "J04-E02/hints/3.md" in m]
+    assert [m for m in messages_for(tree, "warnings") if "J04-E02/hints/3.md" in m and "3단계 힌트" in m]
+
+
 # ───────────── 교육과정 계획 검증기 ─────────────
 
 CHECKER = REPO / "scripts" / "check_curriculum_plan.py"
