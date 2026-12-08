@@ -4,6 +4,7 @@
     python -m devacademy.runner.cli example <예제 디렉터리 또는 ID> [...]  강의 예제 검증
     python -m devacademy.runner.cli unit <단원 ID>                         단원의 모든 문제와 예제 검증
     python -m devacademy.runner.cli grade <문제> --from solution|starter|<디렉터리>   채점 결과(JSON) 출력
+    python -m devacademy.runner.cli run <소스 디렉터리> [--stdin 문자열]      한 번 실행해 컴파일러 출력·표준 출력·표준 오류 그대로 보기
     python -m devacademy.runner.cli health                                 실행 환경 상태
 
 공통 옵션: --runner docker|local-unsafe (기본: 환경 변수 DEVACADEMY_RUNNER 또는 docker), --json
@@ -19,7 +20,7 @@ from pathlib import Path
 
 from .. import config
 from ..content.repository import ContentRepository, Example, Exercise, load_yaml, read_tree
-from .grading import grade, grade_quiz
+from .grading import example_files_for_run, grade, grade_quiz, run_program
 from .sandbox import runner_health
 from .verify import verify_example, verify_exercise
 
@@ -130,6 +131,28 @@ def cmd_grade(args) -> int:
     return 0 if result["status"] == "passed" else 1
 
 
+def cmd_run(args) -> int:
+    """소스 디렉터리를 한 번 컴파일·실행해 플랫폼이 보여 주는 출력을 그대로 인쇄한다 (본문 인용 확인용)."""
+    d = Path(args.dir).resolve()
+    files = {p: c for p, c in read_tree(d).items() if p.endswith((".java", ".rs"))}
+    if not files:
+        print(f"실행할 소스 파일이 없다: {d}", file=sys.stderr)
+        return 2
+    language = "rust" if any(p.endswith(".rs") for p in files) else "java"
+    stdin = Path(args.stdin_file).read_text(encoding="utf-8") if args.stdin_file else (args.stdin or "")
+    result = run_program(language, example_files_for_run(language, files), stdin, mode=args.runner)
+    if args.json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        print(f"status: {result['status']} (exit {result['exit_code']}, {result['runner']['mode']})")
+        for label, text in (("compile output", result["compile"]["output"]), ("stdout", result["stdout"]),
+                            ("stderr", result["stderr"])):
+            print(f"--- {label} ---")
+            if text:
+                print(text.rstrip("\n"))
+    return 0 if result["status"] != "internal_error" else 1
+
+
 def cmd_health(args) -> int:
     health = runner_health(args.runner)
     print(json.dumps(health, ensure_ascii=False, indent=2))
@@ -159,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--from", dest="source", default="solution")
     p.add_argument("--scope", choices=["all", "public"], default="all")
     p.set_defaults(fn=cmd_grade)
+    p = sub.add_parser("run", help="소스 디렉터리를 한 번 실행해 출력 그대로 보기")
+    p.add_argument("dir")
+    p.add_argument("--stdin", default="", help="표준 입력으로 줄 문자열")
+    p.add_argument("--stdin-file", default=None, help="표준 입력으로 줄 파일")
+    p.set_defaults(fn=cmd_run)
     p = sub.add_parser("health", help="실행 환경 상태")
     p.set_defaults(fn=cmd_health)
     args = ap.parse_args(argv)

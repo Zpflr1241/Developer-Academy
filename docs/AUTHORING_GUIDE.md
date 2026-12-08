@@ -18,9 +18,11 @@ cd platform/server
 .venv/Scripts/python.exe -m devacademy.runner.cli verify ../../content/units/java/J04/exercises/J04-E03
 .venv/Scripts/python.exe -m devacademy.runner.cli example ../../content/units/java/J04/lessons/J04-L02/examples/J04-L02-X01
 .venv/Scripts/python.exe -m devacademy.runner.cli grade <문제 디렉터리> --from solution      # 채점 결과 JSON
+.venv/Scripts/python.exe -m devacademy.runner.cli run <소스 디렉터리> [--stdin "입력"]        # 한 번 실행해 출력 그대로 보기
 .venv/Scripts/python.exe ../../scripts/validate_content.py --unit J04                         # 구조·스키마·링크 검증
 ```
 
+- `run`은 디렉터리의 `.java` 또는 `.rs` 파일을 채점 환경에서 한 번 컴파일·실행하고 컴파일러 출력, 표준 출력, 표준 오류를 플랫폼이 학습자에게 보여 주는 그대로 인쇄한다. 본문이나 해설에 오류 메시지와 출력을 인용할 때는 이 결과를 붙여 넣는다. 플랫폼의 javac 메시지는 `src/Main.java:3: error: ...`처럼 `src/`로 시작하는 경로를 쓰고 영어 로캘이다.
 - 기본 실행 방식은 Docker 샌드박스다(실제 채점 환경). 반복 작업 중에는 `--runner local-unsafe`를 `verify`/`example` 앞에 붙여 로컬 도구로 빠르게 확인해도 된다. **최종 확인은 반드시 Docker 방식으로 한다.**
 - 여러 에이전트가 동시에 작업하므로 `--jobs`는 2 이하로 둔다.
 - 검증기가 FAIL을 내면 detail을 읽고 고친다. 검증 조건을 우회하려고 테스트를 약하게 만들거나 명세를 흐리지 않는다.

@@ -21,6 +21,7 @@ cd platform/server
 .venv/Scripts/python.exe -m devacademy.runner.cli verify ../../content/units/<track>/<UNIT>/exercises/<ID>
 .venv/Scripts/python.exe -m devacademy.runner.cli example ../../content/units/<track>/<UNIT>/lessons/<LESSON>/examples/<X>
 .venv/Scripts/python.exe -m devacademy.runner.cli grade <문제 디렉터리> --from <임의 구현 디렉터리>
+.venv/Scripts/python.exe -m devacademy.runner.cli run <소스 디렉터리> [--stdin "입력"]     # 플랫폼이 보여 주는 출력 그대로 확인
 ```
 
 직접 작성한 코드로 가설을 확인할 때는 저장소 밖의 임시 디렉터리를 쓰고 끝나면 지운다. `javac`/`java` 17, `rustc`/`cargo` 1.96, JUnit 실행기(`platform/runner/lib/junit-platform-console-standalone.jar`)를 사용할 수 있다.
