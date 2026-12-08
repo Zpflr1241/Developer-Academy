@@ -1,0 +1,28 @@
+id: J02-L05-X02
+title: NaN, 무한대, 허용 오차 비교
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    NaN
+    Infinity
+    -Infinity
+    NaN
+    true
+    false
+    true
+    false
+    false
+    true
+    true
+    NaN
+    true
+    -Infinity
+    true
+    5.551115123125783E-17
+    3.0000000000000005E9
+    3.0E9
+    false
+    true
+    true

@@ -1,0 +1,33 @@
+id: J02-E05
+title: 비트 마스크로 권한 플래그 해석
+language: java
+unit: J02
+type: implementation
+tags: [bitwise, shift, bit-mask, flags, binary]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 비트 위치마다 하나의 권한을 대응시키는 마스크 상수를 시프트로 정의한다
+  - AND로 비트를 검사하고 OR로 켜고 AND와 반전으로 끄고 XOR로 뒤집는 식을 구분해 작성한다
+  - 이미 켜져 있거나 꺼져 있는 비트에 연산을 적용해도 결과가 올바르도록 연산자를 고른다
+prerequisites: [J02-L01, J02-L04]
+related_lessons: [J02-L01, J02-L04]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+files:
+  editable: [Main.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "비트를 끌 때 AND와 반전 대신 XOR를 써서 이미 꺼진 비트를 켠다"}
+  - {id: M2, path: mutants/M2, description: "켤 비트의 마스크를 1 << (비트 번호 + 1)로 만들어 시프트 거리가 한 칸 어긋난다"}
+  - {id: M3, path: mutants/M3, description: "비트를 켤 때 OR 대신 +를 써서 이미 켜진 비트에 올림이 생긴다"}
+  - {id: M4, path: mutants/M4, description: "WRITE 마스크를 비트 1이 아니라 비트 2로 정의해 EXECUTE와 겹친다"}
+  - {id: M5, path: mutants/M5, description: "비트를 뒤집을 때 XOR 대신 OR를 써서 켜진 비트가 꺼지지 않는다"}
+version: 1.0.0
+status: published

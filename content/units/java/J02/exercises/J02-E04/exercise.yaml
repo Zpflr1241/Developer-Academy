@@ -1,0 +1,33 @@
+id: J02-E04
+title: 평균 계산의 오버플로와 정수 나눗셈 결함 수정
+language: java
+unit: J02
+type: debugging
+tags: [overflow, integer-division, cast-position, average, assertEquals-delta]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 실패한 테스트의 기대값과 실제값을 비교해 소수부가 사라지는 결함과 값이 감기는 결함을 구별한다
+  - 정수 나눗셈이 실수로 바뀌기 전에 일어난다는 사실로 캐스트의 올바른 위치를 정한다
+  - int 합계의 오버플로를 long으로 피하되 승격이 합하기 전에 이루어지게 고친다
+prerequisites: [J02-L03, J02-L04]
+related_lessons: [J02-L03, J02-L04]
+grading:
+  mode: unit_test
+environment:
+  runtime: java17
+files:
+  editable: [Averages.java]
+starter:
+  state: buggy
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "average3가 합계는 long으로 구하지만 정수 나눗셈 뒤에 double로 바꿔 소수부를 잃는다"}
+  - {id: M2, path: mutants/M2, description: "average3가 3.0으로 나누지만 int 합계가 이미 감겨 큰 값에서 틀린다"}
+  - {id: M3, path: mutants/M3, description: "averageOfTwo가 int 합이 감긴 뒤에 long으로 캐스트해 오버플로를 못 막는다"}
+  - {id: M4, path: mutants/M4, description: "ratioPercent가 정수 곱셈과 나눗셈을 끝낸 뒤 double로 캐스트해 소수부를 잃고 큰 값에서 감긴다"}
+  - {id: M5, path: mutants/M5, description: "averageOfTwo가 오버플로를 피하려고 a / 2 + b / 2로 먼저 나눠 각 항의 .5를 정수 나눗셈으로 잃는다"}
+version: 1.0.0
+status: published

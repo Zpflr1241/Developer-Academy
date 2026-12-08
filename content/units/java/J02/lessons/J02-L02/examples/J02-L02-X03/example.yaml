@@ -1,0 +1,11 @@
+id: J02-L02-X03
+title: 선언과 대입을 나누는 올바른 흐름
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    3
+    1 4 3
+    40
+    4

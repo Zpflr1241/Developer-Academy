@@ -1,0 +1,8 @@
+id: J02-L04-X07
+title: 정수를 0으로 나누면 ArithmeticException이 발생한다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["나누기 전"]
+  error_contains: ["ArithmeticException", "/ by zero"]

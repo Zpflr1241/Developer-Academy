@@ -1,0 +1,19 @@
+id: J02-L05-X05
+title: 금액은 정수 최소 단위나 BigDecimal 문자열 생성자로 다룬다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    5970
+    true
+    12
+    13
+    12
+    12
+    0.1000000000000000055511151231257827021181583404541015625
+    0.1
+    0.3
+    true
+    3.3000000000000003
+    0.30000000000000004

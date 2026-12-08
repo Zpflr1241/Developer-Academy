@@ -1,0 +1,20 @@
+id: J02-L04-X01
+title: 정수 나눗셈은 0 방향으로 자르고 나머지는 피제수의 부호를 따른다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    3
+    -3
+    -3
+    1
+    -1
+    1
+    -1
+    -7
+    3.5
+    6.0
+    1.5
+    2
+    -1

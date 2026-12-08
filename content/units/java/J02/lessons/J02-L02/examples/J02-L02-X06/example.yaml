@@ -1,0 +1,7 @@
+id: J02-L02-X06
+title: int 범위를 넘는 정수 리터럴
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["integer number too large"]

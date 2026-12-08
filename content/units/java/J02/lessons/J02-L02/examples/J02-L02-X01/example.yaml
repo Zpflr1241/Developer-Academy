@@ -1,0 +1,16 @@
+id: J02-L02-X01
+title: 리터럴 표기, 진법 접두사, 밑줄, 접미사
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    255
+    255
+    255
+    255
+    1000000
+    3000000000
+    1.5 1.5
+    true
+    66

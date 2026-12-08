@@ -1,0 +1,195 @@
+id: J02-POST
+kind: unit_post
+title: J02 학습 후 평가
+description: 변수, 자료형, 형변환, 연산자 단원을 마친 뒤 결과 예측과 원인 판별로 이해도를 확인한다. 기본형과 2의 보수, 변수 선언, 형변환과 오버플로, 연산자, 실수와 문자의 함정을 고르게 묻는다.
+track: java
+unit: J02
+questions:
+  - id: J02-POST-Q01
+    unit: J02
+    concept: 2의 보수와 byte 절단
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (`0x80`은 2진수로 1000_0000이고 `0xFF`는 1111_1111이다)
+
+      ```java
+      byte b = (byte) 0x80;
+      System.out.println(b + " " + (b & 0xFF));
+      ```
+    answer: ["-128 128"]
+    explanation: 0x80의 비트 패턴 1000_0000을 byte로 해석하면 최상위 비트가 1이므로 음수이며 2의 보수 표현에서 -128이다. b & 0xFF는 b가 int로 승격될 때 부호 확장된 상위 비트를 0xFF 마스크로 지워 하위 8비트만 남기므로 128이 된다.
+  - id: J02-POST-Q02
+    unit: J02
+    concept: 2의 보수 표현의 비대칭
+    level: 2
+    type: single
+    prompt: |
+      다음 코드는 음수인 -2147483648을 출력한다. `abs`는 절댓값을 돌려주는 메서드인데 결과가 음수인 이유로 가장 알맞은 것은 무엇인가?
+
+      ```java
+      System.out.println(Math.abs(Integer.MIN_VALUE));
+      ```
+    options:
+      - {id: A, text: "Math.abs는 실수용 메서드라 int 인자를 넣으면 부호 처리가 올바르지 않기 때문이다"}
+      - {id: B, text: "int에는 +2147483648을 담을 수 없어 부호를 바꾼 결과가 같은 비트 패턴으로 감기기 때문이다"}
+      - {id: C, text: "Integer.MIN_VALUE의 최상위 비트가 0이라 Math.abs가 이미 양수라고 판단하기 때문이다"}
+      - {id: D, text: "Math.abs가 int를 long으로 넓혀 계산한 뒤 int로 줄이면서 부호 비트를 잃기 때문이다"}
+    answer: [B]
+    explanation: 2의 보수에서 음수는 양수보다 하나 더 많다. int의 최솟값 -2147483648의 절댓값 2147483648은 int 최댓값 2147483647보다 1 크므로 표현할 수 없다. 부호를 바꾸는 계산 결과의 비트 패턴이 다시 1000...0이 되어 같은 값이 남는다. 예외를 던지지도 않는다. Math.abs는 int 인자용이 따로 있어 int로 계산하고(A, D), MIN_VALUE의 최상위 비트는 1이다(C). 순환 대신 예외가 필요하면 Math.absExact를 쓴다.
+  - id: J02-POST-Q03
+    unit: J02
+    concept: 지역 변수의 명확한 할당
+    level: 1
+    type: single
+    prompt: |
+      다음 코드는 컴파일되지 않는다. 컴파일러가 거부하는 이유로 가장 알맞은 것은 무엇인가?
+
+      ```java
+      int total;
+      total += 5;
+      System.out.println(total);
+      ```
+    options:
+      - {id: A, text: "total에 값을 대입하기 전에 복합 대입이 값을 읽기 때문이다"}
+      - {id: B, text: "int 지역 변수의 기본값은 0이라 경고만 나오고 5가 출력되기 때문에 오류는 다른 줄에 있다"}
+      - {id: C, text: "복합 대입 연산자는 선언과 같은 줄에서만 쓸 수 있기 때문이다"}
+      - {id: D, text: "실행하면 NullPointerException이 발생할 것을 컴파일러가 미리 알기 때문이다"}
+    answer: [A]
+    explanation: total += 5는 total = total + 5와 같아서 오른쪽에서 total의 현재 값을 먼저 읽는다. 지역 변수는 대입되기 전에는 값을 읽을 수 없고 컴파일러가 variable total might not have been initialized 오류를 낸다. 지역 변수에는 기본값이 없고, int는 null을 가질 수 없어 NullPointerException과도 관계가 없다.
+  - id: J02-POST-Q04
+    unit: J02
+    concept: 정수 리터럴의 타입
+    level: 1
+    type: single
+    prompt: |
+      다음 코드는 `integer number too large` 컴파일 오류를 낸다. 3000000000은 long의 범위 안인데도 오류가 나는 이유로 가장 알맞은 것은 무엇인가?
+
+      ```java
+      long big = 3000000000;
+      ```
+    options:
+      - {id: A, text: "long의 최댓값이 3000000000보다 작아서 대입할 수 없기 때문이다"}
+      - {id: B, text: "큰 수는 3_000_000_000처럼 밑줄로 자릿수를 구분해야 하기 때문이다"}
+      - {id: C, text: "접미사 없는 정수 리터럴은 int인데 그 값이 int 범위를 넘기 때문이다"}
+      - {id: D, text: "long 변수에 정수 리터럴을 넣으려면 (long) 캐스트가 필요하기 때문이다"}
+    answer: [C]
+    explanation: 리터럴의 타입은 대입 대상이 아니라 리터럴 표기가 정한다. 접미사 없는 정수 리터럴은 int이므로 int 범위를 넘으면 컴파일러가 그 자리에서 거부한다. 3000000000L처럼 L 접미사를 붙이면 long 리터럴이 되어 통과한다. 리터럴 자체가 잘못된 것이므로 (long) 3000000000처럼 캐스트해도 같은 오류가 나고, int 범위 안의 리터럴은 캐스트 없이 long에 대입된다. 밑줄은 읽기 편하게 할 뿐 타입을 바꾸지 않는다. long의 최댓값은 약 9.2 x 10^18이다.
+  - id: J02-POST-Q05
+    unit: J02
+    concept: 확대 변환의 정밀도 손실
+    level: 3
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (`float`의 가수부는 24비트라서 2^24 = 16777216보다 큰 정수는 일부만 정확히 표현한다)
+
+      ```java
+      int i = 16777217;
+      float f = i;
+      System.out.println((int) f);
+      ```
+    answer: ["16777216"]
+    explanation: int에서 float로의 변환은 캐스트 없이 허용되는 확대 변환이지만 float의 유효 숫자 24비트로는 16777217을 정확히 나타내지 못한다. 가장 가까운 표현 가능한 값인 16777216으로 반올림되어 저장되고 다시 int로 바꿔도 되돌아오지 않는다. 확대 변환이 값을 항상 보존하는 것은 아니다.
+  - id: J02-POST-Q06
+    unit: J02
+    concept: Math.addExact와 오버플로 검출
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 실행하면 어떻게 되는가?
+
+      ```java
+      int sum = Math.addExact(2_000_000_000, 2_000_000_000);
+      System.out.println(sum);
+      ```
+    options:
+      - {id: A, text: "결과가 int 범위를 넘는다는 컴파일 오류가 난다"}
+      - {id: B, text: "값이 감겨 -294967296이 출력된다"}
+      - {id: C, text: "long으로 계산되어 4000000000이 출력된다"}
+      - {id: D, text: "ArithmeticException이 발생한다"}
+    answer: [D]
+    explanation: Math.addExact는 결과가 int 범위를 넘으면 값을 감기게 두지 않고 ArithmeticException(메시지 integer overflow)을 던져 프로그램이 중단되므로 println은 실행되지 않는다. 일반 + 연산자라면 -294967296이 되었을 것이다. int 인자를 받는 addExact는 int로 계산하므로 4000000000을 돌려줄 수 없고, 두 인자가 모두 int 범위 안이며 컴파일러는 호출 결과를 미리 계산하지 않으므로 컴파일 오류도 아니다.
+  - id: J02-POST-Q07
+    unit: J02
+    concept: 정수 나눗셈, 나머지, 시프트
+    level: 3
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (-17의 32비트 2진수는 11111111 11111111 11111111 11101111이다)
+
+      ```java
+      int a = -17;
+      System.out.println(a / 5 + " " + a % 5 + " " + (a >> 2) + " " + (a >>> 28));
+      ```
+    answer: ["-3 -2 -5 15"]
+    explanation: 정수 나눗셈은 0 방향으로 몫을 자르므로 -17 / 5는 -3이고 나머지는 -17 - (-3 * 5) = -2다. a >> 2는 부호를 유지하는 산술 시프트로 2의 보수에서 내림 나눗셈과 같아 floor(-17 / 4) = -5다. a >>> 28은 부호 없는 시프트라 상위 4비트가 0으로 채워지고 남은 상위 4비트 1111이 15가 된다.
+  - id: J02-POST-Q08
+    unit: J02
+    concept: 조건 연산자와 우선순위
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (조건 연산자 `? :`는 오른쪽에서 묶인다)
+
+      ```java
+      int a = 5, b = 8;
+      int m = a > b ? a : b > 6 ? b * 2 : 0;
+      System.out.println(m);
+      ```
+    answer: ["16"]
+    explanation: >-
+      조건 연산자는 오른쪽 결합이라 `a > b ? a : (b > 6 ? b * 2 : 0)`으로 묶인다. a > b는 5 > 8이므로 false라서 else 쪽 식을 평가한다. b > 6은 참이므로 b * 2 = 16이 m에 들어간다.
+  - id: J02-POST-Q09
+    unit: J02
+    concept: 부동소수점 오차와 비교
+    level: 2
+    type: single
+    prompt: |
+      다음 코드는 `false`를 출력한다. 이유와 올바른 비교 방법을 짝지은 것으로 알맞은 것은 무엇인가?
+
+      ```java
+      System.out.println(0.1 * 3 == 0.3);
+      ```
+    options:
+      - {id: A, text: "0.1을 2진수로 정확히 담지 못해 곱에 오차가 생긴다. 차의 절댓값이 허용 오차보다 작은지로 비교한다"}
+      - {id: B, text: "double에는 ==를 쓸 수 없기 때문이다. 항상 equals 메서드로 비교해야 한다"}
+      - {id: C, text: "곱셈이 float로 계산되어 정밀도가 낮기 때문이다. 모든 값을 long으로 바꿔 비교한다"}
+      - {id: D, text: "0.3이 int로 변환되어 비교되기 때문이다. 0.3을 (double) 캐스트해서 비교한다"}
+    answer: [A]
+    explanation: 0.1 * 3은 0.30000000000000004이고 리터럴 0.3과 비트 패턴이 다르다. 10진 소수 0.1은 2진수로 무한히 반복되어 double이 가장 가까운 값을 저장하기 때문이다. 실수는 Math.abs(x - y) < 1e-9처럼 허용 오차로 비교하거나 금액이면 정수 단위로 계산한다. == 연산자는 double에도 쓸 수 있고, 기본형 double에는 equals 메서드가 없으며, 0.3은 이미 double이다.
+  - id: J02-POST-Q10
+    unit: J02
+    concept: char와 복합 대입
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. ('a'의 유니코드 값은 97이다)
+
+      ```java
+      char c = 'a';
+      c += 2;
+      int n = c + 1;
+      System.out.println(c + " " + n);
+      ```
+    answer: ["c 100"]
+    explanation: c += 2는 c = (char) (c + 2)와 같아 암묵적 캐스트가 포함된다. 97 + 2 = 99가 char로 돌아가 문자 c가 된다. c + 1은 char가 int로 승격되어 99 + 1 = 100이다. 문자열 연결에서 char 변수 c는 문자 c로, int 변수 n은 100으로 출력된다.
+  - id: J02-POST-Q11
+    unit: J02
+    concept: 금액 계산과 부동소수점 오차
+    level: 3
+    type: single
+    prompt: |
+      19.99달러를 센트 단위 정수로 바꾸려는 코드다. 출력과 그 이유로 알맞은 것은 무엇인가?
+
+      ```java
+      System.out.println((int) (19.99 * 100));
+      ```
+    options:
+      - {id: A, text: "1999. 19.99 * 100은 정확히 1999.0으로 계산된다"}
+      - {id: B, text: "1998. 곱이 1999보다 조금 작고 캐스트가 소수부를 버린다"}
+      - {id: C, text: "1999. 곱에 오차가 있어도 (int)가 가까운 정수로 반올림한다"}
+      - {id: D, text: "컴파일 오류. double을 int로 캐스트할 수 없다"}
+    answer: [B]
+    explanation: 19.99는 2진 부동소수점으로 정확히 표현되지 않고 곱셈 결과가 1998.9999999999998이다. double을 int로 캐스트하면 소수부를 반올림하지 않고 0 방향으로 버려 1998이 된다. 이 때문에 금액은 처음부터 센트나 원 같은 정수 단위로 저장하거나 BigDecimal을 쓰는 편이 안전하다.
+version: 1.0.0
+status: published

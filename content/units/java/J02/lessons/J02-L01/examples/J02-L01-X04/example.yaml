@@ -1,0 +1,7 @@
+id: J02-L01-X04
+title: byte 범위를 넘는 리터럴은 대입할 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types", "possible lossy conversion from int to byte"]

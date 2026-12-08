@@ -1,0 +1,16 @@
+id: J02-L04-X04
+title: 단락 평가와 조건 연산자에서 평가되지 않는 오른쪽 피연산자
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    false 0
+    false 1
+    true 0
+    true 1
+    100 0
+    B
+    false
+    false
+    false

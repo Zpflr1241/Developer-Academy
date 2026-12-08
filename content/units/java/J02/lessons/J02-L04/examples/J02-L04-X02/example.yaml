@@ -1,0 +1,13 @@
+id: J02-L04-X02
+title: 전위·후위 증감과 왼쪽에서 오른쪽으로의 평가 순서
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    5 6
+    6 6
+    4 3
+    8
+    3
+    11 10

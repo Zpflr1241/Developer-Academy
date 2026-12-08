@@ -1,0 +1,21 @@
+id: J02-E01
+title: 정수 연산과 형변환 결과 예측
+language: java
+unit: J02
+type: concept
+tags: [integer-division, overflow, cast, compound-assignment, promotion]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 정수 나눗셈과 실수로의 변환 시점에 따라 결과가 달라지는 이유를 설명하고 값을 예측한다
+  - int 오버플로가 일어나는 시점과 long으로의 확대 변환이 오버플로를 되돌리지 못함을 설명한다
+  - 축소 캐스트의 비트 절단과 복합 대입의 암묵적 캐스트 결과를 2의 보수 표현으로 계산한다
+prerequisites: [J02-L01, J02-L03]
+related_lessons: [J02-L01, J02-L03]
+grading: {mode: quiz, pass_score: 80}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

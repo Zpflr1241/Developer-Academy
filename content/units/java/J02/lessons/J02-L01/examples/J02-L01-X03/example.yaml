@@ -1,0 +1,12 @@
+id: J02-L01-X03
+title: 기본형은 값이 복사되고 타입 폭이 결과를 바꾼다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    a = 10, b = 99
+    int 합  = -294967296
+    long 합 = 4000000000
+    3
+    3.5

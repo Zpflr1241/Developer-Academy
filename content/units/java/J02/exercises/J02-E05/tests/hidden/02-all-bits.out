@@ -1,0 +1,10 @@
+current: 111111 (63)
+READ=true
+WRITE=true
+EXECUTE=true
+DELETE=true
+SHARE=true
+ADMIN=true
+grant: 111111 (63)
+revoke: 111110 (62)
+toggle: 011111 (31)

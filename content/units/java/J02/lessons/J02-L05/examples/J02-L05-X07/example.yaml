@@ -1,0 +1,7 @@
+id: J02-L05-X07
+title: Math.round(double)의 결과를 int에 담을 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types", "possible lossy conversion from long to int"]

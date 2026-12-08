@@ -1,0 +1,14 @@
+id: J02-L01-X01
+title: 기본형의 크기와 표현 범위를 상수로 확인한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    byte  8 -128 ~ 127
+    short 16 -32768 ~ 32767
+    int   32 -2147483648 ~ 2147483647
+    long  64 -9223372036854775808 ~ 9223372036854775807
+    char  16 0 ~ 65535
+    float  32 3.4028235E38
+    double 64 1.7976931348623157E308

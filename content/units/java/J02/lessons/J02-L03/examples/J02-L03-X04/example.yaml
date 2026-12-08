@@ -1,0 +1,7 @@
+id: J02-L03-X04
+title: Math.addExact는 오버플로를 예외로 알린다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  error_contains: ["ArithmeticException", "integer overflow"]

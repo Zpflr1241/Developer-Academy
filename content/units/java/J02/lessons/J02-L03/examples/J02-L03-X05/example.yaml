@@ -1,0 +1,7 @@
+id: J02-L03-X05
+title: byte끼리의 덧셈 결과는 int이다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types", "possible lossy conversion from int to byte"]

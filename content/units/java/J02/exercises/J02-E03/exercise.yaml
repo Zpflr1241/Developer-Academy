@@ -1,0 +1,33 @@
+id: J02-E03
+title: 초 단위 시간을 일·시·분·초로 변환
+language: java
+unit: J02
+type: implementation
+tags: [integer-division, remainder, long, cast, overflow]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 정수 나눗셈과 나머지 연산을 순서에 맞게 조합해 총 초를 일·시·분·초로 분해한다
+  - int 범위를 넘는 초를 long으로 받아 계산하고 결과를 int로 줄이는 캐스트 위치를 정한다
+  - 일·시·분·초를 총 초로 합칠 때 중간 곱셈이 int 범위에서 감기지 않도록 long 리터럴로 승격한다
+prerequisites: [J02-L03, J02-L04]
+related_lessons: [J02-L03, J02-L04]
+grading:
+  mode: unit_test
+environment:
+  runtime: java17
+files:
+  editable: [TimeParts.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "days가 long 값을 먼저 int로 캐스트한 뒤 나눠 int 범위를 넘는 입력에서 틀린다"}
+  - {id: M2, path: mutants/M2, description: "hours가 하루 단위를 빼지 않아 24시간 이상의 값을 돌려준다"}
+  - {id: M3, path: mutants/M3, description: "minutes가 시간 단위를 빼지 않고 총 분을 돌려준다"}
+  - {id: M4, path: mutants/M4, description: "toTotalSeconds가 int로 곱셈과 덧셈을 해 int 범위를 넘으면 감긴다"}
+  - {id: M5, path: mutants/M5, description: "하루를 24 * 60 * 60 = 86400초가 아니라 24 * 3600 * 60초로 계산한다"}
+version: 1.0.0
+status: published

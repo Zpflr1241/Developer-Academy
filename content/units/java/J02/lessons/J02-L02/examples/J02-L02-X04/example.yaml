@@ -1,0 +1,7 @@
+id: J02-L02-X04
+title: 초기화하지 않은 지역 변수를 읽으면 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["variable total might not have been initialized"]

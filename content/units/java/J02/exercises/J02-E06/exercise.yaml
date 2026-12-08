@@ -1,0 +1,49 @@
+id: J02-E06
+title: 요금 계산 코드의 매직 넘버와 실수 비교 정리
+language: java
+unit: J02
+type: review
+tags: [magic-number, final-constant, floating-point, integer-arithmetic, refactoring]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 의미 없이 흩어진 숫자 리터럴에 static final 상수로 이름을 붙인다
+  - double 곱셈 결과를 ==로 비교하는 코드의 위험을 설명하고 정수(원) 단위 비교로 바꾼다
+  - 반복된 캐스트를 정수 연산으로 없애면서 테스트가 정의한 동작을 그대로 보존한다
+prerequisites: [J02-L02, J02-L03, J02-L05]
+related_lessons: [J02-L02, J02-L05]
+grading:
+  mode: unit_test
+  static_checks:
+    - {id: no-magic-literals, type: forbid_regex,
+       pattern: '^(?!.*\b(?:static\s+final|final\s+static)\b).*(?<![\w.])(?:0[xXbB][0-9a-fA-F_]+|0[0-7_]+|[2-9][\d_]*|1[\d_]+)[lL]?(?![\w.])',
+       description: "0과 1을 제외한 정수 리터럴(100L, 0x64 같은 표기 포함)은 static final 상수 선언 줄 밖에서 쓰지 않는다"}
+    - {id: no-floating-point, type: forbid_regex,
+       pattern: '\b(?:double|float)\b|(?<![\w.])(?:\d[\d_]*\.\d*|\.\d)|(?<![\w.])\d[\d_]*(?:[eE][+-]?\d|[dDfF](?![\w.]))',
+       description: "double, float 타입과 실수 리터럴(0.7, .7, 7e-1, 70d, 5f 등)을 쓰지 않고 정수 계산만 한다"}
+    - {id: no-casts, type: forbid_regex, pattern: '\(\s*(?:int|long|short|byte|char|double|float)\s*\)',
+       description: "기본형 캐스트를 쓰지 않는다"}
+    - {id: uses-constants, type: require_regex, pattern: '(?:static\s+final|final\s+static)\s+int\s+[A-Z][A-Z0-9_]*\s*=',
+       description: "static final int 상수를 선언한다"}
+  rubric:
+    - {id: constant-names, description: "상수 이름이 값이 아니라 의미를 드러낸다 (예: BASE_FARE는 되고 FOUR_THOUSAND_EIGHT_HUNDRED는 안 된다)"}
+    - {id: units-in-names, description: "원, 미터, 퍼센트 같은 단위와 올림·버림 같은 규칙이 상수 이름이나 주석에 드러난다"}
+    - {id: no-duplication, description: "같은 퍼센트 계산 식이 여러 곳에 복사되어 있지 않거나, 반복되는 부분이 이름 있는 상수나 식으로 정리되어 있다"}
+    - {id: behavior-preserved, description: "메서드 시그니처와 요구사항에 적힌 동작을 바꾸지 않았고, 바꿀 때마다 테스트를 다시 실행해 확인했다"}
+environment:
+  runtime: java17
+files:
+  editable: [FareCalculator.java]
+starter:
+  state: passing
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "추가 거리를 올림하지 않고 정수 나눗셈으로 버려 131미터 미만의 남는 거리에 요금이 붙지 않는다"}
+  - {id: M2, path: mutants/M2, description: "포인트를 원 미만 버림이 아니라 반올림해 999원에서 50포인트를 준다"}
+  - {id: M3, path: mutants/M3, description: "회원가 확인을 paid == list * 70 / 100으로 바꿔 원 미만이 버려져 70퍼센트가 아닌 금액도 true가 된다"}
+  - {id: M4, path: mutants/M4, description: "Math.max(0, ...)를 빼서 기본 거리 미만에서 추가 거리가 음수가 되어 요금이 기본 요금보다 낮아진다"}
+  - {id: M5, path: mutants/M5, description: "5 / 100을 먼저 계산해 정수 나눗셈 결과 0을 곱하므로 포인트가 항상 0이다"}
+version: 1.0.0
+status: published

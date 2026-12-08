@@ -1,0 +1,21 @@
+id: J02-L03-X02
+title: 명시적 캐스트의 비트 절단, 소수부 버림, 범위 초과
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    -56
+    -128
+    127
+    4464
+    A
+    11001000
+    3
+    -3
+    4
+    2147483647
+    -2147483648
+    9223372036854775807
+    NaN
+    0

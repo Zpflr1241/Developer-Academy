@@ -1,0 +1,21 @@
+id: J02-E02
+title: 증감 연산과 단락 평가의 실행 순서 예측
+language: java
+unit: J02
+type: concept
+tags: [increment, short-circuit, evaluation-order, precedence, compound-assignment]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 전위·후위 증감이 식의 값과 변수의 값을 언제 바꾸는지 추적해 최종 값을 예측한다
+  - 단락 평가가 오른쪽 피연산자의 부작용을 건너뛰는 조건과 비단락 연산자와의 차이를 설명한다
+  - 피연산자가 왼쪽에서 오른쪽으로 평가된다는 규칙으로 부작용이 섞인 식과 복합 대입의 결과를 계산한다
+prerequisites: [J02-L02, J02-L04]
+related_lessons: [J02-L04]
+grading: {mode: quiz, pass_score: 80}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

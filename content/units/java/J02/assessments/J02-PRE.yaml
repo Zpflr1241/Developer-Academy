@@ -1,0 +1,127 @@
+id: J02-PRE
+kind: unit_pre
+title: J02 사전 진단
+description: 변수, 자료형, 형변환, 연산자 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다. 점수는 학습 경로 추천에만 쓰이며 정답 여부가 부담이 되지 않는다.
+track: java
+unit: J02
+questions:
+  - id: J02-PRE-Q01
+    unit: J02
+    concept: byte의 표현 범위
+    level: 1
+    type: single
+    prompt: Java의 `byte` 자료형이 담을 수 있는 정수의 범위는 무엇인가?
+    options:
+      - {id: A, text: "0부터 255까지"}
+      - {id: B, text: "-128부터 127까지"}
+      - {id: C, text: "-256부터 255까지"}
+      - {id: D, text: "-32768부터 32767까지"}
+    answer: [B]
+    explanation: byte는 8비트 부호 있는 정수다. 2의 보수 표현에서 8비트로 나타낼 수 있는 값은 -128부터 127까지다. 0부터 255는 부호 없는 8비트의 범위이고 Java의 byte에는 해당하지 않는다. -32768부터 32767은 16비트 short의 범위다.
+  - id: J02-PRE-Q02
+    unit: J02
+    concept: 지역 변수의 명확한 할당
+    level: 1
+    type: single
+    prompt: |
+      다음 코드는 어떻게 되는가?
+
+      ```java
+      int count;
+      System.out.println(count);
+      ```
+    options:
+      - {id: A, text: "0이 출력된다"}
+      - {id: B, text: "null이 출력된다"}
+      - {id: C, text: "컴파일은 되지만 실행 중 예외가 발생한다"}
+      - {id: D, text: "컴파일 오류가 발생한다"}
+    answer: [D]
+    explanation: 지역 변수는 필드와 달리 기본값으로 초기화되지 않는다. 값을 대입하기 전에 읽으면 컴파일러가 variable count might not have been initialized 오류로 막는다. int에는 null이 없고 실행 단계까지 가지 않는다.
+  - id: J02-PRE-Q03
+    unit: J02
+    concept: int 덧셈의 오버플로
+    level: 2
+    type: single
+    prompt: |
+      다음 코드의 출력은? (`int`의 최댓값은 2147483647이다)
+
+      ```java
+      long total = 2_000_000_000 + 2_000_000_000;
+      System.out.println(total);
+      ```
+    options:
+      - {id: A, text: "-294967296"}
+      - {id: B, text: "4000000000"}
+      - {id: C, text: "컴파일 오류"}
+      - {id: D, text: "0"}
+    answer: [A]
+    explanation: 두 리터럴이 모두 int이므로 덧셈도 int로 계산된다. 합 4000000000은 int 범위를 넘어 4000000000 - 4294967296 = -294967296으로 감긴 뒤 long에 확대 변환되어 저장된다. 대입 대상이 long이어도 우변의 계산 타입은 바뀌지 않는다. 각 리터럴이 int 범위 안이라 컴파일 오류도 아니다.
+  - id: J02-PRE-Q04
+    unit: J02
+    concept: 음수의 나머지 연산
+    level: 1
+    type: single
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      System.out.println(-7 % 3);
+      ```
+    options:
+      - {id: A, text: "2"}
+      - {id: B, text: "1"}
+      - {id: C, text: "-1"}
+      - {id: D, text: "-2"}
+    answer: [C]
+    explanation: Java의 나머지 연산 결과는 피제수의 부호를 따른다. -7을 3으로 나눈 몫은 0 방향으로 잘려 -2이고 -7 - (-2 * 3) = -1이다. 수학의 나머지(0 이상)인 2와 다르다.
+  - id: J02-PRE-Q05
+    unit: J02
+    concept: 비트 AND, OR, XOR
+    level: 2
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (6은 2진수로 110, 3은 011이다)
+
+      ```java
+      System.out.println((6 & 3) + " " + (6 | 3) + " " + (6 ^ 3));
+      ```
+    answer: ["2 7 5"]
+    explanation: 110과 011을 비트별로 계산한다. AND는 양쪽이 모두 1인 비트만 남아 010으로 2, OR는 한쪽이라도 1이면 111로 7, XOR는 서로 다를 때 1이므로 101로 5다.
+  - id: J02-PRE-Q06
+    unit: J02
+    concept: 부동소수점 비교
+    level: 1
+    type: single
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      System.out.println(0.1 + 0.2 == 0.3);
+      ```
+    options:
+      - {id: A, text: "true"}
+      - {id: B, text: "false"}
+      - {id: C, text: "컴파일 오류"}
+      - {id: D, text: "0.3"}
+    answer: [B]
+    explanation: 0.1과 0.2는 2진 부동소수점으로 정확히 표현되지 않아 합이 0.30000000000000004가 된다. 이 값은 리터럴 0.3과 다르므로 == 비교가 false다. 실수는 허용 오차 안에서 같은지 비교한다. 비교 연산의 결과는 boolean이라 D의 0.3은 출력될 수 없다.
+  - id: J02-PRE-Q07
+    unit: J02
+    concept: char와 정수의 연산
+    level: 1
+    type: single
+    prompt: |
+      다음 코드의 출력은?
+
+      ```java
+      System.out.println('a' + 1);
+      ```
+    options:
+      - {id: A, text: "b"}
+      - {id: B, text: "a1"}
+      - {id: C, text: "98"}
+      - {id: D, text: "컴파일 오류"}
+    answer: [C]
+    explanation: 문자 a의 유니코드 값은 97이고 char와 int의 덧셈은 int로 계산된다. 97 + 1 = 98이 출력된다. 문자열 연결이 아니므로 a1이 아니고, 결과 타입이 int라 문자 b로 출력되지도 않는다. 문자로 보려면 (char) ('a' + 1)처럼 캐스트해야 한다.
+version: 1.0.0
+status: published

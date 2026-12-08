@@ -1,0 +1,7 @@
+id: J02-L04-X06
+title: byte 변수에 b + 5를 대입하면 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types", "possible lossy conversion from int to byte"]

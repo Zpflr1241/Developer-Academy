@@ -1,0 +1,26 @@
+id: J02-L05-X03
+title: char와 정수의 상호 변환
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    A
+    65
+    66
+    B
+    c
+    195
+    ab
+    7
+    14
+    5
+    y
+    z
+    C
+    32
+    65535
+    65535
+    A
+    true
+    false

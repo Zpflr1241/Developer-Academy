@@ -1,0 +1,7 @@
+id: J02-L02-X05
+title: final 변수에는 다시 대입할 수 없다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["cannot assign a value to final variable RATE"]

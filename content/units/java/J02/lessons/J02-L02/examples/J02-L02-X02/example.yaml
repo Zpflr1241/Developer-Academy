@@ -1,0 +1,14 @@
+id: J02-L02-X02
+title: var의 추론 타입은 리터럴이 정한다
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    3
+    3
+    3.5
+    3.5
+    -2147483648
+    2147483648
+    3600
