@@ -1,0 +1,13 @@
+id: R01-L04-X04
+title: "관용구 (b): 입력 전체를 읽어 공백으로 나눈 값을 차례로 꺼내기"
+language: rust
+kind: runnable
+files: [main.rs]
+stdin: |
+  kim 90
+  85
+expected:
+  stdout: |
+    이름: kim
+    90 + 85 = 175
+    90 * 85 = 7650

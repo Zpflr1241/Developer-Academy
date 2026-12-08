@@ -1,0 +1,8 @@
+id: R01-L05-X03
+title: "assert_eq! 실패: left는 첫째 인자, right는 둘째 인자"
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  stdout_contains: ["9개를 3개씩: 통과"]
+  error_contains: ["panicked at src/main.rs:11:5", "assertion `left == right` failed: 10개를 3개씩 담으면 4쪽", "  left: 3", " right: 4"]

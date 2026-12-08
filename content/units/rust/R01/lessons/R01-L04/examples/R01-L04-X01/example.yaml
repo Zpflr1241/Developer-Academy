@@ -1,0 +1,15 @@
+id: R01-L04-X01
+title: "{}와 {:?}, 위치·이름 인자, 중괄호 출력, format!과 eprintln!"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    Display: ferris / 1
+    Debug  : "ferris" / 1.0
+    앞-뒤-앞
+    ferris의 점수는 87점
+    ferris의 점수는 87점
+    {} 자리에 값이 들어간다: {87}
+    label = [ferris:87]
+    끝

@@ -1,0 +1,11 @@
+id: R01-L04-X03
+title: "관용구 (a): 한 줄을 읽어 정수 하나로 바꾸기"
+language: rust
+kind: runnable
+files: [main.rs]
+stdin: "  -15  \n"
+expected:
+  stdout: |
+    읽은 줄  : "  -15  \n"
+    trim 결과: "-15"
+    n = -15, n * 3 = -45

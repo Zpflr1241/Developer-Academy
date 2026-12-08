@@ -1,0 +1,37 @@
+id: R01-E04
+title: 컴파일러 진단을 읽고 첫 프로그램 고치기
+language: rust
+unit: R01
+type: debugging
+tags: [컴파일러 진단, rustc --explain, 서식 출력, 표준 입력]
+level: 2
+estimated_minutes: 25
+objectives:
+  - 컴파일러가 출력한 진단의 위치와 help 제안을 읽고 프로그램을 고친다
+  - 낯선 오류 코드는 rustc --explain으로 확인하고 수정 방향을 정한다
+  - 자리 표시자와 인자 중 무엇을 고칠지를 출력 형식 명세에 근거해 정한다
+prerequisites: [R01-L02, R01-L04]
+related_lessons: [R01-L04]
+grading:
+  mode: stdio
+  compare: lines
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/main.rs]
+starter:
+  state: compile_error
+  expected_errors:
+    - E0425
+    - E0423
+    - "argument never used"
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "단가 줄에서 너비 8의 오른쪽 정렬 서식을 빠뜨려 앞 공백이 없다"}
+  - {id: M2, path: mutants/M2, description: "마지막 줄을 만드는 format!의 두 인자 순서가 바뀌어 수량 x 단가로 출력된다"}
+  - {id: M3, path: mutants/M3, description: "합계를 0 채움이 아닌 공백 채움 오른쪽 정렬로 출력한다"}
+  - {id: M4, path: mutants/M4, description: "수량을 왼쪽이 아니라 오른쪽으로 정렬한다"}
+version: 1.0.0
+status: published

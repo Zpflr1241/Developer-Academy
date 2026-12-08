@@ -1,0 +1,10 @@
+id: R01-L04-X09
+title: "정수가 아닌 입력을 parse하면 panic한다"
+language: rust
+kind: runtime_error
+files: [main.rs]
+stdin: |
+  3.5
+expected:
+  stdout_contains: ["받은 입력"]
+  error_contains: ["panicked at src/main.rs:5:40", "정수가 아니다: ParseIntError { kind: InvalidDigit }"]

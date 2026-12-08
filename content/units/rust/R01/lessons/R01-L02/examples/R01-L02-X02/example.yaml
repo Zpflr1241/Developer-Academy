@@ -1,0 +1,10 @@
+id: R01-L02-X02
+title: "빌드 프로필에 따라 달라지는 컴파일 설정 확인하기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    debug_assertions = true
+    test             = false
+    area             = 42

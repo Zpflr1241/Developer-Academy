@@ -1,0 +1,8 @@
+id: R01-L03-X01
+title: "단계별 중간 표현을 관찰할 작은 프로그램"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    area = 42

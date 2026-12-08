@@ -1,0 +1,135 @@
+id: R01-PRE
+kind: unit_pre
+title: R01 사전 진단
+description: Rust 툴체인, Cargo 프로젝트 구조, 컴파일 과정과 panic, 서식 출력과 컴파일러 진단, cargo test 실패 출력에 대해 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다.
+track: rust
+unit: R01
+questions:
+  - id: R01-PRE-Q01
+    unit: R01
+    concept: 툴체인과 cargo의 역할
+    level: 1
+    type: single
+    prompt: |
+      Rust에서 새 프로젝트를 만들고, 의존성을 내려받고, 빌드·실행·테스트를 하나의 명령 체계로 관리해 주는 도구는?
+    options:
+      - {id: A, text: "rustup"}
+      - {id: B, text: "rustfmt"}
+      - {id: C, text: "cargo"}
+      - {id: D, text: "rustc"}
+    answer: [C]
+    explanation: cargo는 Rust의 패키지 관리자 겸 빌드 도구로 cargo new, build, run, test 같은 명령으로 프로젝트를 관리한다. rustup은 컴파일러와 cargo 같은 툴체인을 설치하고 버전을 바꾸는 도구이고, rustfmt는 소스 코드의 모양을 정리하는 도구이며, rustc는 cargo가 내부에서 호출하는 컴파일러다. Java에서 Gradle이나 Maven이 맡는 역할이 cargo와 가장 비슷하다.
+  - id: R01-PRE-Q02
+    unit: R01
+    concept: 바이너리 패키지 구조
+    level: 1
+    type: single
+    prompt: |
+      `cargo new greet`으로 만든 기본 패키지(실행 파일을 만드는 바이너리 패키지)에서 프로그램이 시작되는 `main` 함수가 들어 있는 파일은?
+    options:
+      - {id: A, text: "src/main.rs"}
+      - {id: B, text: "src/lib.rs"}
+      - {id: C, text: "Cargo.toml"}
+      - {id: D, text: "target/main.rs"}
+    answer: [A]
+    explanation: cargo new가 기본으로 만드는 바이너리 패키지는 src/main.rs에 fn main() 하나가 들어 있는 소스를 둔다. src/lib.rs는 라이브러리 패키지(cargo new --lib)의 시작 파일이고 Cargo.toml은 패키지 설정 파일이다. target은 빌드 산출물이 놓이는 곳이라 소스를 두지 않는다.
+  - id: R01-PRE-Q03
+    unit: R01
+    concept: 컴파일 성공 후의 panic
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 빌드해 실행한다.
+
+      ```rust
+      fn main() {
+          println!("준비");
+          panic!("중단");
+      }
+      ```
+
+      결과로 알맞은 것은?
+    options:
+      - {id: A, text: "컴파일 오류로 거부되어 프로그램이 실행되지 않는다"}
+      - {id: B, text: "준비와 중단이 모두 표준 출력에 나오고 정상 종료한다"}
+      - {id: C, text: "아무것도 출력하지 않고 컴파일 단계에서 panic이 난다"}
+      - {id: D, text: "준비를 출력한 뒤 panic으로 비정상 종료한다"}
+    answer: [D]
+    explanation: 코드는 문법과 이름 규칙을 모두 지켜 컴파일된다. 실행하면 println!으로 준비가 출력되고, panic!을 만나면 중단이라는 메시지를 표준 오류로 내보내며 0이 아닌 종료 코드로 끝난다. panic은 컴파일러가 아니라 실행 중인 프로그램이 일으킨다.
+  - id: R01-PRE-Q04
+    unit: R01
+    concept: 서식 지정자
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오.
+
+      ```rust
+      fn main() {
+          println!("{:03}-{}", 7, 12);
+      }
+      ```
+    answer: ["007-12"]
+    explanation: "{:03}은 너비 3으로 쓰되 빈 앞자리를 0으로 채우라는 서식이라 7이 007이 된다. 두 번째 {}는 서식 없이 12를 그대로 출력한다. 따라서 출력은 007-12다."
+  - id: R01-PRE-Q05
+    unit: R01
+    concept: 컴파일러 진단의 구조
+    level: 1
+    type: single
+    prompt: |
+      컴파일러가 다음 진단을 출력했다.
+
+      ```text
+      error[E0425]: cannot find value `missing` in this scope
+       --> src/main.rs:2:20
+        |
+      2 |     println!("{}", missing);
+        |                    ^^^^^^^ not found in this scope
+      ```
+
+      `--> src/main.rs:2:20` 줄이 알려 주는 것은?
+    options:
+      - {id: A, text: "오류를 고치려면 새로 만들어야 하는 파일의 경로"}
+      - {id: B, text: "오류가 발견된 소스의 파일, 줄 번호, 열 번호"}
+      - {id: C, text: "컴파일에 걸린 시간과 처리한 줄의 수"}
+      - {id: D, text: "오류 코드 E0425에 대한 설명이 있는 문서 위치"}
+    answer: [B]
+    explanation: 화살표 줄은 문제가 있는 위치를 파일:줄:열 형식으로 알려 준다. 여기서는 src/main.rs의 2번째 줄 20번째 열이다. 오류 코드의 설명은 rustc --explain E0425로 읽고, 첫 줄의 error[E0425]가 오류 코드와 요약이다.
+  - id: R01-PRE-Q06
+    unit: R01
+    concept: assert_eq 실패 출력
+    level: 2
+    type: single
+    prompt: |
+      `triple` 함수를 검사하는 테스트 `assert_eq!(triple(4), 12);`가 다음과 같이 실패했다.
+
+      ```text
+      assertion `left == right` failed
+        left: 8
+       right: 12
+      ```
+
+      `triple(4)`가 실제로 반환한 값은?
+    options:
+      - {id: A, text: "12"}
+      - {id: B, text: "4"}
+      - {id: C, text: "8"}
+      - {id: D, text: "16"}
+    answer: [C]
+    explanation: assert_eq!(왼쪽, 오른쪽)에서 left는 첫 번째 인자인 triple(4)의 실제 값이고 right는 두 번째 인자인 기대값이다. 출력의 left가 8이므로 함수가 8을 반환했고 기대값 12와 달라 실패했다. 8은 4의 두 배이므로 곱하는 수를 잘못 썼을 가능성을 의심할 수 있다.
+  - id: R01-PRE-Q07
+    unit: R01
+    concept: 에디션
+    level: 2
+    type: single
+    prompt: |
+      `Cargo.toml`의 `[package]` 아래에 `edition = "2024"`가 적혀 있다. 이 설정의 의미로 알맞은 것은?
+    options:
+      - {id: A, text: "프로그램이 2024년에 만들어졌다는 기록이다"}
+      - {id: B, text: "rustc 버전이 반드시 2024.x여야 한다는 뜻이다"}
+      - {id: C, text: "의존성 크레이트도 모두 2024로 바꿔야 한다는 뜻이다"}
+      - {id: D, text: "이 패키지를 2024 에디션 규칙으로 컴파일한다"}
+    answer: [D]
+    explanation: 에디션은 하위 호환이 깨지는 언어 변경을 묶어 두고 패키지마다 어느 규칙으로 컴파일할지 고르는 설정이다. 에디션은 날짜 기록이나 컴파일러 버전 번호가 아니다. 서로 다른 에디션의 크레이트도 한 프로그램에서 함께 쓸 수 있어 의존성을 같은 에디션으로 맞출 필요가 없다.
+version: 1.0.0
+status: published

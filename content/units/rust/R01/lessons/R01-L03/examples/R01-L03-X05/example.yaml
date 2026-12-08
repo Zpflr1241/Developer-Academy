@@ -1,0 +1,8 @@
+id: R01-L03-X05
+title: "dev 프로필의 정수 오버플로 panic"
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  stdout_contains: ["max = 18446744073709551615"]
+  error_contains: ["panicked at src/main.rs:9:16", "attempt to add with overflow"]

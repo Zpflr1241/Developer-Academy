@@ -1,0 +1,12 @@
+id: R01-L02-X01
+title: "Cargo가 컴파일 시점에 넘겨 주는 패키지 정보"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    패키지 이름   : exercise
+    패키지 버전   : 0.1.0
+    주.부.수 버전 : 0 / 1 / 0
+    크레이트 이름 : exercise
+    바이너리 이름 : exercise

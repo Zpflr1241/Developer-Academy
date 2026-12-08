@@ -1,0 +1,10 @@
+id: R01-L01-X01
+title: "첫 Rust 프로그램: main, println!, let"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    Hello, Rust!
+    1.0에서 1.96까지 약 576주
+    연 단위로는 약 11년

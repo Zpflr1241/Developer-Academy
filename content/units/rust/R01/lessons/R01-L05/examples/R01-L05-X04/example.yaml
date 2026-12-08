@@ -1,0 +1,7 @@
+id: R01-L05-X04
+title: "인자 순서를 바꾸면 left와 right의 값도 바뀐다"
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  error_contains: ["panicked at src/main.rs:9:5", "assertion `left == right` failed", "  left: 4", " right: 3"]

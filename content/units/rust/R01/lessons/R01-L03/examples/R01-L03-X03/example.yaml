@@ -1,0 +1,7 @@
+id: R01-L03-X03
+title: "세 단계의 오류가 섞인 소스: 보고 순서는 단계 순서다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["expected `;`, found `println`", "E0425", "E0308"]

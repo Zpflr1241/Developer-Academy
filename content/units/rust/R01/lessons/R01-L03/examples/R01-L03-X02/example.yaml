@@ -1,0 +1,10 @@
+id: R01-L03-X02
+title: "실행 시점에야 정해지는 인덱스와 제수"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    count = 1
+    scores[2] = 90
+    100 / 2 = 50

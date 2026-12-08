@@ -1,0 +1,62 @@
+questions:
+  - id: Q1
+    type: single
+    concept: cargo check
+    prompt: |
+      Rust 프로젝트의 코드를 편집하는 중이다. 지금은 실행 파일이 필요 없고, 방금 고친 코드에 컴파일 오류가 있는지를 가장 짧은 시간에 확인하고 싶다. 가장 알맞은 명령은?
+    options:
+      - {id: A, text: "cargo run"}
+      - {id: B, text: "cargo check"}
+      - {id: C, text: "cargo build --release"}
+      - {id: D, text: "cargo build"}
+    answer: [B]
+    explanation: cargo check는 오류 검사까지만 하고 기계어 생성과 링크를 건너뛰므로 실행 파일이 필요 없을 때 가장 빠르다. cargo build는 실행 파일까지 만들고, cargo run은 그 실행 파일을 실행까지 하며, --release 빌드는 최적화 때문에 오히려 오래 걸린다. 다만 rustc 1.96에서는 상수 인덱스 범위 초과 같은 일부 lint 오류가 check에서는 보고되지 않고 build에서만 보고되었으므로, 제출 전 최종 확인은 build나 test로 한다.
+  - id: Q2
+    type: single
+    concept: Cargo.lock
+    prompt: |
+      의존성 크레이트가 있는 바이너리 프로젝트를 저장소에서 내려받은 팀원이 나와 **정확히 같은 버전의 의존성**으로 빌드하게 하고 싶다. 이 버전 정보를 기록하는 파일은?
+    options:
+      - {id: A, text: "Cargo.toml"}
+      - {id: B, text: "src/main.rs"}
+      - {id: C, text: "Cargo.lock"}
+      - {id: D, text: "target 디렉터리"}
+    answer: [C]
+    explanation: Cargo.lock은 의존성 해석 결과, 곧 실제로 선택된 정확한 버전을 기록한다. 이 파일을 저장소에 함께 올리면 팀원도 같은 버전으로 빌드한다. Cargo.toml에는 사람이 적은 버전 요구 조건이 있을 뿐이라 조건을 만족하는 더 새 버전이 선택될 수 있다. target은 빌드 산출물이라 보통 저장소에 올리지 않는다.
+  - id: Q3
+    type: multi
+    concept: target 디렉터리
+    prompt: |
+      의존성이 없는 단일 패키지 프로젝트에서 `cargo build`를 한 번 실행한 뒤 `target` 디렉터리를 통째로 삭제했다. 삭제 후에도 **그대로 남아 있는 것**을 모두 고르시오.
+    options:
+      - {id: A, text: "Cargo.toml"}
+      - {id: B, text: "Cargo.lock"}
+      - {id: C, text: "src/main.rs"}
+      - {id: D, text: "방금 빌드한 실행 파일"}
+      - {id: E, text: "컴파일러가 남긴 중간 산출물"}
+    answer: [A, B, C]
+    explanation: Cargo.toml, Cargo.lock, src/main.rs는 프로젝트 루트와 src 아래에 있고 target 밖이다. 실행 파일과 중간 산출물은 모두 target 아래에 만들어지므로 함께 사라진다. 사라진 것은 cargo build를 다시 실행하면 소스에서 다시 만들어진다.
+  - id: Q4
+    type: single
+    concept: release 산출물 위치
+    prompt: |
+      패키지 이름이 `hello`인 바이너리 프로젝트의 루트에서 `cargo build --release`를 실행했다. 기본 설정에서 Linux 기준 실행 파일이 만들어지는 위치는? (Windows에서는 파일 이름 끝에 `.exe`가 붙는다.)
+    options:
+      - {id: A, text: "target/release/hello"}
+      - {id: B, text: "target/debug/hello"}
+      - {id: C, text: "src/release/hello"}
+      - {id: D, text: "target/release/bin/hello"}
+    answer: [A]
+    explanation: cargo는 빌드 산출물을 target 아래에 프로필 이름별로 나누어 둔다. --release 빌드는 target/release에, 옵션 없는 빌드는 target/debug에 만든다. src는 소스 전용이고 프로젝트 루트에 release라는 디렉터리를 만들지 않는다.
+  - id: Q5
+    type: single
+    concept: 빌드 프로필
+    prompt: |
+      프로젝트 루트에서 옵션 없이 `cargo build`를 실행했다. 이때 기본으로 적용되는 프로필과 실행 파일이 만들어지는 디렉터리를 올바르게 짝지은 것은?
+    options:
+      - {id: A, text: "release 프로필, target/release"}
+      - {id: B, text: "dev 프로필, target/release"}
+      - {id: C, text: "release 프로필, target/debug"}
+      - {id: D, text: "dev 프로필, target/debug"}
+    answer: [D]
+    explanation: 옵션 없는 cargo build와 cargo run은 dev 프로필을 쓴다. 이 프로필은 컴파일을 빠르게 하고 디버깅 정보를 남기며, 산출물은 target/debug에 놓인다. 프로필 이름은 dev이지만 디렉터리 이름은 debug라는 점이 헷갈리기 쉽다. release 프로필은 --release를 붙일 때만 쓰이고 target/release를 쓴다.

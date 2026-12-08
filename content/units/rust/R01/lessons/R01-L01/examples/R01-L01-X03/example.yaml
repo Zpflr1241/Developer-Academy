@@ -1,0 +1,7 @@
+id: R01-L01-X03
+title: "에디션 2021에서 통하던 이름 gen이 에디션 2024에서는 구문 오류가 된다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["expected identifier, found reserved keyword `gen`", "r#gen"]

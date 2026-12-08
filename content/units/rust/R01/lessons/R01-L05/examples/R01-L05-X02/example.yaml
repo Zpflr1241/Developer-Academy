@@ -1,0 +1,12 @@
+id: R01-L05-X02
+title: "기대값과 실제값을 나란히 출력해 결함 구현 찾기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    items per_page | expected | needed  same | naive  same
+        9        3 |        3 |      3  true |     3  true
+       10        3 |        4 |      4  true |     3 false
+        1        5 |        1 |      1  true |     0 false
+        0        5 |        0 |      0  true |     0  true

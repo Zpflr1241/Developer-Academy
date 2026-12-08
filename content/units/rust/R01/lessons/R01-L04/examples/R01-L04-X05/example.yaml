@@ -1,0 +1,10 @@
+id: R01-L04-X05
+title: "경고는 컴파일을 막지 않는다"
+language: rust
+kind: runnable
+files: [main.rs]
+stdin: |
+  41
+expected:
+  stdout: |
+    n + 1 = 42

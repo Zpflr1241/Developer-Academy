@@ -1,0 +1,26 @@
+id: R01-E01
+title: Cargo 명령과 프로젝트 파일의 역할 구분
+language: rust
+unit: R01
+type: concept
+tags: [cargo, Cargo.toml, Cargo.lock, target, 빌드 프로필]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 상황에 맞는 cargo 명령(build, run, check, test)을 고른다
+  - Cargo.toml, Cargo.lock, target 디렉터리가 하는 일을 구분한다
+  - dev와 release 프로필의 산출물 위치를 구분한다
+prerequisites: [R01-L02]
+related_lessons: [R01-L02]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published

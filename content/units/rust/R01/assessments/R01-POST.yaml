@@ -1,0 +1,193 @@
+id: R01-POST
+kind: unit_post
+title: R01 학습 후 평가
+description: Rust 툴체인과 Cargo 명령·파일의 역할, rustc의 단계와 오류가 드러나는 시점, 컴파일러 진단 읽기, 서식 출력 결과 예측, cargo test 실패 출력 해석을 단원 학습 후에 확인한다.
+track: rust
+unit: R01
+questions:
+  - id: R01-POST-Q01
+    unit: R01
+    concept: rustup의 역할
+    level: 1
+    type: single
+    prompt: |
+      Rust를 설치할 때 쓰는 `rustup`이 하는 일로 알맞은 것은?
+    options:
+      - {id: A, text: "프로젝트를 만들고 의존성을 내려받아 빌드한다"}
+      - {id: B, text: "툴체인을 설치하고 버전을 바꾸어 관리한다"}
+      - {id: C, text: "소스 코드를 읽어 기계어 실행 파일로 번역한다"}
+      - {id: D, text: "작성한 테스트 함수를 찾아 실행한다"}
+    answer: [B]
+    explanation: rustup은 툴체인 관리자로 rustc, cargo 같은 구성 요소를 설치하고 stable 같은 채널이나 특정 버전으로 바꿀 수 있게 한다. 프로젝트 생성과 빌드는 cargo가, 소스 번역은 rustc가, 테스트 실행은 cargo test가 맡는다.
+  - id: R01-POST-Q02
+    unit: R01
+    concept: 의존성 추가와 Cargo.lock
+    level: 2
+    type: single
+    prompt: |
+      네트워크를 쓸 수 있는 환경에서 `Cargo.toml`의 `[dependencies]`에 외부 크레이트 한 줄을 추가한 뒤 처음으로 `cargo build`를 실행했다. 일어나는 일로 알맞은 것은?
+    options:
+      - {id: A, text: "크레이트를 내려받아 빌드하고 선택한 버전을 Cargo.lock에 기록한다"}
+      - {id: B, text: "Cargo.toml에 정확한 버전이 자동으로 바뀌어 적히고 Cargo.lock은 그대로다"}
+      - {id: C, text: "크레이트 소스가 src 디렉터리 안에 복사되어 직접 수정할 수 있게 된다"}
+      - {id: D, text: "rustup이 새 툴체인을 설치하며 빌드가 한 번 중단된다"}
+    answer: [A]
+    explanation: cargo는 Cargo.toml에 적힌 요구 조건에 맞는 버전을 골라 내려받고, 선택한 정확한 버전을 Cargo.lock에 기록한다. 이후 같은 Cargo.lock으로 빌드하면 같은 버전이 쓰인다. 크레이트는 사용자의 src가 아닌 cargo의 저장소에 보관되고, 툴체인 설치는 이 과정과 무관하다.
+  - id: R01-POST-Q03
+    unit: R01
+    concept: release 프로필
+    level: 2
+    type: single
+    prompt: |
+      만든 프로그램이 얼마나 빠르게 도는지 실행 시간을 재려고 한다. 가장 알맞은 방법은?
+    options:
+      - {id: A, text: "cargo check를 실행하고 검사 시간을 실행 시간으로 본다"}
+      - {id: B, text: "cargo run으로 dev 프로필 실행 파일을 쓴다. 최적화 수준이 같다"}
+      - {id: C, text: "cargo build --release로 만든 실행 파일로 잰다"}
+      - {id: D, text: "cargo test 실행 시간을 프로그램의 실행 시간으로 본다"}
+    answer: [C]
+    explanation: dev 프로필은 컴파일을 빠르게 하고 디버깅을 쉽게 하려고 최적화를 거의 하지 않아 실행 속도가 실제 배포 때와 크게 다를 수 있다. 속도 측정은 최적화가 켜진 release 프로필로 만든 target/release의 실행 파일로 해야 한다. check는 실행 파일을 만들지 않고 test는 테스트 코드를 실행한다.
+  - id: R01-POST-Q04
+    unit: R01
+    concept: rustc의 단계
+    level: 2
+    type: single
+    prompt: |
+      rustc가 소스 코드를 실행 파일로 만드는 단계를 처리 순서대로 나열한 것은?
+    options:
+      - {id: A, text: "파싱 → 타입 검사 → 매크로 확장 → 링크 → 빌림 검사 → 코드 생성"}
+      - {id: B, text: "파싱 → 바이트코드 생성 → 타입 검사 → 빌림 검사 → 링크 → JIT 컴파일"}
+      - {id: C, text: "파싱 → 매크로 확장 → 코드 생성 → 타입 검사 → 빌림 검사 → 링크"}
+      - {id: D, text: "파싱 → 매크로 확장 → 타입 검사 → 빌림 검사 → 코드 생성 → 링크"}
+    answer: [D]
+    explanation: rustc는 소스를 파싱해 구문 구조를 만들고, 매크로를 확장하고, 타입 검사와 빌림 검사(MIR 단계)로 규칙 위반을 걸러 낸 뒤, LLVM으로 기계어를 생성하고 마지막에 링크해 실행 파일을 만든다. 코드 생성은 검사가 모두 끝난 뒤에 일어나므로 규칙을 어긴 코드는 실행 파일이 되지 못한다.
+  - id: R01-POST-Q05
+    unit: R01
+    concept: 컴파일 오류와 panic의 구분
+    level: 2
+    type: multi
+    prompt: |
+      다음 각 줄은 `fn main()` 안에서 `let n = std::env::args().count();` 바로 다음에 놓인다. 프로그램은 dev 프로필(`cargo build`)로 빌드하고 명령행 인자 없이 실행하므로 `n`은 1이다. **빌드는 성공하지만 실행하면 panic으로 종료되는** 것을 모두 고르시오.
+    options:
+      - {id: A, text: '`println("{}", n);`'}
+      - {id: B, text: '`println!("{}", 10 / 3);`'}
+      - {id: C, text: '`assert!(n > 1);`'}
+      - {id: D, text: '`println!("{}", usize::MAX + n);`'}
+    answer: [C, D]
+    explanation: A는 println!의 느낌표가 빠져 매크로를 함수처럼 호출했으므로 E0423으로 컴파일 단계에서 거부되고 실행 파일이 만들어지지 않는다. B는 컴파일되고 정수 나눗셈의 몫 3을 출력한 뒤 정상 종료한다. 나누어떨어지지 않는다고 panic하지 않는다. C는 컴파일되지만 실행 중 n이 1이라 조건이 거짓이 되어 assertion failed로 panic한다. D도 컴파일되지만 n이 실행할 때 정해지는 값이라 rustc가 미리 판정할 수 없고, dev 프로필은 오버플로 검사가 켜져 있어 실행 중 attempt to add with overflow로 panic한다(오버플로 검사가 꺼진 release 프로필에서는 rustc가 값을 한 바퀴 돌리므로 결과가 다르다).
+  - id: R01-POST-Q06
+    unit: R01
+    concept: 진단과 help 읽기
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 빌드했더니 아래 진단이 나왔다.
+
+      ```rust
+      fn main() {
+          let length = 8;
+          println!("{}", lenght * 2);
+      }
+      ```
+
+      ```text
+      error[E0425]: cannot find value `lenght` in this scope
+       --> src/main.rs:3:20
+        |
+      3 |     println!("{}", lenght * 2);
+        |                    ^^^^^^
+        |
+      help: a local variable with a similar name exists
+        |
+      3 -     println!("{}", lenght * 2);
+      3 +     println!("{}", length * 2);
+        |
+      ```
+
+      진단에 근거한 가장 알맞은 수정은?
+    options:
+      - {id: A, text: "`lenght`를 `length`로 고친다"}
+      - {id: B, text: "2번째 줄의 `let length = 8;`을 지운다"}
+      - {id: C, text: "`*` 연산자를 `+` 연산자로 바꾼다"}
+      - {id: D, text: "`cargo clean`을 실행한 뒤 다시 빌드한다"}
+    answer: [A]
+    explanation: 진단은 3번째 줄의 lenght라는 이름을 찾을 수 없다고 알리고, help가 비슷한 이름의 지역 변수 length가 있다고 제안한다. 오타를 고치는 것이 근본 수정이다. length 선언을 지우면 오히려 이름이 사라지고 연산자는 문제와 무관하며, cargo clean은 산출물을 지울 뿐 소스의 오타를 고치지 않는다.
+  - id: R01-POST-Q07
+    unit: R01
+    concept: 서식 출력 예측
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오.
+
+      ```rust
+      fn main() {
+          let name = "rust";
+          let n = 4;
+          println!("{:?}:{:03}", name, n);
+      }
+      ```
+    answer: ['"rust":004']
+    explanation: '{:?}는 값을 디버그 형식으로 출력하므로 문자열은 큰따옴표가 붙은 "rust"가 된다. {:03}은 너비 3으로 앞을 0으로 채워 4를 004로 쓴다. 두 값 사이의 콜론은 서식 문자열의 일반 글자라 그대로 나온다. 따라서 출력은 "rust":004다.'
+  - id: R01-POST-Q08
+    unit: R01
+    concept: 서식 인자 개수
+    level: 2
+    type: single
+    prompt: |
+      다음 코드를 빌드하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let a = 3;
+          println!("{} {}", a);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 둘째 자리에 빈 문자열이 들어가 `3 `이 출력된다"}
+      - {id: B, text: "컴파일되고 실행 중 인자가 모자라 panic이 발생한다"}
+      - {id: C, text: "자리 표시자는 2개인데 인자는 1개라 컴파일 오류가 난다"}
+      - {id: D, text: "경고만 나오고 `3 3`처럼 같은 값이 두 번 출력된다"}
+    answer: [C]
+    explanation: println!은 컴파일 시점에 서식 문자열의 자리 표시자 수와 인자 수를 검사한다. 자리 표시자가 두 개인데 인자가 하나면 2 positional arguments in format string, but there is 1 argument라는 오류로 거부되고 실행 파일은 만들어지지 않는다. 모자란 자리를 빈 값이나 앞의 값으로 채우는 동작은 없다.
+  - id: R01-POST-Q09
+    unit: R01
+    concept: 테스트 실패 출력 해석
+    level: 3
+    type: single
+    prompt: |
+      `tests/pricing.rs`의 테스트 `ten_percent_off`가 다음과 같이 실패했다. 이 테스트는 `assert_eq!(discount(200), 180);`이다. 괄호 안의 수는 실행할 때마다 달라지는 스레드 번호다.
+
+      ```text
+      ---- ten_percent_off stdout ----
+
+      thread 'ten_percent_off' (35292) panicked at tests/pricing.rs:6:5:
+      assertion `left == right` failed
+        left: 20
+       right: 180
+      ```
+
+      출력에 근거한 가장 알맞은 조치는?
+    options:
+      - {id: A, text: "테스트의 기대값 180을 20으로 바꿔 통과하게 만든다"}
+      - {id: B, text: "assert_eq!의 두 인자 순서를 바꿔 left와 right를 맞춘다"}
+      - {id: C, text: "cargo clean 후 다시 실행해 값이 바뀌는지 본다"}
+      - {id: D, text: "discount 본문이 할인액 대신 할인된 가격을 돌려주게 고친다"}
+    answer: [D]
+    explanation: left는 discount(200)이 실제로 반환한 20이고 right는 테스트가 기대한 180이다. 반환값이 200의 10퍼센트인 할인액이므로 함수가 할인된 가격 대신 할인액을 돌려주고 있다. 요구사항을 반영한 테스트의 기대값이나 인자 순서를 바꿔 통과시키면 함수의 잘못이 가려진다.
+  - id: R01-POST-Q10
+    unit: R01
+    concept: 테스트 이름 필터
+    level: 2
+    type: single
+    prompt: |
+      `tests` 디렉터리에 `area_of_square`, `area_of_circle`, `perimeter_of_square` 세 테스트 함수가 있다. 프로젝트 루트에서 `cargo test area`를 실행하면 어떤 테스트가 실행되는가?
+    options:
+      - {id: A, text: "세 테스트가 모두 실행된다. 필터는 파일 이름에만 적용된다"}
+      - {id: B, text: "이름에 area가 들어 있는 두 테스트만 실행된다"}
+      - {id: C, text: "이름이 area로 시작하고 square로 끝나는 테스트만 실행된다"}
+      - {id: D, text: "area라는 이름의 테스트가 없으므로 아무것도 실행되지 않는다"}
+    answer: [B]
+    explanation: cargo test 뒤에 붙인 문자열은 테스트 이름에 그 문자열이 포함되는지로 걸러 내는 필터다. area가 이름에 들어 있는 area_of_square와 area_of_circle이 실행되고 perimeter_of_square는 걸러진다. 이름이 정확히 같아야 하는 것이 아니라 일부만 포함해도 선택된다.
+version: 1.0.0
+status: published

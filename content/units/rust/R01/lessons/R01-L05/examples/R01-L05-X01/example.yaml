@@ -1,0 +1,10 @@
+id: R01-L05-X01
+title: "pub fn 시그니처와 통과하는 assert_eq!·assert_ne!·assert!"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    단언 4개가 모두 통과했다
+    rect_area(3, 4) = 12
+    rect_perimeter(3, 4) = 14

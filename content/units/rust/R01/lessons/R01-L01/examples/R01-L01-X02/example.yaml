@@ -1,0 +1,8 @@
+id: R01-L01-X02
+title: "에디션 2024의 예약어 gen을 원시 식별자로 쓰기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    gen = 3, next = 4

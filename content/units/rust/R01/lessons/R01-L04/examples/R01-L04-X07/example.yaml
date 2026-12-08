@@ -1,0 +1,7 @@
+id: R01-L04-X07
+title: "느낌표 누락과 서식 인자 개수 불일치"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["3 positional arguments in format string, but there are 2 arguments", "E0423", "expected function, found macro `println`"]

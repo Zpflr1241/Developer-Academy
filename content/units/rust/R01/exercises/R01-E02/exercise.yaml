@@ -1,0 +1,26 @@
+id: R01-E02
+title: 컴파일 시점 오류와 실행 시점 panic 구분
+language: rust
+unit: R01
+type: concept
+tags: [컴파일 오류, panic, AOT 컴파일, JVM 대비]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 짧은 코드의 문제가 컴파일 단계에서 거부되는지 실행 중 panic으로 드러나는지 판단한다
+  - 컴파일이 실패하면 프로그램이 한 줄도 실행되지 않는다는 점을 설명한다
+  - Rust의 네이티브 실행 파일과 Java의 바이트코드, JVM 실행 모델의 차이를 구분한다
+prerequisites: [R01-L03]
+related_lessons: [R01-L03]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published

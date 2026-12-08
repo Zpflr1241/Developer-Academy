@@ -1,0 +1,33 @@
+id: R01-E03
+title: 테스트 실패 메시지를 따라 첫 함수 완성하기
+language: rust
+unit: R01
+type: implementation
+tags: [cargo test, assert_eq, 통합 테스트, 정수 연산]
+level: 1
+estimated_minutes: 20
+objectives:
+  - cargo test 실패 출력에서 실패한 테스트 이름과 left, right 값을 읽는다
+  - 주어진 시그니처의 본문을 식 하나로 완성해 모든 공개 테스트를 통과시킨다
+  - 정수 나눗셈의 버림과 연산 순서가 결과에 미치는 영향을 확인한다
+prerequisites: [R01-L02, R01-L05]
+related_lessons: [R01-L05]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "rectangle_perimeter가 가로만 두 번 세고 세로는 한 번만 더한다"}
+  - {id: M2, path: mutants/M2, description: "remaining_seconds의 뺄셈 순서가 바뀌어 경과 시간에서 전체 시간을 뺀다"}
+  - {id: M3, path: mutants/M3, description: "average_floor가 버림 대신 올림으로 평균을 낸다"}
+  - {id: M4, path: mutants/M4, description: "celsius_to_fahrenheit가 9 / 5를 먼저 계산해 비율이 1로 버려진다"}
+  - {id: M5, path: mutants/M5, description: "average_floor가 두 수를 각각 2로 나눈 몫을 더해 두 수가 모두 홀수일 때 1이 모자란다"}
+version: 1.0.0
+status: published

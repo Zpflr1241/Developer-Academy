@@ -1,0 +1,16 @@
+id: R01-L04-X02
+title: "너비, 정렬, 0 채우기, 소수점 자릿수, 진법"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    [    42] [ab    ]
+    [42    ] [  42  ] [    42]
+    [000042] [007]
+    [3.14] [   3.142] [3]
+    255 = 0b11111111 = 0xff = 0xFF
+    00000101
+    item      qty    price
+    apple       3     1.50
+    melon      12    13.25
