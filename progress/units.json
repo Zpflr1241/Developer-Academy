@@ -84,6 +84,69 @@
       },
       "quiz_questions": 10
     },
+    "R01": {
+      "title": "Rust, Cargo, 컴파일 과정",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T035554Z",
+      "commit": "15949f9bda45ad0fbd4c83bb62cbf4ac113fec09",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T035554Z/units-report.json",
+      "lessons": 5,
+      "exercises": 4,
+      "examples": {
+        "runnable": 13,
+        "error": 14
+      },
+      "mutants_detected": 9,
+      "assessment_questions": {
+        "pre": 7,
+        "post": 10
+      },
+      "quiz_questions": 10
+    },
+    "R02": {
+      "title": "변수, 자료형, 함수, 표현식",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T035554Z",
+      "commit": "15949f9bda45ad0fbd4c83bb62cbf4ac113fec09",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T035554Z/units-report.json",
+      "lessons": 4,
+      "exercises": 6,
+      "examples": {
+        "runnable": 13,
+        "error": 10
+      },
+      "mutants_detected": 27,
+      "assessment_questions": {
+        "pre": 8,
+        "post": 11
+      },
+      "quiz_questions": 5
+    },
+    "R03": {
+      "title": "제어문과 패턴 매칭",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T035554Z",
+      "commit": "15949f9bda45ad0fbd4c83bb62cbf4ac113fec09",
+      "uncommitted_content_changes": false,
+      "report": "progress/verification/20261208T035554Z/units-report.json",
+      "lessons": 4,
+      "exercises": 7,
+      "examples": {
+        "runnable": 12,
+        "error": 8
+      },
+      "mutants_detected": 32,
+      "assessment_questions": {
+        "pre": 7,
+        "post": 12
+      },
+      "quiz_questions": 5
+    },
     "R04": {
       "title": "스택, 힙, 소유권, Move, Copy",
       "complete": true,
@@ -113,10 +176,10 @@
       "exercises": 25
     },
     "rust": {
-      "units_complete": 1,
-      "lessons": 6,
-      "exercises": 12
+      "units_complete": 4,
+      "lessons": 19,
+      "exercises": 29
     }
   },
-  "updated": "20261208T020143Z"
+  "updated": "20261208T035554Z"
 }

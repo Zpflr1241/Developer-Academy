@@ -129,6 +129,102 @@
       "content_hash": "fedf990914e0da54f4e659d59071a8015fc58aeec3c4ed08e2ced8f84d9edb90"
     }
   },
+  "R01": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "opus",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 2,
+        "important": 4
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "6ad68280e3f3758d6b9bd9182597370b701679423e4dbe69b62c087058363a5c"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 4,
+        "important": 5
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "9ea40f36422f8f332547c07f74696cde7a5d35357947514c2eeea9d88efe21ba"
+    }
+  },
+  "R02": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 2,
+        "important": 8
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "1fe3f578737833c3df3d817444719eb77304b9c5e8561733f475797597f16fba"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 1,
+        "important": 5
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "beef15f471fb24d7bd531edb82b57ac9f92edfc60c0e74947a9582477e2d7187"
+    }
+  },
+  "R03": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 2,
+        "important": 12
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "1a4e5d1cc01c0ea3ac291ce44fe542b4fcf9ff29477c6efe5c91cc2c53ae087d"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-rust-entry-batch-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 2,
+        "important": 4
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "6f4033d1d136957b1d5029a6b13f1b126db0c63244803594fc77f1dbfa46cbec"
+    }
+  },
   "R04": {
     "lessons": {
       "report": "progress/review/2026-12-07-m1-independent-review.md",
