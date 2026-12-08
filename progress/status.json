@@ -1,6 +1,6 @@
 {
   "project": "Developer Academy",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "goal": {
     "final": "외부 AI 없이 26주 독학이 가능한 Java·Rust 교육과정(정규 실습 문제 300개, 단원 44개, 프로젝트 12개)과 개인용 웹 학습 플랫폼",
     "current_milestone": "M2",
@@ -70,8 +70,9 @@
     {
       "id": "M2",
       "title": "Java 기초·핵심 (J01~J03, J05~J12)",
-      "status": "not_started",
-      "verified": false
+      "status": "in_progress",
+      "verified": false,
+      "note": "1차 배치 J01~J03 단원 판정 완료. J05~J12 남음"
     },
     {
       "id": "M3",
@@ -199,8 +200,23 @@
       "id": "T20",
       "milestone": "M2",
       "title": "J01~J03 제작",
-      "owner": "미배정",
-      "status": "todo"
+      "owner": "총괄 + 제작 에이전트 10 + 독립 검증 에이전트 6",
+      "status": "done",
+      "issue": "SUL-174",
+      "evidence": [
+        "progress/verification/20261208T010806Z/units-report.json",
+        "progress/verification/20261208T010641Z/units-report.json",
+        "progress/verification/20261208T011517Z/units-report.json"
+      ],
+      "note": "단원 판정 J01·J02·J03 각 24/24 (Docker). 새 단원을 포함한 verify_milestone 전체 재판정은 메모리 부족으로 미실행"
+    },
+    {
+      "id": "T23",
+      "milestone": "M2",
+      "title": "중단된 검증 재실행: verify_units.py --all, verify_milestone.py 전체, update_progress.py",
+      "owner": "총괄",
+      "status": "todo",
+      "note": "2026-12-08 시스템 메모리 부족으로 중단. 사용자 요청 시 재실행"
     },
     {
       "id": "T21",
@@ -292,18 +308,24 @@
     "교육과정 계획: 단원 44, 강의 205, 문제 300, 프로젝트 12, 평가 12, 보충 교재 11",
     "스키마 9종, 콘텐츠 로더와 정적 검증기",
     "채점기: Docker 샌드박스, stdio·unit_test·test_quality·quiz 채점, 정적 검사, 검증 CLI",
-    "대표 단원 J04 (강의 6, 문제 8, 평가 2), R04 (강의 6, 문제 12, 평가 2)",
     "진단 평가 DIAG-JAVA(36문항), DIAG-RUST(21문항)",
     "API 서버, 학습자 데이터 저장소, 백업·복원(API, CLI)",
     "웹 프런트엔드 P0 화면, 브라우저 E2E",
-    "검증 스크립트: check_curriculum_plan, validate_content, integration_test, verify_milestone"
+    "검증 스크립트: check_curriculum_plan, validate_content, integration_test, verify_milestone",
+    "단원 J01 (강의 4, 문제 4, 평가 2), J02 (강의 5, 문제 6, 평가 2), J03 (강의 4, 문제 7, 평가 2), J04 (강의 6, 문제 8, 평가 2), R04 (강의 6, 문제 12, 평가 2)",
+    "단원 완료 판정 스크립트 verify_units.py, 제작된 모든 단원 대상 통합 테스트, 브라우저 강의 렌더링 점검"
   ],
   "verified": "evidence.gates에서 passed인 게이트에 대응하는 산출물 (docs/PROGRESS.md 4절의 대응표)",
   "incomplete": [
     {
-      "item": "Java 단원 22개, Rust 단원 19개의 강의·문제·평가 (문제 280개)",
+      "item": "M1 전체 게이트 재판정(J01~J03과 바뀐 판정 도구 포함), R04의 verify_units 판정 기록",
+      "reason": "2026-12-08 시스템 메모리 부족으로 백그라운드 검증이 중단됨",
+      "next": "T23"
+    },
+    {
+      "item": "Java 단원 20개(J05~J24), Rust 단원 19개의 강의·문제·평가 (문제 263개, 강의 180개)",
       "reason": "M2~M4 범위",
-      "next": "T20부터"
+      "next": "T40, T21부터"
     },
     {
       "item": "프로젝트 12개, 중간·최종 평가 10회, 보충 교재 11종",
@@ -326,13 +348,18 @@
     "채점 지연: 작업마다 컨테이너 생성, 테스트 품질 문제의 변이별 재컴파일",
     "시간 기준 테스트(J04-E06, J04-E07)의 하드웨어 의존",
     "Rust 테스트 결과를 libtest 기본 출력으로 해석",
-    "강의의 설명용 코드 조각과 참고 URL은 자동 검증 대상이 아님"
+    "강의의 설명용 코드 조각과 참고 URL은 자동 검증 대상이 아님",
+    "에이전트의 파일 편집 도구가 이스케이프 표기를 실제 문자로 바꿔 저장 (제어 문자·비문자는 검증기가 검출, 정상 문자로 바뀐 경우는 수동 확인)",
+    "통합 테스트와 브라우저 렌더링 점검의 소요 시간이 제작된 단원 수에 비례",
+    "들여쓰기 깊이 기반 정적 검사(J03-E06)의 서식 의존",
+    "J03-E07의 난이도(Lv.3)가 강의 예제 때문에 낮게 체감될 수 있음"
   ],
   "next_actions": [
-    "J01~J03 제작 배치 (문제 17, 강의 13). J01에 플랫폼 사용법과 테스트 결과 읽는 법 포함",
+    "중단된 검증 재실행: verify_units.py --all → verify_milestone.py 전체 → update_progress.py (메모리 여유 필요)",
     "R01~R03 제작 배치 (문제 17, 강의 13)",
     "J05~J08, J09~J12 제작 배치",
     "integration 채점 방식과 외부 의존성 샌드박스 이미지 설계 (J16·R13 이후 단원 선행 조건)",
+    "통합 테스트·렌더링 점검의 실행 범위 옵션 (단원 15개를 넘기 전)",
     "P1 기능 중 오답 노트와 누적 복습 일정"
   ],
   "subagents": [
@@ -383,6 +410,16 @@
     },
     {
       "role": "독립 검증 5개 (J04 강의+진단, J04 문제+평가, R04 강의+진단, R04 문제 2개 묶음)",
+      "model": "opus",
+      "scope": "해당 콘텐츠 검토와 결함 수정"
+    },
+    {
+      "role": "M2 1차 배치 제작 10개 (J01 강의 2묶음: opus / J02 강의 2묶음, J03 강의 2묶음, J01·J02 문제+평가, J03 문제 2묶음: sonnet)",
+      "model": "opus, sonnet",
+      "scope": "content/units/java/J01~J03"
+    },
+    {
+      "role": "M2 1차 배치 독립 검증 6개 (단원별 강의 1, 문제+평가 1)",
       "model": "opus",
       "scope": "해당 콘텐츠 검토와 결함 수정"
     }
@@ -442,6 +479,83 @@
   ],
   "reports": {
     "milestone1": "progress/reports/milestone1-report.md",
-    "independent_review": "progress/review/2026-12-07-m1-independent-review.md"
+    "independent_review": "progress/review/2026-12-07-m1-independent-review.md",
+    "m2_batch1": "progress/reports/m2-batch1-report.md",
+    "independent_review_m2_batch1": "progress/review/2026-12-08-m2-batch1-review.md"
+  },
+  "linear": {
+    "project": "P-SUL-11",
+    "issues": {
+      "M2 1차 배치 J01~J03": "SUL-174"
+    }
+  },
+  "unit_verification_history": [
+    {
+      "timestamp": "20261208T003141Z",
+      "units": [
+        "J04"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "verify_units.py 시험 실행"
+    },
+    {
+      "timestamp": "20261208T010641Z",
+      "units": [
+        "J02"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 반영 후"
+    },
+    {
+      "timestamp": "20261208T010806Z",
+      "units": [
+        "J01"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 반영 후"
+    },
+    {
+      "timestamp": "20261208T011517Z",
+      "units": [
+        "J03"
+      ],
+      "verdict": "완료",
+      "checks": "24/24",
+      "note": "독립 검증 수정 반영 후"
+    },
+    {
+      "timestamp": "20261208T011829Z",
+      "units": [
+        "J01",
+        "J02",
+        "J03",
+        "J04",
+        "R04"
+      ],
+      "verdict": "중단",
+      "checks": "",
+      "note": "시스템 메모리 부족으로 J03 실행 검증 도중 중단. 보고서 없음"
+    }
+  ],
+  "units": {
+    "ledger": "progress/units.json",
+    "updated": "20261208T011517Z",
+    "totals": {
+      "java": {
+        "units_complete": 4,
+        "lessons": 19,
+        "exercises": 25
+      }
+    },
+    "complete": [
+      "J01",
+      "J02",
+      "J03",
+      "J04"
+    ],
+    "incomplete": []
   }
 }

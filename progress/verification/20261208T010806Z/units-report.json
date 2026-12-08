@@ -1,0 +1,161 @@
+{
+  "kind": "units",
+  "complete": true,
+  "verdict": "완료",
+  "timestamp": "20261208T010806Z",
+  "commit": "7dcd04f09a430418bea831b42a4b073860889113",
+  "runner": "docker",
+  "duration_s": 35.5,
+  "summary": {
+    "units": 1,
+    "units_complete": 1,
+    "checks": 24,
+    "checks_passed": 24
+  },
+  "units": [
+    {
+      "unit": "J01",
+      "title": "JDK, JVM, 컴파일 및 실행 과정",
+      "complete": true,
+      "checks": [
+        {
+          "check": "교육과정 계획에 있는 단원",
+          "ok": true,
+          "detail": "J01"
+        },
+        {
+          "check": "단원 매니페스트 unit.yaml",
+          "ok": true,
+          "detail": "없음"
+        },
+        {
+          "check": "계획된 강의 4개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['J01-L01', 'J01-L02', 'J01-L03', 'J01-L04']"
+        },
+        {
+          "check": "계획된 정규 실습 문제 4개 모두 제작",
+          "ok": true,
+          "detail": "제작 ['J01-E01', 'J01-E02', 'J01-E03', 'J01-E04']"
+        },
+        {
+          "check": "문제 유형 배분이 계획과 일치",
+          "ok": true,
+          "detail": "{\"concept\": 2, \"debugging\": 1, \"implementation\": 1}"
+        },
+        {
+          "check": "문제 난이도 배분이 계획과 일치",
+          "ok": true,
+          "detail": "[3, 1, 0, 0, 0]"
+        },
+        {
+          "check": "문제별 채점 방식이 계획과 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "실행 가능한 예제 6개 이상",
+          "ok": true,
+          "detail": "10개"
+        },
+        {
+          "check": "강의마다 실행 가능한 예제 2개 이상, 의도적 오류 예제 1개 이상",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "모든 강의에 도식(Mermaid) 포함",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "check": "단원 사전 진단 제작 (5~8문항)",
+          "ok": true,
+          "detail": "8문항"
+        },
+        {
+          "check": "단원 학습 후 평가 제작 (8~12문항)",
+          "ok": true,
+          "detail": "11문항"
+        },
+        {
+          "check": "정적 검증 오류 0건",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 문제의 모범 답안이 채점 환경에서 전체 테스트 통과 (4개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 시작 코드가 선언한 상태와 일치",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 변이(대표 오답) 구현이 테스트에 검출됨 (7건)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "문제 실행 검증 전체 통과",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "모든 예제가 선언대로 컴파일·실행됨 (19개)",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "독립 검증 기록 (강의)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (강의)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-08-m2-batch1-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (강의)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        },
+        {
+          "check": "독립 검증 기록 (문제·평가)",
+          "ok": true,
+          "detail": "progress/review/units.json에 기록 없음"
+        },
+        {
+          "check": "독립 검증 후 남은 차단·중요 결함 0건 (문제·평가)",
+          "ok": true,
+          "detail": "남은 결함 {'blocking': 0, 'important': 0}, 보고서 progress/review/2026-12-08-m2-batch1-review.md"
+        },
+        {
+          "check": "검토 이후 콘텐츠 변경 없음 (문제·평가)",
+          "ok": true,
+          "detail": "검토 기록의 해시와 현재 콘텐츠가 다르다. 변경분을 다시 검토하고 --stamp-review로 기록한다"
+        }
+      ],
+      "stats": {
+        "lessons": 4,
+        "exercises": 4,
+        "examples": {
+          "runnable": 10,
+          "error": 9
+        },
+        "mutants_detected": 7,
+        "assessment_questions": {
+          "pre": 8,
+          "post": 11
+        },
+        "quiz_questions": 12
+      },
+      "duration_s": 35.5,
+      "uncommitted_content_changes": true
+    }
+  ],
+  "logs": "progress/verification/20261208T010806Z/logs"
+}

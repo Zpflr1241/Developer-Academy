@@ -1,0 +1,96 @@
+{
+  "units": {
+    "J01": {
+      "title": "JDK, JVM, 컴파일 및 실행 과정",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T010806Z",
+      "commit": "7dcd04f09a430418bea831b42a4b073860889113",
+      "uncommitted_content_changes": true,
+      "report": "progress/verification/20261208T010806Z/units-report.json",
+      "lessons": 4,
+      "exercises": 4,
+      "examples": {
+        "runnable": 10,
+        "error": 9
+      },
+      "mutants_detected": 7,
+      "assessment_questions": {
+        "pre": 8,
+        "post": 11
+      },
+      "quiz_questions": 12
+    },
+    "J02": {
+      "title": "변수, 자료형, 형변환, 연산자",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T010641Z",
+      "commit": "7dcd04f09a430418bea831b42a4b073860889113",
+      "uncommitted_content_changes": true,
+      "report": "progress/verification/20261208T010641Z/units-report.json",
+      "lessons": 5,
+      "exercises": 6,
+      "examples": {
+        "runnable": 20,
+        "error": 9
+      },
+      "mutants_detected": 20,
+      "assessment_questions": {
+        "pre": 7,
+        "post": 11
+      },
+      "quiz_questions": 12
+    },
+    "J03": {
+      "title": "조건문, 반복문, 제어 흐름",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T011517Z",
+      "commit": "f9dc6ecf3f90db739fb9230723a92827a8bf8fa8",
+      "uncommitted_content_changes": true,
+      "report": "progress/verification/20261208T011517Z/units-report.json",
+      "lessons": 4,
+      "exercises": 7,
+      "examples": {
+        "runnable": 21,
+        "error": 6
+      },
+      "mutants_detected": 31,
+      "assessment_questions": {
+        "pre": 7,
+        "post": 11
+      },
+      "quiz_questions": 5
+    },
+    "J04": {
+      "title": "배열, 문자열, 메모리 구조",
+      "complete": true,
+      "checks": "24/24",
+      "timestamp": "20261208T003141Z",
+      "commit": "8e9a3475a6bec3d689208868dd654e28936a4688",
+      "uncommitted_content_changes": true,
+      "report": "progress/verification/20261208T003141Z/units-report.json",
+      "lessons": 6,
+      "exercises": 8,
+      "examples": {
+        "runnable": 19,
+        "error": 6
+      },
+      "mutants_detected": 19,
+      "assessment_questions": {
+        "pre": 8,
+        "post": 11
+      },
+      "quiz_questions": 10
+    }
+  },
+  "totals": {
+    "java": {
+      "units_complete": 4,
+      "lessons": 19,
+      "exercises": 25
+    }
+  },
+  "updated": "20261208T011517Z"
+}

@@ -24,7 +24,7 @@ cd platform/server
 .venv/Scripts/python.exe -m devacademy.runner.cli run <소스 디렉터리> [--stdin "입력"]     # 플랫폼이 보여 주는 출력 그대로 확인
 ```
 
-직접 작성한 코드로 가설을 확인할 때는 저장소 밖의 임시 디렉터리를 쓰고 끝나면 지운다. `javac`/`java` 17, `rustc`/`cargo` 1.96, JUnit 실행기(`platform/runner/lib/junit-platform-console-standalone.jar`)를 사용할 수 있다.
+직접 작성한 코드로 가설을 확인할 때는 저장소 밖의 임시 디렉터리를 쓰고 끝나면 지운다. 임시 디렉터리는 여러 에이전트가 함께 쓸 수 있으므로 그 안에 자신만의 하위 디렉터리를 만들어 쓰고, 정리할 때는 자신이 만든 그 하위 디렉터리만 지운다(공용 임시 디렉터리 전체를 와일드카드로 지우지 않는다). `javac`/`java` 17, `rustc`/`cargo` 1.96, JUnit 실행기(`platform/runner/lib/junit-platform-console-standalone.jar`)를 사용할 수 있다.
 
 ## 3. 강의 검토 체크리스트
 

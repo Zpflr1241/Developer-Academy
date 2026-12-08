@@ -3,7 +3,7 @@
 외부 AI 서비스 없이 26주 동안 독학할 수 있도록 만든 개인용 Java·Rust 교육과정과 웹 학습 플랫폼이다. 교재를 읽고, 브라우저에서 코드를 작성해, 격리된 채점 환경에서 컴파일·실행·채점하고, 진도와 숙달도를 기록한다.
 
 - 교육과정: Java 24개 단원, Rust 20개 단원, 정규 실습 문제 300개(계획), 프로젝트 12개(계획). `docs/CURRICULUM.md`
-- 현재 상태: Milestone 1(수직 슬라이스). 대표 단원 **J04 배열, 문자열, 메모리 구조**와 **R04 스택, 힙, 소유권, Move, Copy**가 교재·문제·평가까지 완성되어 있다. 나머지 단원은 계획만 있고 화면에 "준비 중"으로 표시된다. 진행 상황은 `docs/PROGRESS.md`.
+- 현재 상태: Milestone 1(수직 슬라이스) 완료, Milestone 2(Java 기초·핵심) 진행 중. Java **J01~J04**(JDK와 실행 과정, 변수와 연산자, 제어 흐름, 배열과 문자열)와 Rust **R04**(스택, 힙, 소유권, Move, Copy)가 교재·문제·평가까지 완성되어 있다. 나머지 단원은 계획만 있고 화면에 "준비 중"으로 표시된다. 진행 상황은 `docs/PROGRESS.md`.
 
 ## 요구 사항
 
@@ -92,11 +92,12 @@ $py = "platform\server\.venv\Scripts\python.exe"
 & $py scripts\check_curriculum_plan.py        # 교육과정과 300문제 계획
 & $py scripts\validate_content.py             # 콘텐츠 정적 검증
 cd platform\server; .venv\Scripts\python.exe -m devacademy.runner.cli unit J04; cd ..\..   # 단원 실행 검증
-& $py scripts\integration_test.py             # 실제 콘텐츠 통합 테스트
-& $py scripts\verify_milestone.py             # 마일스톤 완료 판정 (전체, 15~30분)
+& $py scripts\integration_test.py             # 실제 콘텐츠 통합 테스트 (제작된 모든 단원)
+& $py scripts\verify_units.py --all           # 제작된 모든 단원의 완료 판정
+& $py scripts\verify_milestone.py             # 마일스톤 완료 판정 (전체, 20~40분)
 ```
 
-판정 결과는 `progress/milestone1.json`, 실행별 증거는 `progress/verification/<시각>/`에 남는다. 게이트의 의미는 `docs/QUALITY_GATE.md`.
+마일스톤 판정 결과는 `progress/milestone1.json`, 단원별 판정 결과는 `progress/units.json`, 실행별 증거는 `progress/verification/<시각>/`에 남는다. 게이트와 단원 완료 기준의 의미는 `docs/QUALITY_GATE.md`.
 
 ## 문서
 

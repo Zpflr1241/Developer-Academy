@@ -39,7 +39,13 @@ def units_block(ledger: dict) -> str:
               "`progress/verification/<시각>/units-report.json`", "",
               "| 단원 | 제목 | 판정 | 점검 항목 | 강의 | 문제 | 예제 (실행/오류) | 변이 검출 | 평가 문항 (사전/사후) | 판정 시각 (UTC) | 대상 커밋 |",
               "|---|---|---|---:|---:|---:|---:|---:|---:|---|---|"]
-    for uid, r in ledger.get("units", {}).items():
+    authored = sorted(p.parent.name for p in (ROOT / "content" / "units").glob("*/*/unit.yaml"))
+    for uid in sorted(set(authored) | set(ledger.get("units", {}))):
+        r = ledger.get("units", {}).get(uid)
+        if r is None:
+            # 제작은 되어 있지만 verify_units.py로 판정한 기록이 없는 단원을 빠뜨리지 않고 드러낸다
+            lines.append(f"| {uid} |  | 판정 기록 없음 |  |  |  |  |  |  |  |  |")
+            continue
         ex = r.get("examples", {})
         aq = r.get("assessment_questions", {})
         commit = r.get("commit", "")[:10] + (" + 미커밋 변경" if r.get("uncommitted_content_changes") else "")

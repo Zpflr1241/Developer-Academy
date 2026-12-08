@@ -1,0 +1,166 @@
+{
+  "J01": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "opus",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "note": "중요 1건은 문제 검증 에이전트가 발견해 총괄이 수정",
+      "found": {
+        "blocking": 1,
+        "important": 3
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "2bd58433a5ee732f3d5ed47620e03b4d8e93047e3144fac4065597927e5312cd"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 1,
+        "important": 2
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "b81b36d4a1d0adada20863fe450698dea679c1561e875652296e51bb10d446a8"
+    }
+  },
+  "J02": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 3,
+        "important": 9
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "6fbdbed57b0a0b1566a57eef500e591d01714531403caeb3b16e52277c85f115"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 2,
+        "important": 6
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "4c85bc9cc1687e846777dcf3f11530c94bbed545ece1ecc65998f9a8cf66af63"
+    }
+  },
+  "J03": {
+    "lessons": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 5,
+        "important": 7
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "ab539b8ef4fdbd38798423a8ef6d03ca299c52468b2a2827d6df227ce84f0bc1"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-08-m2-batch1-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-08",
+      "found": {
+        "blocking": 1,
+        "important": 6
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "e086961f13b06f7b53018eb298449fffc50d13f649738ed11ee4eb89ed9e0072"
+    }
+  },
+  "J04": {
+    "lessons": {
+      "report": "progress/review/2026-12-07-m1-independent-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-07",
+      "note": "DIAG-JAVA 포함 검토",
+      "found": {
+        "blocking": 9,
+        "important": 7
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "05ac019333bf873073258ba77d11d1709ba7f0dddf3e4b05bbf3605bdabbbae6"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-07-m1-independent-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-07",
+      "found": {
+        "blocking": 4,
+        "important": 6
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "fedf990914e0da54f4e659d59071a8015fc58aeec3c4ed08e2ced8f84d9edb90"
+    }
+  },
+  "R04": {
+    "lessons": {
+      "report": "progress/review/2026-12-07-m1-independent-review.md",
+      "author_model": "opus, sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-07",
+      "note": "DIAG-RUST 포함 검토",
+      "found": {
+        "blocking": 2,
+        "important": 5
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "15c4f8b5f11dd810f3be36228ed975076e5bb36072c8564815751f1229246542"
+    },
+    "exercises": {
+      "report": "progress/review/2026-12-07-m1-independent-review.md",
+      "author_model": "sonnet",
+      "reviewer_model": "opus",
+      "date": "2026-12-07",
+      "note": "E01~E06과 E07~E12·단원 평가를 검증 에이전트 2개가 나눠 검토",
+      "found": {
+        "blocking": 3,
+        "important": 7
+      },
+      "open": {
+        "blocking": 0,
+        "important": 0
+      },
+      "content_hash": "661280c4eb961fd153eb10f5b1d2b6c19cf9a3e60f99f830f22f9d2c336eafca"
+    }
+  }
+}
