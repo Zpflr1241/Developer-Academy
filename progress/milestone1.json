@@ -2,10 +2,10 @@
   "milestone": 1,
   "complete": true,
   "verdict": "완료",
-  "timestamp": "20261207T004653Z",
-  "commit": "5586c5fccf7666126c5ee015c98eb11337b8484a",
+  "timestamp": "20261208T020456Z",
+  "commit": "ab838652083fd50a8f4166c9c3c849f5b4d38471",
   "runner": "docker",
-  "duration_s": 879.4,
+  "duration_s": 993.7,
   "summary": {
     "gates": 12,
     "passed": 12,
@@ -41,7 +41,7 @@
         {
           "check": "문서 분량: CLAUDE.md",
           "ok": true,
-          "detail": "4098자 (최소 1500자)"
+          "detail": "4294자 (최소 1500자)"
         },
         {
           "check": "자리 표시자 없음: CLAUDE.md",
@@ -71,7 +71,7 @@
         {
           "check": "문서 분량: AGENTS.md",
           "ok": true,
-          "detail": "4173자 (최소 2500자)"
+          "detail": "4397자 (최소 2500자)"
         },
         {
           "check": "자리 표시자 없음: AGENTS.md",
@@ -96,7 +96,7 @@
         {
           "check": "문서 분량: README.md",
           "ok": true,
-          "detail": "4532자 (최소 1500자)"
+          "detail": "4721자 (최소 1500자)"
         },
         {
           "check": "자리 표시자 없음: README.md",
@@ -156,7 +156,7 @@
         {
           "check": "문서 분량: docs/EXERCISE_SPEC.md",
           "ok": true,
-          "detail": "8800자 (최소 3000자)"
+          "detail": "9133자 (최소 3000자)"
         },
         {
           "check": "자리 표시자 없음: docs/EXERCISE_SPEC.md",
@@ -171,7 +171,7 @@
         {
           "check": "문서 분량: docs/TEST_SPEC.md",
           "ok": true,
-          "detail": "7013자 (최소 2500자)"
+          "detail": "7063자 (최소 2500자)"
         },
         {
           "check": "자리 표시자 없음: docs/TEST_SPEC.md",
@@ -266,7 +266,7 @@
         {
           "check": "문서 분량: docs/QUALITY_GATE.md",
           "ok": true,
-          "detail": "4444자 (최소 2000자)"
+          "detail": "5629자 (최소 2000자)"
         },
         {
           "check": "자리 표시자 없음: docs/QUALITY_GATE.md",
@@ -291,7 +291,7 @@
         {
           "check": "문서 분량: docs/PROGRESS.md",
           "ok": true,
-          "detail": "10207자 (최소 1500자)"
+          "detail": "16434자 (최소 1500자)"
         },
         {
           "check": "자리 표시자 없음: docs/PROGRESS.md",
@@ -356,7 +356,7 @@
         {
           "check": "문서 분량: docs/AUTHORING_GUIDE.md",
           "ok": true,
-          "detail": "2437자 (최소 1500자)"
+          "detail": "3604자 (최소 1500자)"
         },
         {
           "check": "자리 표시자 없음: docs/AUTHORING_GUIDE.md",
@@ -376,7 +376,7 @@
         {
           "check": "status.json 작업 목록",
           "ok": true,
-          "detail": "25개"
+          "detail": "26개"
         },
         {
           "check": "원본 명세 보존: MASTER_SPEC.md",
@@ -443,7 +443,7 @@
           "detail": "docs/CURRICULUM.md 최신"
         }
       ],
-      "duration_s": 2.4
+      "duration_s": 1.1
     },
     {
       "id": "G03",
@@ -569,7 +569,7 @@
         {
           "check": "검증기가 심어 둔 결함을 잡아낸다 (스키마 위반, 깨진 링크, 순환, 계획 불일치, 자리 표시자, 민감 정보 등)",
           "ok": true,
-          "detail": "37 passed in 106.03s (0:01:46)"
+          "detail": "41 passed in 58.70s"
         },
         {
           "check": "학습자 데이터와 콘텐츠 분리 (.gitignore에 /data/)",
@@ -582,7 +582,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 111.8
+      "duration_s": 61.1
     },
     {
       "id": "G04",
@@ -603,7 +603,7 @@
         {
           "check": "채점기 테스트 통과 (Java·Rust × stdio·unit_test·test_quality, quiz, 컴파일 오류 판정)",
           "ok": true,
-          "detail": "48 passed in 152.35s (0:02:32)"
+          "detail": "51 passed in 127.82s (0:02:07)"
         },
         {
           "check": "샌드박스 보안 테스트가 건너뛰어지지 않음 (네트워크 차단, 비특권, 읽기 전용, 시간·출력·메모리·프로세스 제한, 정리)",
@@ -631,7 +631,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 153.7
+      "duration_s": 128.9
     },
     {
       "id": "G05",
@@ -720,7 +720,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 140.7
+      "duration_s": 152.7
     },
     {
       "id": "G06",
@@ -809,7 +809,7 @@
           "detail": ""
         }
       ],
-      "duration_s": 92.0
+      "duration_s": 101.8
     },
     {
       "id": "G07",
@@ -850,10 +850,10 @@
         {
           "check": "API·저장소 테스트 통과",
           "ok": true,
-          "detail": "101 passed in 111.03s (0:01:51)"
+          "detail": "101 passed in 107.15s (0:01:47)"
         }
       ],
-      "duration_s": 112.4
+      "duration_s": 108.3
     },
     {
       "id": "G08",
@@ -924,7 +924,7 @@
         {
           "check": "npm unit_test",
           "ok": true,
-          "detail": "      Tests  24 passed (24) /    Start at  09:57:20 /    Duration  1.04s (import 86%, transform 8%, worker 3%, tests 3%)"
+          "detail": "      Tests  24 passed (24) /    Start at  11:14:35 /    Duration  5.53s (import 94%, transform 3%, worker 1%, tests 1%)"
         },
         {
           "check": "npm build",
@@ -947,7 +947,7 @@
           "detail": "loader.config 설정=True, public/monaco/vs/loader.js 존재=True"
         }
       ],
-      "duration_s": 35.7
+      "duration_s": 55.0
     },
     {
       "id": "G09",
@@ -986,7 +986,7 @@
           "detail": ""
         },
         {
-          "check": "P0-5 자동 채점 및 테스트 결과 표시 (6/6 단계)",
+          "check": "P0-5 자동 채점 및 테스트 결과 표시 (9/9 단계)",
           "ok": true,
           "detail": ""
         },
@@ -1006,12 +1006,12 @@
           "detail": ""
         },
         {
-          "check": "Java·Rust 대표 단원의 모든 문제를 API로 제출해 채점 통과",
+          "check": "제작된 단원 5개(대표 단원 J04·R04 포함)의 모든 문제를 API로 제출해 채점 통과",
           "ok": true,
-          "detail": ""
+          "detail": "제출 확인된 단원 ['J01', 'J02', 'J03', 'J04', 'R04']; "
         }
       ],
-      "duration_s": 133.1
+      "duration_s": 242.5
     },
     {
       "id": "G10",
@@ -1027,7 +1027,7 @@
         {
           "check": "학습 데이터 백업 내보내기",
           "ok": true,
-          "detail": "{\"drafts\": 15, \"submissions\": 41, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 12, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 48}"
+          "detail": "{\"drafts\": 27, \"submissions\": 74, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 25, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 81}"
         },
         {
           "check": "새 환경은 비어 있고, 손상된 백업은 거부되며 데이터가 바뀌지 않는다",
@@ -1037,7 +1037,7 @@
         {
           "check": "백업을 복원하면 진도·제출·초안·힌트·평가·메모가 원본과 같다",
           "ok": true,
-          "detail": "{\"drafts\": 15, \"submissions\": 41, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 12, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 48}"
+          "detail": "{\"drafts\": 27, \"submissions\": 74, \"hint_views\": 2, \"solution_views\": 1, \"lesson_progress\": 25, \"assessment_attempts\": 3, \"rubric_checks\": 0, \"notes\": 1, \"activity_log\": 81}"
         },
         {
           "check": "백업 CLI(scripts/backup.py)로 내보내기·검증·복원 왕복",
@@ -1066,7 +1066,7 @@
         {
           "check": "브라우저 E2E 통과 (실제 브라우저 + 실제 서버 + 실제 콘텐츠)",
           "ok": true,
-          "detail": "통과 11, 실패·불안정 0, 건너뜀 0 / (node:21832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
+          "detail": "통과 17, 실패·불안정 0, 건너뜀 0 / (node:7236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set. / (Use `node --trace-warnings ...` to show where the warning was created)"
         },
         {
           "check": "건너뛴 E2E 테스트 없음",
@@ -1119,7 +1119,7 @@
           "detail": "해당 시나리오의 통과한 테스트가 없다"
         }
       ],
-      "duration_s": 95.6
+      "duration_s": 140.6
     },
     {
       "id": "G12",
@@ -1135,7 +1135,7 @@
         {
           "check": "Git 체크포인트 (커밋 5개 이상)",
           "ok": true,
-          "detail": "16개"
+          "detail": "28개"
         },
         {
           "check": "작업 트리의 변경 사항이 모두 커밋됨 (progress/ 제외)",
@@ -1168,8 +1168,8 @@
           "detail": ""
         }
       ],
-      "duration_s": 1.8
+      "duration_s": 1.7
     }
   ],
-  "logs": "progress/verification/20261207T004653Z/logs"
+  "logs": "progress/verification/20261208T020456Z/logs"
 }

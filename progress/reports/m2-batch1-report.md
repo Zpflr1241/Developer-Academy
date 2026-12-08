@@ -16,29 +16,19 @@
 
 누계: 정규 실습 문제 Java 25 / 150, Rust 12 / 150. 제작된 단원 5개(J01~J04, R04).
 
-## 2. 실행하지 못한 검증
+## 2. 전체 재판정
 
-다음은 실행하지 못했다. 통과했다고 볼 수 없다.
+세 단원을 커밋한 뒤 제작된 5개 단원 전부와 M1의 12개 게이트를 다시 판정했다. 모두 Docker 채점이다.
 
-| 항목 | 상태 | 이유 |
-|---|---|---|
-| `scripts/verify_units.py --all` (5개 단원, 커밋된 상태 기준) | J03 실행 검증 도중 중단 | 시스템 메모리 부족으로 백그라운드 실행이 중단됨(남은 메모리 1.4GB / 15.7GB). 다시 시작하지 않음 |
-| `scripts/verify_milestone.py` 전체 (새 단원과 바뀐 판정 도구 포함) | 미실행 | 위와 같음. 현재 `progress/milestone1.json`은 J01~J03 추가 전 커밋(`5586c5f`)에 대한 판정이다 |
-| R04의 `verify_units.py` 판정 기록 | 없음 | 위 `--all` 실행에 포함되어 있었다. R04는 M1의 G06으로는 검증되어 있다 |
+| 판정 | 결과 | 대상 커밋 | 증거 |
+|---|---|---|---|
+| `scripts/verify_units.py J01 J02 J03` | 3/3 단원 완료, 72/72 항목 | `40cf761` | `progress/verification/20261208T015735Z/units-report.json` |
+| `scripts/verify_units.py J04 R04` | 2/2 단원 완료, 48/48 항목 | `40cf761` | `progress/verification/20261208T020143Z/units-report.json` |
+| `scripts/verify_milestone.py` (전체) | 12/12 게이트, 207/207 점검 항목, 993.7초 | `ab83865` | `progress/verification/20261208T020456Z/report.json` |
 
-검토 수정이 끝나기 전의 콘텐츠로 미리 돌려 본 결과(최종 상태의 판정이 아님):
+전체 판정에 포함된 것: 검증기 결함 주입 테스트 41개, 채점기 테스트 51개(샌드박스 보안 11개 포함), 백엔드 테스트 101개, 프런트엔드 단위 테스트 24개, 통합 테스트(5개 단원 37문제의 모범 답안을 API로 제출해 통과, 시작 코드는 불합격), 브라우저 E2E 17개(강의 25개의 도식·수식·예제 렌더링 점검 포함).
 
-- 통합 테스트 `scripts/integration_test.py`: 29/29단계. 5개 단원 37문제의 모범 답안을 API로 제출해 통과, 시작 코드 26개 불합격 확인
-- 브라우저 강의 렌더링 점검 `platform/web/e2e/lessons-render.spec.ts`: 6개 통과(당시 있던 강의 24개의 도식·수식·예제)
-- 새로 추가한 채점기 테스트 3개, 검증기 테스트 4개: 통과
-
-메모리 여유가 생기면 다음 순서로 실행한다.
-
-```
-platform/server/.venv/Scripts/python.exe scripts/verify_units.py --all
-platform/server/.venv/Scripts/python.exe scripts/verify_milestone.py
-platform/server/.venv/Scripts/python.exe scripts/update_progress.py
-```
+경과: 처음에는 5개 단원을 한 번에 판정하는 실행이 J03 도중 시스템 메모리 부족으로 중단되었다(남은 메모리 1.4GB / 15.7GB). 무거운 검증을 다시 시작하지 않고 그 상태를 보고했고, 사용자가 메모리를 확보한 뒤(3.6GB) 단원 판정을 두 번에 나눠 실행하고 전체 판정을 실행했다. 1절의 표는 검증 에이전트의 수정 직후에 실행한 개별 판정이며, 위 표는 커밋된 상태에 대한 재판정이다.
 
 ## 3. 한 일
 
@@ -60,9 +50,9 @@ platform/server/.venv/Scripts/python.exe scripts/update_progress.py
 
 - 검증 에이전트 하나가 임시 파일을 정리하다 세션 공용 임시 디렉터리 전체를 지웠다. 저장소 안의 파일은 영향이 없었다. 검증·제작 지침에 재발 방지 규칙을 추가했다
 - J01 커밋 메시지에 예제 수를 잘못 적어 방금 만든 로컬 커밋 두 개를 다시 만들어 바로잡았다(내용 변경 없음, 원격 푸시 없음)
-- Docker Desktop은 계속 실행 중이다. 메모리 부족의 한 원인일 수 있다
+- Docker Desktop은 계속 실행 중이다. 전체 판정에는 수 GB의 메모리 여유가 필요하다. 부족하면 단원 판정을 나눠 실행한다
 - 난이도 판단 하나를 결함이 아닌 개선 사항으로 남겼다: J03-E07(Lv.3)은 강의 예제가 핵심 판별 코드를 보여 주어 설계 부담이 작다
 
 ## 6. 다음 차례
 
-`docs/PROGRESS.md` 9절: (1) 위 2절의 중단된 검증 재실행, (2) R01~R03 제작 배치.
+`docs/PROGRESS.md` 9절: R01~R03 제작 배치(Rust 진입 단원, 문제 17개, 강의 13개).

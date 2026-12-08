@@ -72,7 +72,7 @@
       "title": "Java 기초·핵심 (J01~J03, J05~J12)",
       "status": "in_progress",
       "verified": false,
-      "note": "1차 배치 J01~J03 단원 판정 완료. J05~J12 남음"
+      "note": "1차 배치 J01~J03 완료 (단원 판정, 새 단원을 포함한 M1 게이트 재판정 통과). J05~J12 남음"
     },
     {
       "id": "M3",
@@ -204,19 +204,23 @@
       "status": "done",
       "issue": "SUL-174",
       "evidence": [
-        "progress/verification/20261208T010806Z/units-report.json",
-        "progress/verification/20261208T010641Z/units-report.json",
-        "progress/verification/20261208T011517Z/units-report.json"
+        "progress/verification/20261208T015735Z/units-report.json",
+        "progress/verification/20261208T020456Z/report.json"
       ],
-      "note": "단원 판정 J01·J02·J03 각 24/24 (Docker). 새 단원을 포함한 verify_milestone 전체 재판정은 메모리 부족으로 미실행"
+      "note": "단원 판정 J01·J02·J03 각 24/24 (Docker, 커밋된 상태). 새 단원을 포함한 verify_milestone 전체 12/12 통과"
     },
     {
       "id": "T23",
       "milestone": "M2",
       "title": "중단된 검증 재실행: verify_units.py --all, verify_milestone.py 전체, update_progress.py",
       "owner": "총괄",
-      "status": "todo",
-      "note": "2026-12-08 시스템 메모리 부족으로 중단. 사용자 요청 시 재실행"
+      "status": "done",
+      "note": "2026-12-08 메모리 확보 후 재실행: 단원 판정 5/5 완료(120/120 항목), verify_milestone 12/12 게이트(207/207 점검)",
+      "evidence": [
+        "progress/verification/20261208T015735Z/units-report.json",
+        "progress/verification/20261208T020143Z/units-report.json",
+        "progress/verification/20261208T020456Z/report.json"
+      ]
     },
     {
       "id": "T21",
@@ -318,11 +322,6 @@
   "verified": "evidence.gates에서 passed인 게이트에 대응하는 산출물 (docs/PROGRESS.md 4절의 대응표)",
   "incomplete": [
     {
-      "item": "M1 전체 게이트 재판정(J01~J03과 바뀐 판정 도구 포함), R04의 verify_units 판정 기록",
-      "reason": "2026-12-08 시스템 메모리 부족으로 백그라운드 검증이 중단됨",
-      "next": "T23"
-    },
-    {
       "item": "Java 단원 20개(J05~J24), Rust 단원 19개의 강의·문제·평가 (문제 263개, 강의 180개)",
       "reason": "M2~M4 범위",
       "next": "T40, T21부터"
@@ -355,7 +354,6 @@
     "J03-E07의 난이도(Lv.3)가 강의 예제 때문에 낮게 체감될 수 있음"
   ],
   "next_actions": [
-    "중단된 검증 재실행: verify_units.py --all → verify_milestone.py 전체 → update_progress.py (메모리 여유 필요)",
     "R01~R03 제작 배치 (문제 17, 강의 13)",
     "J05~J08, J09~J12 제작 배치",
     "integration 채점 방식과 외부 의존성 샌드박스 이미지 설계 (J16·R13 이후 단원 선행 조건)",
@@ -426,10 +424,10 @@
   ],
   "evidence": {
     "milestone_report": "progress/milestone1.json",
-    "latest_run": "progress/verification/20261207T004653Z/report.json",
-    "logs": "progress/verification/20261207T004653Z/logs",
-    "timestamp": "20261207T004653Z",
-    "commit": "5586c5fccf7666126c5ee015c98eb11337b8484a",
+    "latest_run": "progress/verification/20261208T020456Z/report.json",
+    "logs": "progress/verification/20261208T020456Z/logs",
+    "timestamp": "20261208T020456Z",
+    "commit": "ab838652083fd50a8f4166c9c3c849f5b4d38471",
     "runner": "docker",
     "verdict": "완료",
     "gates_passed": 12,
@@ -475,6 +473,14 @@
       "gates_passed": 12,
       "checks": "207/207",
       "note": "디자인 검사 지적 2건(한쪽 면 강조 테두리) 수정 후 전체 재판정"
+    },
+    {
+      "timestamp": "20261208T020456Z",
+      "commit": "ab83865",
+      "verdict": "완료",
+      "gates_passed": 12,
+      "checks": "207/207",
+      "note": "M2 1차 배치(J01~J03)와 바뀐 판정 도구를 포함한 전체 재판정. 통합 테스트 5개 단원 37문제 제출, 브라우저 E2E 17개"
     }
   ],
   "reports": {
@@ -538,23 +544,50 @@
       "verdict": "중단",
       "checks": "",
       "note": "시스템 메모리 부족으로 J03 실행 검증 도중 중단. 보고서 없음"
+    },
+    {
+      "timestamp": "20261208T015735Z",
+      "units": [
+        "J01",
+        "J02",
+        "J03"
+      ],
+      "verdict": "완료",
+      "checks": "72/72",
+      "note": "커밋된 상태(40cf761) 기준 재실행"
+    },
+    {
+      "timestamp": "20261208T020143Z",
+      "units": [
+        "J04",
+        "R04"
+      ],
+      "verdict": "완료",
+      "checks": "48/48",
+      "note": "커밋된 상태(40cf761) 기준"
     }
   ],
   "units": {
     "ledger": "progress/units.json",
-    "updated": "20261208T011517Z",
+    "updated": "20261208T020143Z",
     "totals": {
       "java": {
         "units_complete": 4,
         "lessons": 19,
         "exercises": 25
+      },
+      "rust": {
+        "units_complete": 1,
+        "lessons": 6,
+        "exercises": 12
       }
     },
     "complete": [
       "J01",
       "J02",
       "J03",
-      "J04"
+      "J04",
+      "R04"
     ],
     "incomplete": []
   }
