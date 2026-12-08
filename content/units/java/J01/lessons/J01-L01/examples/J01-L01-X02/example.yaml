@@ -1,0 +1,11 @@
+id: J01-L01-X02
+title: 실행 중인 JVM이 구현하는 명세의 버전 확인
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    기능 릴리스: 17
+    API 명세: Java Platform API Specification 17
+    JVM 명세: Java Virtual Machine Specification 17
+    class 파일 버전: 61.0

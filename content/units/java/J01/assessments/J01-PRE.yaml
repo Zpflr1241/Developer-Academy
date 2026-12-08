@@ -1,0 +1,153 @@
+id: J01-PRE
+kind: unit_pre
+title: J01 사전 진단
+description: JDK, JVM, 컴파일 및 실행 과정 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다. 점수는 학습 경로 추천에만 쓰이며 정답 여부가 부담이 되지 않는다.
+track: java
+unit: J01
+questions:
+  - id: J01-PRE-Q01
+    unit: J01
+    concept: JVM의 역할
+    level: 1
+    type: single
+    prompt: Java 프로그램을 실행하는 데 필요한 JVM(Java Virtual Machine)의 역할로 가장 알맞은 것은 무엇인가?
+    options:
+      - {id: A, text: ".java 소스 파일을 읽어 .class 파일로 번역한다"}
+      - {id: B, text: "바이트코드를 읽어 현재 컴퓨터에서 실행한다"}
+      - {id: C, text: "소스 코드의 문법 오류를 찾아 자동으로 고친다"}
+      - {id: D, text: "프로그램의 소스 코드를 저장하고 버전을 관리한다"}
+    answer: [B]
+    explanation: >-
+      JVM은 바이트코드를 실행하는 가상의 컴퓨터다. 소스를 .class로 번역하는 일은 javac가 하고, 오류를 자동으로 고치거나 버전을 관리하는 기능은 JVM의 역할이 아니다.
+  - id: J01-PRE-Q02
+    unit: J01
+    concept: 소스 파일 이름 규칙
+    level: 1
+    type: single
+    prompt: |
+      다음 클래스를 담은 소스 파일의 이름으로 알맞은 것은 무엇인가?
+
+      ```java
+      public class Order {
+          public static void main(String[] args) {
+              System.out.println("주문");
+          }
+      }
+      ```
+    options:
+      - {id: A, text: "order.java"}
+      - {id: B, text: "Order.class"}
+      - {id: C, text: "main.java"}
+      - {id: D, text: "Order.java"}
+    answer: [D]
+    explanation: >-
+      public 클래스는 클래스 이름과 같은 이름의 파일에 있어야 하며 대소문자도 같아야 한다. Order.class는 javac가 만드는 결과물의 이름이라 소스 파일 이름이 될 수 없다.
+  - id: J01-PRE-Q03
+    unit: J01
+    concept: javap
+    level: 1
+    type: single
+    prompt: 컴파일된 `Hello.class`에 대해 `javap -c Hello`를 실행하면 무엇이 출력되는가?
+    options:
+      - {id: A, text: "클래스에 들어 있는 바이트코드 명령을 사람이 읽을 수 있게 나열한 목록"}
+      - {id: B, text: "Hello 프로그램의 실행 결과"}
+      - {id: C, text: "Hello.java 소스 코드 원본"}
+      - {id: D, text: "운영체제의 CPU가 실행하는 기계어 파일"}
+    answer: [A]
+    explanation: >-
+      javap은 .class 파일을 분해해 보여 주는 도구이고 -c 옵션은 메서드의 바이트코드 명령을 보여 준다. 프로그램을 실행하는 것은 java 명령이다.
+  - id: J01-PRE-Q04
+    unit: J01
+    concept: main 메서드 시그니처
+    level: 1
+    type: single
+    prompt: |
+      JDK 17에서 `java Main`으로 실행을 시작할 수 있는 `main` 메서드 선언은 어느 것인가?
+    options:
+      - {id: A, text: "public void main(String[] args)"}
+      - {id: B, text: "public static void main(String args)"}
+      - {id: C, text: "public static void main(String[] args)"}
+      - {id: D, text: "public static int main(String[] args)"}
+    answer: [C]
+    explanation: >-
+      JVM이 찾는 시작점은 public static void main(String[] args)이다. static이 없으면 객체 없이 호출할 수 없고, 반환형이 void가 아니거나 매개변수 형이 String[]이 아니면 시작점으로 인정되지 않아 실행 때 오류가 난다.
+  - id: J01-PRE-Q05
+    unit: J01
+    concept: 패키지와 디렉터리
+    level: 1
+    type: single
+    prompt: |
+      소스 파일의 첫 줄이 다음과 같다. 이 파일은 소스 디렉터리 안의 어느 경로에 두는 것이 규칙에 맞는가?
+
+      ```java
+      package shop.model;
+      ```
+    options:
+      - {id: A, text: "소스 디렉터리 바로 아래 어디든 상관없다"}
+      - {id: B, text: "shop/model/ 디렉터리 아래"}
+      - {id: C, text: "model/shop/ 디렉터리 아래"}
+      - {id: D, text: "shop.model/ 이라는 이름의 디렉터리 아래"}
+    answer: [B]
+    explanation: >-
+      패키지 이름의 점(.)은 디렉터리 구분에 대응한다. shop.model 패키지의 소스는 shop/model/ 디렉터리에 둔다. 순서가 바뀌거나 점이 이름에 들어간 디렉터리는 규칙과 다르다.
+  - id: J01-PRE-Q06
+    unit: J01
+    concept: printf 출력
+    level: 1
+    type: text
+    prompt: |
+      다음 코드의 출력을 그대로 쓰시오. (`%d`는 정수 자리, `%n`은 줄바꿈이다)
+
+      ```java
+      System.out.printf("%d+%d=%d%n", 2, 3, 5);
+      ```
+    answer: ["2+3=5"]
+    explanation: >-
+      printf는 서식 문자열의 %d 자리에 뒤의 인자를 순서대로 채운다. %n은 줄바꿈이므로 출력은 2+3=5 한 줄이다.
+  - id: J01-PRE-Q07
+    unit: J01
+    concept: 컴파일 오류 메시지 읽기
+    level: 1
+    type: single
+    prompt: |
+      다음 오류 메시지는 어떤 상황을 알려 주는가?
+
+      ```
+      src/Main.java:3: error: ';' expected
+              System.out.println("a")
+                                     ^
+      1 error
+      ```
+    options:
+      - {id: A, text: "컴파일 오류다. 3번째 줄에서 세미콜론이 있어야 할 자리에 없다"}
+      - {id: B, text: "실행 중에 세미콜론 문자를 읽지 못해 프로그램이 멈췄다"}
+      - {id: C, text: "컴파일은 성공했고 경고만 1개 있다"}
+      - {id: D, text: "4번째 줄에 있는 코드가 잘못되었다"}
+    answer: [A]
+    explanation: >-
+      error: 로 시작하고 소스의 줄 번호가 붙은 메시지는 javac의 컴파일 오류다. 줄 번호 3과 ^ 표시가 문장 끝에서 세미콜론이 빠진 자리를 가리킨다.
+  - id: J01-PRE-Q08
+    unit: J01
+    concept: Scanner 입력
+    level: 1
+    type: text
+    prompt: |
+      다음 프로그램에 표준 입력으로 `7 5`가 주어졌을 때 출력을 그대로 쓰시오.
+
+      ```java
+      import java.util.Scanner;
+
+      public class Main {
+          public static void main(String[] args) {
+              Scanner sc = new Scanner(System.in);
+              int a = sc.nextInt();
+              int b = sc.nextInt();
+              System.out.println(a + b);
+          }
+      }
+      ```
+    answer: ["12"]
+    explanation: >-
+      nextInt는 공백으로 구분된 토큰을 정수로 읽는다. a는 7, b는 5이고 둘 다 int이므로 덧셈 결과 12가 출력된다.
+version: 1.0.0
+status: published

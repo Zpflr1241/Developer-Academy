@@ -1,0 +1,32 @@
+id: J01-E03
+title: 컴파일되지 않는 첫 프로그램 수정
+language: java
+unit: J01
+type: debugging
+tags: [javac, compile-error, class-name, syntax-error, scanner, stdio]
+level: 1
+estimated_minutes: 20
+objectives:
+  - javac 오류 메시지의 줄 번호, 오류 설명, 가리키는 위치를 읽고 원인 줄을 찾는다
+  - 오류 메시지가 제안하는 수정과 플랫폼의 제약(파일 이름 고정)을 비교해 올바른 수정 방향을 고른다
+  - 구문 오류를 고친 뒤에야 다음 단계의 오류가 보일 수 있음을 이해하고 고치고 다시 실행하기를 반복한다
+prerequisites: [J01-L02, J01-L04]
+related_lessons: [J01-L02, J01-L04]
+grading:
+  mode: stdio
+environment:
+  runtime: java17
+files:
+  editable: [Main.java]
+starter:
+  state: compile_error
+  expected_errors: ["')' expected"]
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "내년 나이로 age + 1이 아니라 입력받은 age를 그대로 출력한다"}
+  - {id: M2, path: mutants/M2, description: "문자열 연결 안에서 age + 1을 괄호 없이 써서 17이 171로 출력된다"}
+  - {id: M3, path: mutants/M3, description: "이름 줄의 서식에서 콜론 뒤 공백을 빠뜨린다"}
+version: 1.0.0
+status: published

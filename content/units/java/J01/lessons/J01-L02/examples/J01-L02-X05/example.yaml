@@ -1,0 +1,7 @@
+id: J01-L02-X05
+title: 구문 오류를 고치면 타입 오류가 드러난다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["incompatible types: String cannot be converted to int", "1 error"]

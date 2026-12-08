@@ -1,0 +1,7 @@
+id: J01-L03-X05
+title: import 없이 다른 패키지의 짧은 이름을 쓰면 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java, text/Label.java]
+expected:
+  error_contains: ["cannot find symbol", "symbol:   variable Label"]

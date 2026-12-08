@@ -1,0 +1,11 @@
+id: J01-L02-X02
+title: 상수의 크기에 따라 달라지는 적재 명령
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    5
+    100
+    1000
+    100000

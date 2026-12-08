@@ -1,0 +1,7 @@
+id: J01-L03-X04
+title: static이 빠진 main은 컴파일되지만 실행되지 않는다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  error_contains: ["Main method is not static in class Main", "public static void main(String[] args)"]

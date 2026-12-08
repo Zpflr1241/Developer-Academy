@@ -1,0 +1,8 @@
+id: J01-L02-X01
+title: javap로 읽어 볼 덧셈 프로그램
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    5

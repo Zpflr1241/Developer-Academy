@@ -1,0 +1,11 @@
+id: J01-L03-X03
+title: 클래스를 정의한 클래스 로더 확인하기
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    Main을 정의한 로더: app
+    그 로더의 부모: platform
+    java.sql.Date를 정의한 로더: platform
+    String을 정의한 로더: null

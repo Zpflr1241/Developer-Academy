@@ -1,0 +1,41 @@
+id: J01-E04
+title: 패키지로 나뉜 두 클래스 프로그램 구성
+language: java
+unit: J01
+type: implementation
+tags: [package, classpath, import, static-method, stdio]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 소스 파일의 디렉터리 구조와 일치하도록 package 선언을 작성한다
+  - 다른 패키지의 클래스를 import하거나 정규화된 이름으로 사용해 static 메서드를 호출한다
+  - javac -d와 java -cp 명령이 패키지 선언과 디렉터리를 어떻게 대응시키는지 설명한다
+prerequisites: [J01-L02, J01-L03, J01-L04]
+related_lessons: [J01-L03, J01-L04]
+grading:
+  mode: stdio
+  static_checks:
+    - {id: app-package, type: require_regex, files: [app/Main.java], pattern: '^\s*package\s+app\s*;',
+       description: "app/Main.java는 package app; 으로 선언한다"}
+    - {id: util-package, type: require_regex, files: [util/Receipt.java], pattern: '^\s*package\s+util\s*;',
+       description: "util/Receipt.java는 package util; 으로 선언한다"}
+    - {id: calls-line, type: require_regex, files: [app/Main.java], pattern: 'Receipt\s*\.\s*line\s*\(',
+       description: "app/Main.java에서 Receipt.line(...)을 호출한다 (util.Receipt.line(...)도 된다)"}
+    - {id: calls-with-tax, type: require_regex, files: [app/Main.java], pattern: 'Receipt\s*\.\s*withTax\s*\(',
+       description: "app/Main.java에서 Receipt.withTax(...)를 호출한다 (util.Receipt.withTax(...)도 된다)"}
+environment:
+  runtime: java17
+files:
+  editable: [app/Main.java, util/Receipt.java]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "app/Main.java에 package app; 선언이 없어 java -cp out/main app.Main에서 클래스를 찾지 못한다"}
+  - {id: M2, path: mutants/M2, description: "세금 포함 줄에서 Receipt.withTax를 호출하지 않고 입력 가격을 그대로 출력한다"}
+  - {id: M3, path: mutants/M3, description: "두 번째 줄의 레이블에서 세금과 포함 사이 공백을 빠뜨린다"}
+  - {id: M4, path: mutants/M4, description: "Receipt.line에 가격 대신 세금 포함 가격을 넘긴다"}
+version: 1.0.0
+status: published

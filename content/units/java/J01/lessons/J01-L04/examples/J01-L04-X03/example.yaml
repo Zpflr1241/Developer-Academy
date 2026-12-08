@@ -1,0 +1,13 @@
+id: J01-L04-X03
+title: nextInt 다음의 nextLine은 빈 문자열을 읽는다
+language: java
+kind: runnable
+files: [Main.java]
+stdin: |
+  2
+  hello world
+expected:
+  stdout: |
+    n = 2
+    rest = []
+    line = [hello world]

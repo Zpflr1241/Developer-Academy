@@ -1,0 +1,10 @@
+id: J01-L03-X02
+title: import는 이름을 줄여 줄 뿐 클래스를 불러오지 않는다
+language: java
+kind: runnable
+files: [Main.java, text/Label.java, text/Spare.java]
+expected:
+  stdout: |
+    [짧은 이름 Label]
+    [정규화된 이름 text.Label]
+    명령행 인자 개수: 0

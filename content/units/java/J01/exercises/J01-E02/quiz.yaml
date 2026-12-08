@@ -1,0 +1,177 @@
+questions:
+  - id: Q1
+    type: single
+    concept: 컴파일 오류 판정
+    level: 1
+    prompt: |
+      다음 `src/Main.java`를 플랫폼에서 실행하자 아래 메시지가 나왔다.
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              int count = "5";
+              System.out.println(count);
+          }
+      }
+      ```
+
+      ```
+      src/Main.java:3: error: incompatible types: String cannot be converted to int
+              int count = "5";
+                          ^
+      1 error
+      ```
+
+      이 실패를 올바르게 설명한 것은 무엇인가?
+    options:
+      - {id: A, text: "실행 시점의 실패다. println이 실행될 때 문자열 5를 정수로 바꾸지 못해 예외가 난다"}
+      - {id: B, text: "실행 시점의 실패다. 3번째 줄에 도달했을 때 JVM이 대입을 거부하고 멈춘다"}
+      - {id: C, text: "컴파일 시점의 실패다. 타입 검사에서 막혀 .class가 만들어지지 않는다"}
+      - {id: D, text: "정상 실행이다. javac가 \"5\"를 숫자 5로 바꿔 주므로 5가 출력되고 경고만 남는다"}
+    answer: [C]
+    explanation: >-
+      메시지가 `error:`로 시작하고 `src/Main.java:3:`처럼 소스의 줄 번호를 가리키며 끝에 `1 error`가 있으면 javac가 낸 컴파일 오류다. String 값을 int 변수에 넣을 수 없다는 타입 검사에서 막혔으므로 .class가 만들어지지 않고 실행 자체가 시작되지 않는다.
+  - id: Q2
+    type: single
+    concept: 스택 트레이스 읽기와 런타임 오류
+    level: 1
+    prompt: |
+      다음 코드는 오류 없이 컴파일되었고, 실행하자 아래 출력이 나왔다.
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              int x = 10;
+              int y = 0;
+              System.out.println(x / y);
+          }
+      }
+      ```
+
+      ```
+      Exception in thread "main" java.lang.ArithmeticException: / by zero
+      	at Main.main(Main.java:5)
+      ```
+
+      이 출력에서 읽을 수 있는 내용으로 가장 알맞은 것은 무엇인가?
+    options:
+      - {id: A, text: "컴파일 시점의 오류다. javac가 5번째 줄의 0으로 나누기를 미리 거부했다"}
+      - {id: B, text: "실행 시점의 ArithmeticException이며 Main.java 5번째 줄에서 났다"}
+      - {id: C, text: "실행 시점의 오류이지만, 줄 번호가 없어 어느 줄인지는 알 수 없다"}
+      - {id: D, text: "정상 실행이다. / by zero는 결과를 알리는 경고 문구일 뿐이다"}
+    answer: [B]
+    explanation: >-
+      `Exception in thread "main"`으로 시작하는 출력은 프로그램이 실행되는 도중 예외가 나서 멈췄다는 뜻이다. 첫 줄은 예외의 종류와 설명, 그 아래 `at Main.main(Main.java:5)`는 예외가 난 위치(파일과 줄 번호)다. javac는 변수 y의 값이 0이라는 사실을 실행 전에는 알 수 없으므로 이 코드를 컴파일 단계에서 막지 않는다.
+  - id: Q3
+    type: single
+    concept: 컴파일은 되지만 실행 중 실패하는 코드
+    level: 1
+    prompt: |
+      다음 코드를 컴파일(`javac`)하면 어떻게 되는가?
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              int n = Integer.parseInt("12a");
+              System.out.println(n);
+          }
+      }
+      ```
+    options:
+      - {id: A, text: "javac가 문자열 \"12a\"를 미리 읽어 보고 숫자가 아니므로 컴파일 오류를 낸다"}
+      - {id: B, text: "parseInt의 결과 타입이 int와 맞지 않아 incompatible types 오류가 난다"}
+      - {id: C, text: "Integer.parseInt라는 메서드가 없어 cannot find symbol 오류가 난다"}
+      - {id: D, text: "오류 없이 컴파일되고, 실행하면 NumberFormatException이 난다"}
+    answer: [D]
+    explanation: >-
+      Integer.parseInt는 String을 받아 int를 돌려주는 메서드이므로 호출 형태는 문법과 타입 검사를 모두 통과한다. "12a"가 숫자로 읽히는지는 호출이 일어나는 실행 시점에 검사되며, 그때 `java.lang.NumberFormatException: For input string: "12a"`가 발생한다. 컴파일러는 문자열 값의 내용을 따지지 않는다.
+  - id: Q4
+    type: single
+    concept: cannot find symbol 메시지 해석
+    level: 1
+    prompt: |
+      다음 메시지가 나왔다.
+
+      ```
+      src/Main.java:3: error: cannot find symbol
+              System.out.printn("안녕");
+                        ^
+        symbol:   method printn(String)
+        location: variable out of type PrintStream
+      1 error
+      ```
+
+      이 메시지가 알려 주는 것은 무엇인가?
+    options:
+      - {id: A, text: "컴파일 시점의 오류다. out의 타입 PrintStream에 printn(String) 메서드가 없다"}
+      - {id: B, text: "실행 시점의 오류다. JVM이 3번째 줄을 실행하다가 printn 메서드를 찾지 못해 멈춘다"}
+      - {id: C, text: "컴파일 시점의 오류다. printn이라는 변수를 선언하지 않고 썼으므로 변수 선언을 추가한다"}
+      - {id: D, text: "정상 실행이다. 안녕이 출력되지 않았을 뿐 프로그램은 끝까지 실행되었다"}
+    answer: [A]
+    explanation: >-
+      `cannot find symbol` 아래의 `symbol:` 줄이 찾지 못한 대상(메서드 printn(String))을, `location:` 줄이 찾으려던 곳(PrintStream 타입의 변수 out)을 알려 준다. println을 printn으로 잘못 쓴 오타이고, javac가 컴파일 단계에서 막으므로 실행되지 않는다. symbol 줄이 variable이 아니라 method라는 점을 확인하면 C를 걸러낼 수 있다.
+  - id: Q5
+    type: single
+    concept: 오류 시점에 따른 출력 차이
+    level: 2
+    prompt: |
+      두 프로그램을 각각 컴파일하고 실행한다. 두 프로그램은 3번째 줄 이후만 다르다.
+
+      프로그램 가:
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              System.out.println("시작");
+              int zero = 0;
+              System.out.println(8 / zero);
+          }
+      }
+      ```
+
+      프로그램 나:
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              System.out.println("시작");
+              System.out.println(total);
+          }
+      }
+      ```
+
+      표준 출력에 `시작`이 찍히는 것은 어느 쪽인가?
+    options:
+      - {id: A, text: "둘 다 출력된다. 두 오류 모두 그 줄에 도달해야 드러나므로 첫 줄은 실행된다"}
+      - {id: B, text: "프로그램 가만 출력된다. 나는 선언되지 않은 변수 때문에 컴파일에서 막힌다"}
+      - {id: C, text: "프로그램 나만 출력된다. 가의 0으로 나누기는 javac가 막고, 나의 변수는 실행 중에 확인된다"}
+      - {id: D, text: "둘 다 출력되지 않는다. 오류가 있는 프로그램은 어느 것도 시작하지 못한다"}
+    answer: [B]
+    explanation: >-
+      프로그램 가는 컴파일을 통과하고 실행되어 `시작`을 출력한 뒤 8 / zero에서 ArithmeticException으로 멈춘다. 프로그램 나는 total이 선언되지 않았으므로 javac가 `cannot find symbol`로 막아 .class가 만들어지지 않고, 첫 줄도 실행되지 않는다. 컴파일 오류는 프로그램 전체를 막고 런타임 오류는 오류가 난 줄에서 멈춘다.
+  - id: Q6
+    type: single
+    concept: 정상 실행 판정
+    level: 1
+    prompt: |
+      다음 코드를 컴파일하고 실행한다.
+
+      ```java
+      public class Main {
+          public static void main(String[] args) {
+              int a = 10;
+              int b = 4;
+              System.out.println(a / b);
+          }
+      }
+      ```
+
+      결과로 알맞은 것은 무엇인가? (출력된 값 자체는 묻지 않는다)
+    options:
+      - {id: A, text: "컴파일 오류도 예외도 없이 정상 실행되어 값 하나가 한 줄 출력된다"}
+      - {id: B, text: "10이 4로 나누어떨어지지 않으므로 실행 중 ArithmeticException이 난다"}
+      - {id: C, text: "정수끼리의 나눗셈은 결과를 담을 수 없어 컴파일 오류가 난다"}
+      - {id: D, text: "컴파일은 되지만 아무것도 출력하지 않고 끝난다"}
+    answer: [A]
+    explanation: >-
+      나누는 수 b가 0이 아니므로 예외가 나지 않고, 정수 나눗셈은 문법과 타입 모두 문제가 없어 컴파일된다. 실제 출력은 2이지만 정수 나눗셈의 규칙은 J02에서 배운다. 예외 ArithmeticException은 나누는 수가 0일 때 발생하며 나누어떨어지는지와는 관계가 없다.

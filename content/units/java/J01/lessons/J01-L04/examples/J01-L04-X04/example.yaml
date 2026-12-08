@@ -1,0 +1,7 @@
+id: J01-L04-X04
+title: 여는 중괄호 하나가 빠지면 오류 네 개가 보고된다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["src/Main.java:2: error: ';' expected", "class, interface, enum, or record expected", "4 errors"]

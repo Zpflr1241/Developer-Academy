@@ -1,0 +1,7 @@
+id: J01-L01-X03
+title: javac 단계에서 실패하면 class 파일이 만들어지지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["cannot find symbol", "method printn(String)"]

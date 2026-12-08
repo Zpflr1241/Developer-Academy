@@ -1,0 +1,13 @@
+id: J01-L04-X01
+title: println, print, printf로 출력 모양 만들기
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    println은 출력 뒤에 줄을 바꾼다
+    print는 줄을 바꾸지 않는다
+    커피 3잔, 합계 13500원
+    소수 둘째 자리까지: 3.14
+    자릿수를 채운다: 2.50
+    100%를 출력하려면 %를 두 번 쓴다

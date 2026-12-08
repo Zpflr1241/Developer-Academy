@@ -1,0 +1,7 @@
+id: J01-L02-X04
+title: 구문 오류가 있으면 타입 오류는 아직 보고되지 않는다
+language: java
+kind: compile_error
+files: [Main.java]
+expected:
+  error_contains: ["Main.java:8: error: ';' expected", "1 error"]

@@ -1,0 +1,10 @@
+id: J01-L01-X01
+title: 소스 파일 하나가 컴파일되고 실행되기까지
+language: java
+kind: runnable
+files: [Main.java]
+expected:
+  stdout: |
+    1단계: javac가 Main.java를 Main.class로 컴파일했다
+    2단계: JVM이 Main.class를 읽어 main을 실행하고 있다
+    180

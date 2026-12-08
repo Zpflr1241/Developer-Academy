@@ -1,0 +1,8 @@
+id: J01-L01-X04
+title: 컴파일은 통과했지만 JVM이 실행 중에 멈춘다
+language: java
+kind: runtime_error
+files: [Main.java]
+expected:
+  stdout_contains: ["나눗셈 직전"]
+  error_contains: ["ArithmeticException", "/ by zero"]

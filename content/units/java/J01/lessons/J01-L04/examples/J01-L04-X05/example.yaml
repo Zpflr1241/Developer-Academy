@@ -1,0 +1,11 @@
+id: J01-L04-X05
+title: 숫자가 아닌 입력을 parseInt하면 실행 중에 예외가 난다
+language: java
+kind: runtime_error
+files: [Main.java]
+stdin: |
+  12
+  7개
+expected:
+  stdout_contains: ["첫 값: 12"]
+  error_contains: ["java.lang.NumberFormatException", "For input string: \"7개\"", "at Main.main(Main.java:10)"]

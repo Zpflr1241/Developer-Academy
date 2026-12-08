@@ -1,0 +1,21 @@
+id: J01-E01
+title: 소스 코드에서 실행까지의 단계 판별
+language: java
+unit: J01
+type: concept
+tags: [javac, class-loader, bytecode, verifier, jvm]
+level: 1
+estimated_minutes: 15
+objectives:
+  - javac가 소스 파일을 입력받아 바이트코드가 든 .class 파일을 만든다는 것을 구분한다
+  - 클래스 로더, 바이트코드 검증기, 실행 엔진이 java 명령 안에서 각각 맡는 일을 구분한다
+  - 소스 파일 없음, 클래스 이름과 파일 이름 불일치, .class만 있는 경우, 다른 운영체제로 옮긴 경우가 어느 단계에서 어떻게 드러나는지 판별한다
+prerequisites: [J01-L01, J01-L02, J01-L03]
+related_lessons: [J01-L01, J01-L02, J01-L03]
+grading: {mode: quiz, pass_score: 80}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published

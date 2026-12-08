@@ -1,0 +1,16 @@
+id: J01-L04-X02
+title: Scanner로 정수, 큰 정수, 실수, 단어, 줄 읽기
+language: java
+kind: runnable
+files: [Main.java]
+stdin: |
+  3 1000000000000
+  2.5 kim
+  hello world
+expected:
+  stdout: |
+    n = 3
+    big = 1000000000000
+    rate = 2.50
+    word = [kim]
+    line = [hello world]

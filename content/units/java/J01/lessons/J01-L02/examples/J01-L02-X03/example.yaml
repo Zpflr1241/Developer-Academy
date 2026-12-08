@@ -1,0 +1,7 @@
+id: J01-L02-X03
+title: public 클래스 이름과 파일 이름이 다르면 컴파일되지 않는다
+language: java
+kind: compile_error
+files: [Main.java, Greeter.java]
+expected:
+  error_contains: ["class Greeting is public, should be declared in a file named Greeting.java"]

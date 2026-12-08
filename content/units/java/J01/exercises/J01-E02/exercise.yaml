@@ -1,0 +1,21 @@
+id: J01-E02
+title: 컴파일 오류와 런타임 오류 구분
+language: java
+unit: J01
+type: concept
+tags: [compile-error, runtime-error, stack-trace, error-message]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 코드 조각과 오류 메시지를 보고 실패가 컴파일 시점인지 실행 시점인지 판정한다
+  - 컴파일은 통과하지만 실행 중에야 드러나는 오류와 컴파일 단계에서 막히는 오류를 근거와 함께 구분한다
+  - 컴파일 오류가 있으면 프로그램이 한 줄도 실행되지 않고, 런타임 오류는 그 앞의 출력이 남는다는 차이를 설명한다
+prerequisites: [J01-L02, J01-L04]
+related_lessons: [J01-L02, J01-L04]
+grading: {mode: quiz, pass_score: 80}
+environment: {runtime: none}
+files: {editable: []}
+starter: {state: none}
+tests: {}
+version: 1.0.0
+status: published
