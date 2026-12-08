@@ -1,0 +1,15 @@
+id: R02-L01-X02
+title: "섀도잉은 타입을 바꾸고 블록이 끝나면 사라진다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    문자열: [    ]
+    정수: 4
+    두 배: 8
+    안쪽 x = 50
+    가장 안쪽 x = 가장 안쪽
+    안쪽 x = 50
+    바깥 x = 5
+    y = 2

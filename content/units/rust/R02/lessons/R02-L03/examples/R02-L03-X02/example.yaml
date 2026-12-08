@@ -1,0 +1,19 @@
+id: R02-L03-X02
+title: "실수·char와 정수 사이의 as 캐스팅"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    3.99 as i32 = 3
+    -3.99 as i32 = -3
+    1e20 as i32 = 2147483647
+    -1e20 as i32 = -2147483648
+    -5.0 as u8 = 0
+    NaN as i32 = 0
+    16777217 as f32 = 16777216
+    16777217 as f64 = 16777217
+    65u8 as char = A
+    'A' as u32 = 65
+    '가' as u32 = 44032
+    '가' as u8 = 0

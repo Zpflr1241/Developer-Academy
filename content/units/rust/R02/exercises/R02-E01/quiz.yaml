@@ -1,0 +1,100 @@
+questions:
+  - id: Q1
+    type: text
+    concept: 블록의 값과 세미콜론
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오(컴파일 경고는 무시한다). 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let a = {
+              let t = 4;
+              t * 2
+          };
+          let b = {
+              let t = 4;
+              t * 2;
+          };
+          println!("{} {:?}", a, b);
+      }
+      ```
+    answer: ["8 ()"]
+    explanation: 블록의 값은 마지막 표현식이다. a의 블록은 마지막 줄 `t * 2`에 세미콜론이 없어 그 값 8이 블록의 값이 된다. b의 블록은 `t * 2;`처럼 세미콜론이 있어 마지막 표현식이 없고, 블록의 값은 유닛 `()`다. `{:?}`는 `()`를 그대로 출력한다. 컴파일러는 b 쪽의 버려진 곱셈에 경고를 내지만 오류는 아니어서 프로그램은 실행된다. 출력은 `8 ()`다.
+  - id: Q2
+    type: text
+    concept: 섀도잉 추적
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let x = 3;
+          let x = x * 2;
+          let inner = {
+              let x = x + 10;
+              x
+          };
+          let y = {
+              let x = x - 1;
+              x * x
+          };
+          println!("{} {} {}", x, inner, y);
+      }
+      ```
+    answer: ["6 16 25"]
+    explanation: 두 번째 `let x`로 x는 6이 된다. 첫 블록 안의 `let x = x + 10;`은 바깥 x(6)를 읽어 새 변수 16을 만들고 블록의 값으로 내보낸 뒤 사라진다. 바깥 x는 여전히 6이다. 둘째 블록은 `x - 1`이 5이고 `x * x`가 25다. 마지막 출력에서 바깥 x는 6이므로 `6 16 25`다. 안쪽 블록의 `let x`는 바깥 x를 가릴 뿐 바꾸지 않는다.
+  - id: Q3
+    type: single
+    concept: mut와 타입
+    prompt: |
+      다음 코드는 컴파일되지 않는다. 컴파일러가 `expected integer, found f64`(`E0308`)를 보고하는 이유로 알맞은 것은?
+
+      ```rust
+      fn main() {
+          let mut width = 10;
+          width = width as f64 * 1.5;
+          println!("{}", width);
+      }
+      ```
+    options:
+      - {id: A, text: "width가 불변 변수라서 두 번째 대입이 거부된다"}
+      - {id: B, text: "`as f64`는 `let` 문의 오른쪽에서만 쓸 수 있다"}
+      - {id: C, text: "mut는 값만 바꾸게 하고 타입은 정수로 고정된다"}
+      - {id: D, text: "정수 변수와 실수 1.5의 곱셈은 문법상 금지된다"}
+    answer: [C]
+    explanation: width는 `let mut`이므로 다시 대입할 수 있다(A가 아니다). 그러나 `10`으로 초기화되면서 정수 타입으로 정해졌고, mut는 값을 바꿀 수 있게 할 뿐 타입은 바꾸지 못한다. 오른쪽 식 `width as f64 * 1.5`는 f64이므로 대입이 타입 불일치가 된다. `as f64`는 식 어디에서나 쓸 수 있고(B), 곱셈은 이미 `width as f64`로 f64끼리여서 문제가 없다(D). 타입을 바꾸려면 `let width = width as f64 * 1.5;`처럼 섀도잉으로 새 변수를 만든다.
+  - id: Q4
+    type: single
+    concept: 함수 본문의 값
+    prompt: |
+      다음 함수는 `error[E0308]: mismatched types`로 컴파일되지 않는다. 메시지에 `expected i32, found ()`가 나오는 원인은?
+
+      ```rust
+      fn triple(n: i32) -> i32 {
+          let r = n * 3;
+          r;
+      }
+      ```
+    options:
+      - {id: A, text: "r은 불변 변수라서 함수 밖으로 값을 내보낼 수 없다"}
+      - {id: B, text: "`r;`의 세미콜론 때문에 본문의 값이 `()`가 된다"}
+      - {id: C, text: "return을 쓰지 않은 함수는 어떤 값도 돌려줄 수 없다"}
+      - {id: D, text: "n * 3의 결과가 i32가 아니라서 r에 담을 수 없다"}
+    answer: [B]
+    explanation: 함수 본문은 블록이고 블록의 값은 마지막 표현식이다. `r;`은 세미콜론 때문에 문이 되어 마지막 표현식이 없고, 본문의 값은 `()`다. 시그니처가 `i32`를 약속했으므로 `expected i32, found ()`가 된다. 컴파일러는 세미콜론을 지우라는 help를 붙인다. 불변 변수의 값도 마지막 표현식이면 얼마든지 돌려줄 수 있다(A). `return`이 없어도 마지막 표현식으로 값을 돌려주는 것이 Rust의 관례다(C). `n * 3`은 i32끼리의 곱이라 i32다(D).
+  - id: Q5
+    type: text
+    concept: 구조 분해와 섀도잉
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let p = (3, 4);
+          let (p, q) = (p.0 + p.1, p.0 * p.1);
+          let p = p * q;
+          println!("{} {}", p, q);
+      }
+      ```
+    answer: ["84 12"]
+    explanation: 두 번째 줄의 오른쪽 식은 새 변수가 만들어지기 전에 평가되므로 `p`는 튜플 (3, 4)다. 값은 (7, 12)이고, 구조 분해로 새 `p`가 7, `q`가 12가 된다. 이때 이전 `p`(튜플)는 가려지고 타입도 튜플에서 정수로 바뀐다. 세 번째 줄은 `7 * 12`로 또 새 변수 `p`를 만들어 84가 된다. 출력은 `84 12`다.

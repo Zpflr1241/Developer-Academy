@@ -1,0 +1,12 @@
+id: R02-L04-X03
+title: "스칼라·배열·튜플 인자는 값이 복사되어 전달된다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    함수 안: n = 11
+    호출 뒤: count = 10, after = 11
+    함수 안: arr = [0, 8, 9]
+    호출 뒤: data = [7, 8, 9], changed = [0, 8, 9]
+    p = (1, 2), q = (2, 1)

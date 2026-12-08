@@ -1,0 +1,16 @@
+id: R02-L02-X02
+title: "리터럴, 실수, bool, char"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    42 42 1000000 255 63 170 65
+    255
+    3 3.5
+    0.333 0.3333333333333333
+    f32 4바이트, f64 8바이트
+    true z 가 😀
+    char 4바이트, bool 1바이트
+    3 1
+    44032 128512

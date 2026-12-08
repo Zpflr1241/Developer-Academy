@@ -1,0 +1,163 @@
+id: R02-PRE
+kind: unit_pre
+title: R02 사전 진단
+description: 불변 변수와 섀도잉, 정수·배열 같은 기본 자료형, 오버플로와 형변환, 함수와 표현식에 대해 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다.
+track: rust
+unit: R02
+questions:
+  - id: R02-PRE-Q01
+    unit: R02
+    concept: 불변 변수
+    level: 1
+    type: single
+    prompt: |
+      다음 코드를 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let count = 0;
+          count += 1;
+          println!("{}", count);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 1이 출력된다"}
+      - {id: B, text: "컴파일되고 실행 중 panic이 난다"}
+      - {id: C, text: "컴파일되고 0이 출력된다"}
+      - {id: D, text: "대입 오류로 컴파일되지 않는다"}
+    answer: [D]
+    explanation: let으로 만든 변수는 기본적으로 불변이라 `count += 1`은 두 번째 대입이 되어 E0384로 컴파일되지 않는다. 값을 바꿔야 하면 `let mut count`로 선언한다. 컴파일 오류는 실행 전에 잡히므로 panic이나 0 또는 1의 출력은 일어나지 않는다.
+  - id: R02-PRE-Q02
+    unit: R02
+    concept: mut와 섀도잉
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let mut total = 10;
+          let doubled = {
+              total += 5;
+              let total = total * 2;
+              total
+          };
+          println!("{} {}", total, doubled);
+      }
+      ```
+    answer: ["15 30"]
+    explanation: 블록 안의 `total += 5`는 같은 mut 변수를 바꾸므로 블록이 끝난 뒤에도 15로 남는다. 그다음 `let total = total * 2`는 새 변수 30을 만들고 블록의 값으로 내보낸 뒤 사라진다. 바깥 total은 15, doubled는 30이므로 출력은 `15 30`이다.
+  - id: R02-PRE-Q03
+    unit: R02
+    concept: 정수 타입의 범위
+    level: 1
+    type: single
+    prompt: |
+      값 300을 담을 수 있는 부호 없는 정수 타입 중 가장 작은 것은?
+    options:
+      - {id: A, text: "u8"}
+      - {id: B, text: "u16"}
+      - {id: C, text: "u32"}
+      - {id: D, text: "u64"}
+    answer: [B]
+    explanation: u8은 0부터 255까지라 300을 담을 수 없다. u16은 0부터 65535까지라 300을 담을 수 있고, u32와 u64는 더 크지만 필요 이상이다. 비트 수가 8, 16, 32, 64씩 커진다는 점과 n비트 부호 없는 정수의 최댓값이 2의 n제곱에서 1을 뺀 값이라는 점으로 판단한다.
+  - id: R02-PRE-Q04
+    unit: R02
+    concept: 배열과 튜플
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let grid = [[1, 2, 3], [4, 5, 6]];
+          let (rows, cols) = (grid.len(), grid[0].len());
+          println!("{} {} {}", rows, cols, grid[1][2]);
+      }
+      ```
+    answer: ["2 3 6"]
+    explanation: grid는 길이 3인 배열 2개를 담은 2차원 배열이다. `grid.len()`은 바깥 배열의 길이 2(행 수), `grid[0].len()`은 안쪽 배열의 길이 3(열 수)이다. `grid[1][2]`는 둘째 행의 셋째 원소 6이다. 튜플 `(rows, cols)`는 구조 분해로 두 변수에 나뉜다.
+  - id: R02-PRE-Q05
+    unit: R02
+    concept: 나눗셈과 나머지
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let a: i32 = -9;
+          println!("{} {} {}", a / 4, a % 4, a.rem_euclid(4));
+      }
+      ```
+    answer: ["-2 -1 3"]
+    explanation: 정수 나눗셈은 0 방향으로 절단하므로 -9 / 4는 -2.25에서 소수부를 버린 -2다. `%`의 부호는 나뉘는 수를 따라 -9 % 4는 -1이다(-2 * 4 + (-1) = -9). `rem_euclid`는 항상 0 이상인 나머지를 주므로 3이다.
+  - id: R02-PRE-Q06
+    unit: R02
+    concept: 오버플로
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 dev 프로필(`cargo run`의 기본)로 실행하면 어떻게 되는가?
+
+      ```rust
+      fn add(a: u8, b: u8) -> u8 {
+          a + b
+      }
+
+      fn main() {
+          println!("{}", add(200, 100));
+      }
+      ```
+    options:
+      - {id: A, text: "300이 정상적으로 출력된다"}
+      - {id: B, text: "컴파일 오류로 빌드가 실패한다"}
+      - {id: C, text: "실행 중 panic이 난다"}
+      - {id: D, text: "래핑된 44가 출력된다"}
+    answer: [C]
+    explanation: 200 + 100은 u8의 최댓값 255를 넘는다. dev 프로필은 오버플로 검사가 켜져 있어 실행 중 `attempt to add with overflow` panic으로 종료된다. 값이 함수 인자로 전달되어 컴파일 시점에는 합을 알 수 없으므로 컴파일 오류가 아니다. 44는 래핑된 결과(300 - 256)로, 검사가 꺼진 release 프로필에서 나오는 값이다. u8에는 300을 담을 수 없다.
+  - id: R02-PRE-Q07
+    unit: R02
+    concept: 튜플 반환
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn swap_sum(a: i32, b: i32) -> (i32, i32) {
+          (b, a + b)
+      }
+
+      fn main() {
+          let (x, y) = swap_sum(2, 5);
+          println!("{} {}", x, y);
+      }
+      ```
+    answer: ["5 7"]
+    explanation: 함수는 마지막 표현식 `(b, a + b)`, 즉 `(5, 7)`을 돌려준다. `let (x, y) = ...`가 튜플을 구조 분해해 x는 5, y는 7이 된다. 마지막 줄에 세미콜론이 없어서 그 값이 반환값이다.
+  - id: R02-PRE-Q08
+    unit: R02
+    concept: 블록 표현식
+    level: 1
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오. 숫자만 쓴다.
+
+      ```rust
+      fn main() {
+          let v = {
+              let a = 4;
+              let b = a + 3;
+              b * a
+          };
+          println!("{}", v);
+      }
+      ```
+    answer: ["28"]
+    explanation: 블록의 값은 마지막에 세미콜론 없이 끝나는 표현식 `b * a`이고 b는 7, a는 4이므로 28이다. 블록 안의 a와 b는 블록이 끝나면 사라지고 v에는 값만 남는다.
+version: 1.0.0
+status: published

@@ -1,0 +1,13 @@
+id: R02-L04-X01
+title: "함수 시그니처, 블록 표현식, 유닛 반환"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    넓이 = 24
+    둘레 = 20
+    블록의 값 = 30
+    x = 5, y = 11
+    [log] 코드 7
+    log_line의 반환값 = ()

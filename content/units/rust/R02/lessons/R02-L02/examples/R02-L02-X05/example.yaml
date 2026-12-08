@@ -1,0 +1,7 @@
+id: R02-L02-X05
+title: "실행 중에 정해진 인덱스가 범위를 벗어나면 panic이 난다"
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  error_contains: ["panicked at", "index out of bounds: the len is 3 but the index is 5"]

@@ -1,0 +1,12 @@
+id: R02-L04-X02
+title: "이른 return과 튜플 반환, 구조 분해로 받기"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    0 55 100
+    lo = 4, hi = 9
+    튜플 그대로: (3, 2)
+    몫 = 3, 나머지 = 2
+    첫 번째 값만: 14

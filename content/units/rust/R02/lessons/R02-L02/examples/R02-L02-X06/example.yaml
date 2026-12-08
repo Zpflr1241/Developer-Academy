@@ -1,0 +1,7 @@
+id: R02-L02-X06
+title: "상수 인덱스가 범위를 벗어나면 컴파일 시점에 거부된다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["this operation will panic at runtime", "index out of bounds"]

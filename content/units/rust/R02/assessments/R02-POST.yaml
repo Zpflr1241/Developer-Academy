@@ -1,0 +1,218 @@
+id: R02-POST
+kind: unit_post
+title: R02 학습 후 평가
+description: 섀도잉과 const, 문자와 바이트·크기, as 캐스팅과 오버플로 연산, 부동소수점 비교, 함수 호출과 튜플 반환에 대해 실행 결과를 예측하고 오류의 원인을 판별한다.
+track: rust
+unit: R02
+questions:
+  - id: R02-POST-Q01
+    unit: R02
+    concept: mut와 섀도잉 추적
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let mut n = 1;
+          let a = n;
+          n += 4;
+          let n = n * 2;
+          let b = { n - a };
+          println!("{} {} {}", a, b, n);
+      }
+      ```
+    answer: ["1 9 10"]
+    explanation: "`let a = n;`은 값 1을 복사해 a에 담는다. 이후 `n += 4`로 mut 변수 n은 5가 되어도 a는 1로 남는다. `let n = n * 2;`는 새 변수 n(10)을 만들고 이전 n(5)을 가린다. b는 새 n에서 a를 뺀 10 - 1 = 9다. 출력은 `1 9 10`이다."
+  - id: R02-POST-Q02
+    unit: R02
+    concept: const
+    level: 1
+    type: single
+    prompt: |
+      `const MAX_USERS: u32 = 3 * 100;`에 대한 설명으로 옳은 것은?
+    options:
+      - {id: A, text: "타입 u32는 컴파일러가 추론하므로 생략해도 된다"}
+      - {id: B, text: "함수 안에서는 const를 선언할 수 없다"}
+      - {id: C, text: "값은 컴파일 시점에 계산되는 식이어야 한다"}
+      - {id: D, text: "mut를 붙이면 실행 중에 값을 바꿀 수 있다"}
+    answer: [C]
+    explanation: const의 값은 컴파일 시점에 계산할 수 있는 상수 식이어야 하고 `3 * 100`은 그런 식이다. const는 타입 표기가 필수라 생략할 수 없고(A), 함수 안에서도 선언할 수 있으며(B), mut를 붙일 수 없다(D). 실행 중에 정해지는 값은 let 변수가 담는다.
+  - id: R02-POST-Q03
+    unit: R02
+    concept: 바이트 리터럴과 char
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let first = b'a';
+          let third = (first + 2) as char;
+          println!("{} {}", third, first);
+      }
+      ```
+    answer: ["c 97"]
+    explanation: "`b'a'`는 문자 a의 ASCII 값 97인 u8 리터럴이다. 2를 더한 99를 `as char`로 바꾸면 문자 c다. first는 u8이어서 출력하면 숫자 97이 나온다. 출력은 `c 97`이다."
+  - id: R02-POST-Q04
+    unit: R02
+    concept: 타입의 크기
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 숫자만 쓰시오.
+
+      ```rust
+      use std::mem::size_of;
+
+      fn main() {
+          println!("{}", size_of::<[u16; 5]>() + size_of::<char>() + size_of::<bool>());
+      }
+      ```
+    answer: ["15"]
+    explanation: 배열의 크기는 원소 크기 곱하기 길이이므로 `[u16; 5]`는 2 * 5 = 10바이트다. char는 4바이트이고 bool은 1바이트다. 합은 10 + 4 + 1 = 15다.
+  - id: R02-POST-Q05
+    unit: R02
+    concept: as 캐스팅 규칙
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let a = 3.99f64;
+          let b = -7.9f64;
+          let c = 513i32;
+          println!("{} {} {}", a as u8, b as u8, c as u8);
+      }
+      ```
+    answer: ["3 0 1"]
+    explanation: 실수를 정수로 바꾸면 소수부를 0 방향으로 버리므로 3.99는 3이다. -7.9는 먼저 0 방향으로 소수부를 버려 -7이 되고, -7은 u8의 범위(0~255) 밖이므로 가까운 끝값인 0에서 멈춘다. 실수를 정수로 바꾸는 as는 범위를 넘어도 하위 비트를 남기는 절단이 아니라 끝값에서 멈추므로 249(-7을 u8의 비트로 본 값)가 나오지 않는다. i32 513을 u8로 줄이면 하위 8비트만 남는다. 513은 이진수로 10_0000_0001이므로 하위 8비트 0000_0001이 되어 1이다. 출력은 `3 0 1`이다.
+  - id: R02-POST-Q06
+    unit: R02
+    concept: 오버플로 연산 메서드
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn main() {
+          let x: u8 = 250;
+          println!("{:?} {} {}", x.overflowing_add(10), x.saturating_add(10), x.wrapping_add(10));
+      }
+      ```
+    answer: ["(4, true) 255 4", "(4,true) 255 4"]
+    explanation: 250 + 10은 260으로 u8의 최댓값 255를 넘는다. `overflowing_add`는 래핑된 값과 넘쳤는지 여부를 튜플로 돌려주므로 `(4, true)`다(260 - 256 = 4). `saturating_add`는 끝값 255에서 멈춘다. `wrapping_add`는 래핑된 값 4다. 출력은 `(4, true) 255 4`다.
+  - id: R02-POST-Q07
+    unit: R02
+    concept: 프로필별 오버플로 동작
+    level: 3
+    type: single
+    prompt: |
+      u8 변수 `a = 240`과 `b = 30`을 함수의 인자로 받아 `a + b`를 계산하는 프로그램을 기본 설정으로 실행한다. 올바른 설명은?
+    options:
+      - {id: A, text: "dev는 panic이 나고 release는 14가 된다"}
+      - {id: B, text: "dev와 release 모두 컴파일 오류가 난다"}
+      - {id: C, text: "dev에서는 14가 되고 release에서는 panic이 난다"}
+      - {id: D, text: "dev와 release 모두 270이 된다"}
+    answer: [A]
+    explanation: 240 + 30 = 270은 u8 범위를 넘는다. Cargo의 기본 설정에서 dev 프로필은 오버플로 검사가 켜져 있어 panic이 나고, release 프로필은 검사가 꺼져 있어 2의 보수 순환으로 270 - 256 = 14가 된다. 값이 함수 인자로 들어오므로 컴파일 오류는 아니다. u8에는 270을 담을 수 없다. 이 차이 때문에 순환이 필요한 코드는 `wrapping_add`로 의도를 밝혀야 한다.
+  - id: R02-POST-Q08
+    unit: R02
+    concept: 부동소수점 비교
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램의 출력과 그 이유로 알맞은 것은?
+
+      ```rust
+      fn main() {
+          let sum = 0.1f64 + 0.7f64;
+          println!("{}", sum == 0.8);
+      }
+      ```
+    options:
+      - {id: A, text: "true. 수학에서 0.1 + 0.7은 0.8이다"}
+      - {id: B, text: "false. 이진 표현 오차로 합이 0.8과 다르다"}
+      - {id: C, text: "컴파일 오류. f64는 `==`로 비교할 수 없다"}
+      - {id: D, text: "실행 중 panic. 오차가 있는 비교는 panic이 된다"}
+    answer: [B]
+    explanation: 0.1과 0.7은 이진 부동소수점으로 정확히 표현되지 않아 합이 0.7999999999999999에 가까운 값이 되고, 0.8과 비트가 다르므로 `==`는 false다. f64도 `==`로 비교할 수 있어 컴파일 오류는 아니고, 비교에서 panic이 나지도 않는다. 이런 값은 `(sum - 0.8).abs() < 1e-9`처럼 허용 오차로 비교한다.
+  - id: R02-POST-Q09
+    unit: R02
+    concept: 함수 인자의 타입
+    level: 2
+    type: single
+    prompt: |
+      다음 코드는 `error[E0308]: mismatched types`, `expected u32, found i32`로 컴파일되지 않는다. 원인은?
+
+      ```rust
+      fn area(w: u32, h: u32) -> u32 {
+          w * h
+      }
+
+      fn main() {
+          let w: i32 = 4;
+          println!("{}", area(w, 5));
+      }
+      ```
+    options:
+      - {id: A, text: "area의 매개변수에 mut가 있어야 값을 받는다"}
+      - {id: B, text: "5는 u32가 아니라 i32 리터럴이라서 거부된다"}
+      - {id: C, text: "println! 안에서는 함수를 호출할 수 없다"}
+      - {id: D, text: "i32는 u32로 자동 변환되지 않는다"}
+    answer: [D]
+    explanation: Rust에는 정수 타입 사이의 암묵적 변환이 없어서 i32 변수 w를 u32 매개변수 자리에 넘길 수 없다. 리터럴 5는 매개변수 타입에서 u32로 추론되어 문제가 없다(B). 매개변수는 값을 읽기만 하므로 mut가 필요 없고(A), println! 인자 안에서도 함수를 호출할 수 있다(C). `w`를 `u32`로 선언하거나 `w as u32`로 명시 변환해 고친다.
+  - id: R02-POST-Q10
+    unit: R02
+    concept: 함수 결과와 블록
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn scale(n: i32) -> i32 {
+          let doubled = n * 2;
+          doubled + 1
+      }
+
+      fn main() {
+          let a = scale(3);
+          let b = {
+              let a = scale(a);
+              a - 1
+          };
+          println!("{} {}", a, b);
+      }
+      ```
+    answer: ["7 14"]
+    explanation: "`scale(3)`은 3 * 2 + 1 = 7이므로 바깥 a는 7이다. 블록 안의 `let a = scale(a)`는 오른쪽의 a가 바깥 a(7)이므로 scale(7) = 15인 새 변수를 만들고, 블록의 값은 15 - 1 = 14다. 블록이 끝나면 안쪽 a는 사라져 바깥 a는 7이다. 출력은 `7 14`다."
+  - id: R02-POST-Q11
+    unit: R02
+    concept: 튜플 구조 분해와 섀도잉
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 그대로 쓰시오. 값 사이에는 공백 한 칸을 둔다.
+
+      ```rust
+      fn split(n: u32) -> (u32, u32) {
+          (n / 10, n % 10)
+      }
+
+      fn main() {
+          let (tens, ones) = split(47);
+          let (tens, ones) = (ones, tens);
+          let swapped = tens * 10 + ones;
+          println!("{} {}", swapped, split(swapped).0);
+      }
+      ```
+    answer: ["74 7"]
+    explanation: "`split(47)`은 `(4, 7)`을 돌려주어 tens는 4, ones는 7이다. 둘째 줄은 오른쪽을 먼저 평가해 `(7, 4)`를 만들고 구조 분해로 새 tens는 7, 새 ones는 4가 된다. swapped는 7 * 10 + 4 = 74다. `split(74).0`은 튜플의 첫 원소 74 / 10 = 7이다. 출력은 `74 7`이다."
+version: 1.0.0
+status: published

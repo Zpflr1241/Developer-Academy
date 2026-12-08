@@ -1,0 +1,35 @@
+id: R02-E06
+title: 구간 안 배수의 개수와 합을 128비트로 계산하기
+language: rust
+unit: R02
+type: algorithm
+tags: [등차수열 합, u128, 올림 나눗셈, 오버플로, 표준 입출력]
+level: 2
+estimated_minutes: 30
+objectives:
+  - 반복 없이 올림·내림 나눗셈으로 구간 안 첫 배수와 마지막 배수의 번호를 구한다
+  - 등차수열의 합 공식을 쓰되 중간 곱셈이 넘치지 않는 정수 타입을 값의 범위로 정한다
+  - 뺄셈이 음수가 될 수 있는 식(L - 1)을 부호 없는 정수에서 안전한 형태로 바꾼다
+prerequisites: [R02-L02, R02-L03]
+related_lessons: [R02-L02, R02-L03]
+grading:
+  mode: stdio
+  compare: lines
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/main.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "합을 u64로 계산해 큰 입력에서 곱셈이 오버플로 panic이 난다"}
+  - {id: M2, path: mutants/M2, description: "첫 배수의 번호를 (L - 1) / K + 1로 구해 L이 0이면 부호 없는 뺄셈이 언더플로 panic이 난다"}
+  - {id: M3, path: mutants/M3, description: "첫 배수의 번호를 L / K + 1로 구해 L이 K의 배수일 때 왼쪽 끝을 빠뜨린다"}
+  - {id: M4, path: mutants/M4, description: "첫 배수의 번호를 올림이 아닌 L / K(내림)로 구해 L보다 작은 배수를 포함한다"}
+  - {id: M5, path: mutants/M5, description: "개수를 last - first + 1 순서로 계산해 배수가 없는 구간에서 언더플로 panic이 난다"}
+  - {id: M6, path: mutants/M6, description: "합을 (first + last) * k / 2 * count 순서로 계산해 홀수일 때 정수 나눗셈으로 소수부를 잃는다"}
+version: 1.0.0
+status: published

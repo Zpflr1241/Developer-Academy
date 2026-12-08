@@ -1,0 +1,9 @@
+id: R02-L03-X05
+title: "dev 프로필에서 실행 중 오버플로는 panic이 된다"
+language: rust
+kind: runtime_error
+files: [main.rs]
+stdin: "255\n"
+expected:
+  stdout_contains: ["현재 값: 255"]
+  error_contains: ["attempt to add with overflow", "panicked at"]

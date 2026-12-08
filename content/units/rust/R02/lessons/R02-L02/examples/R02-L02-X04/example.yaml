@@ -1,0 +1,7 @@
+id: R02-L02-X04
+title: "정수 타입이 다르면 대입할 수 없다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0308", "mismatched types"]

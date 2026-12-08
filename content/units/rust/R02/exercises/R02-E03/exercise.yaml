@@ -1,0 +1,33 @@
+id: R02-E03
+title: 튜플로 시간을 분해하고 다시 합치기
+language: rust
+unit: R02
+type: implementation
+tags: [튜플, 구조 분해, 나머지 연산, as 캐스팅, 타입 선택]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 한 값을 여러 값으로 나눠 튜플로 반환하는 함수를 구현한다
+  - 튜플을 구조 분해로 받아 하나의 값으로 합치는 함수를 구현한다
+  - u64와 u8이 섞인 계산에서 as 변환의 위치를 정해 중간 값이 잘리거나 넘치지 않게 한다
+prerequisites: [R02-L02, R02-L03, R02-L04]
+related_lessons: [R02-L02, R02-L04]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "split_seconds가 분과 초의 순서를 바꿔 (시, 초, 분)으로 돌려준다"}
+  - {id: M2, path: mutants/M2, description: "split_seconds가 분을 구할 때 % 60을 빠뜨린다"}
+  - {id: M3, path: mutants/M3, description: "split_seconds가 u8로 먼저 줄인 뒤 % 60을 해서 분이 255를 넘는 값에서 틀린다"}
+  - {id: M4, path: mutants/M4, description: "join_seconds가 분 * 60을 u8에서 계산해 분이 5 이상이면 오버플로 panic이 난다"}
+  - {id: M5, path: mutants/M5, description: "add_times가 시·분·초를 칸별로 더하기만 하고 올림을 처리하지 않는다"}
+version: 1.0.0
+status: published

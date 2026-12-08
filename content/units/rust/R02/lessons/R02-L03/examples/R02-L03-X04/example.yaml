@@ -1,0 +1,19 @@
+id: R02-L03-X04
+title: "나눗셈, 올림 나눗셈, 부동소수점 비교"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    7 / 2 = 3, -7 / 2 = -3
+    7 % 3 = 1, -7 % 3 = -1
+    rem_euclid: 2
+    관용구: 2
+    div_ceil: 2
+    딱 나누어떨어질 때: 2
+    0.1 + 0.2 = 0.30000000000000004
+    == 0.3 ? false
+    허용 오차 비교: true
+    NaN == NaN ? false
+    NaN < 1.0 ? false, NaN > 1.0 ? false
+    is_nan: true

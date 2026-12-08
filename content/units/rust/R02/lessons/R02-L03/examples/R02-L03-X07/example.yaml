@@ -1,0 +1,7 @@
+id: R02-L03-X07
+title: "컴파일 시점에 알 수 있는 오버플로는 컴파일 오류다"
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["this arithmetic operation will overflow", "attempt to compute `u8::MAX + 1_u8`"]

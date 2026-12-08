@@ -1,0 +1,18 @@
+id: R02-L03-X03
+title: "의도를 드러내는 산술 메서드: wrapping, saturating, overflowing, checked"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    255 wrapping_add 1 = 0
+    0 wrapping_sub 1 = 255
+    100 wrapping_mul 3 = 44
+    255 saturating_add 10 = 255
+    5 saturating_sub 10 = 0
+    (0, true)
+    (11, false)
+    None
+    Some(11)
+    abs_diff = 7
+    abs_diff = 7

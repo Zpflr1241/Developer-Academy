@@ -1,0 +1,10 @@
+id: R02-L01-X03
+title: "const, static, 나중에 한 번 대입하는 선언"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    1000 3
+    1시간 = 3600초, 1주 = 604800초
+    초기화 완료

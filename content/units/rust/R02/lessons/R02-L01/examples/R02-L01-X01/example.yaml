@@ -1,0 +1,12 @@
+id: R02-L01-X01
+title: "let은 불변, mut는 가변, 같은 이름의 let은 새 변수"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    base = 100
+    total = 100
+    total = 250
+    shadowed total = 251
+    base = 100

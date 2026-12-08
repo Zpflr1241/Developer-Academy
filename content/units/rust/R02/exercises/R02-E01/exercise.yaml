@@ -1,0 +1,26 @@
+id: R02-E01
+title: 문과 표현식, 섀도잉 결과 예측
+language: rust
+unit: R02
+type: concept
+tags: [표현식, 세미콜론, 섀도잉, 유닛 타입, 블록]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 세미콜론 유무에 따라 블록과 함수 본문의 값이 달라지는 것을 추적해 출력과 컴파일 여부를 예측한다
+  - 섀도잉 이후 이름이 가리키는 변수의 값과 타입을 블록 구조에 따라 추적한다
+  - mut 변수와 섀도잉이 타입 변경에서 다르다는 것을 설명한다
+prerequisites: [R02-L01, R02-L04]
+related_lessons: [R02-L01, R02-L04]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published
