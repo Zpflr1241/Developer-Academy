@@ -167,6 +167,7 @@ tests/hidden/01-empty.in      tests/hidden/01-empty.out
 - 비교: 기본 `lines`(줄 끝 공백과 끝의 빈 줄을 무시하고 줄 단위 일치). 공백 구분 토큰만 비교하려면 `grading.compare: tokens`.
 - 대규모 입력 케이스는 생성 스크립트 대신 결과 파일을 직접 커밋한다(한 파일 2MB 이하). 대규모 케이스는 평가 테스트에 두고 문제의 제약 조건에 입력 크기와 제한 시간을 적는다.
 - Java 입력은 `BufferedReader` 또는 `Scanner`를 쓴다. 대규모 입력 문제는 시작 코드나 힌트에서 `BufferedReader` 사용을 안내한다.
+- Java 진입점은 기본 패키지의 `Main.java`다. 패키지를 다루는 문제는 진입점을 패키지 디렉터리에 둘 수 있다(`app/Main.java`). 이때 채점기는 디렉터리 경로를 패키지로 본 정규화된 이름으로 실행한다(`java -cp out/main app.Main`). 모든 소스 파일은 `javac -d`에 함께 전달되므로 패키지 선언이 디렉터리와 달라도 컴파일은 되지만, 진입점의 선언이 다르면 실제 `java` 명령과 같이 클래스를 찾지 못해 실행에 실패한다. 진입점이 아닌 클래스의 패키지 선언까지 강제하려면 `static_checks`의 `require_regex`를 쓴다.
 
 ### 4.3 `test_quality` (직접 테스트 작성)
 

@@ -62,7 +62,7 @@ check_example(language, kind, files, expected, stdin="", mode=None) -> dict
 | 테스트 컴파일 | `javac -cp out/main:junit.jar -d out/test` | `cargo test --no-run --offline` |
 | 테스트 실행 | JUnit Platform Console Launcher 6.1.3, XML 보고서 해석. 테스트별 제한 시간을 별도 스레드 방식으로 부여 | 통합 테스트 실행 파일을 `--test-threads=1`로 실행, 기본 출력 해석 |
 | 테스트 표시 이름 | `@DisplayName`(한국어 필수) | 테스트 함수 위 `///` 문서 주석(한국어 필수) |
-| 프로그램 실행 | `java -Xmx<메모리/2> -XX:+UseSerialGC -cp out/main Main` | 빌드된 실행 파일 직접 실행 |
+| 프로그램 실행 | `java -Xmx<메모리/2> -XX:+UseSerialGC -cp out/main Main` (진입점이 `app/Main.java`처럼 패키지 디렉터리에 있으면 `app.Main`) | 빌드된 실행 파일 직접 실행 |
 
 Java는 Gradle 대신 `javac`와 JUnit 실행기 jar를 직접 쓴다. 단원 문제 채점은 수 초 안에 끝나야 하고 네트워크 없는 샌드박스에서 의존성 해석이 필요 없어야 하기 때문이다. Gradle은 Spring 단원과 프로젝트의 빌드에 사용한다(`docs/ARCHITECTURE.md`).
 

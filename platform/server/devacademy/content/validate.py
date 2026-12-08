@@ -370,7 +370,10 @@ class Validator:
             if p not in starter:
                 self.err(ex.dir / "starter", f"읽기 전용 제공 파일이 없다: {p}")
         entry = {"java": "Main.java", "rust": "src/main.rs"}[meta["language"]]
-        if mode == "stdio" and entry not in editable + ex.readonly():
+        provided = editable + ex.readonly()
+        # Java 진입점은 기본 패키지의 Main.java이거나 패키지 디렉터리 안의 Main.java다 (app/Main.java → app.Main)
+        has_entry = entry in provided or (meta["language"] == "java" and any(p.endswith("/Main.java") for p in provided))
+        if mode == "stdio" and not has_entry:
             self.err(path, f"stdio 문제는 진입점 {entry}가 필요하다")
         if mode == "unit_test" and meta["language"] == "rust" and "src/lib.rs" not in editable + ex.readonly():
             self.err(path, "Rust unit_test 문제는 src/lib.rs가 필요하다")

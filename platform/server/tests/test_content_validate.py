@@ -203,6 +203,27 @@ def test_unpaired_stdio_case_is_caught(tree: Path):
     assert_caught(tree, r"짝이 되는 \.out 파일이 없다")
 
 
+def _move_stdio_entry(tree: Path, new_rel: str) -> None:
+    """J04-E05의 진입점 Main.java를 시작 코드·모범 답안·변이 전부에서 new_rel 경로로 옮긴다."""
+    ex = tree / UDIR / "exercises" / "J04-E05"
+    meta = yaml.safe_load((ex / "exercise.yaml").read_text(encoding="utf-8"))
+    for sub in ["starter", "solution", *[m["path"] for m in meta["mutants"]]]:
+        target = ex / sub / new_rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        (ex / sub / "Main.java").rename(target)
+    edit_yaml(ex / "exercise.yaml", lambda d: d["files"].update(editable=[new_rel]))
+
+
+def test_stdio_entry_point_in_package_directory_is_accepted(tree: Path):
+    _move_stdio_entry(tree, "app/Main.java")
+    assert not [e for e in errors_for(tree) if "진입점" in e]
+
+
+def test_stdio_without_entry_point_is_caught(tree: Path):
+    _move_stdio_entry(tree, "app/Runner.java")
+    assert_caught(tree, r"J04-E05/exercise\.yaml.*stdio 문제는 진입점 Main\.java가 필요하다")
+
+
 def test_quiz_answer_not_in_options_is_caught(tree: Path):
     def break_answer(doc):
         q = next(q for q in doc["questions"] if q["type"] == "single")

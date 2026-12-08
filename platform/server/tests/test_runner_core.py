@@ -215,6 +215,33 @@ def test_stdio_reports_expected_and_actual_for_wrong_answer():
     assert first["status"] == "failed" and first["expected"].strip() == "합계: 6" and first["actual"].strip() == "합계: 3"
 
 
+PKG_MAIN = ('package app;\n\nimport util.Greeter;\n\npublic class Main {\n    public static void main(String[] args) {\n'
+            '        System.out.println(Greeter.greet("Java"));\n    }\n}\n')
+PKG_GREETER = ('package util;\n\npublic class Greeter {\n    public static String greet(String name) {\n'
+               '        return "Hello, " + name;\n    }\n}\n')
+
+
+def test_java_main_class_is_derived_from_entry_file_path():
+    assert grading.java_main_class({"Main.java": "", "util/Greeter.java": ""}) == "Main"
+    assert grading.java_main_class({"app/Main.java": "", "util/Greeter.java": ""}) == "app.Main"
+    assert grading.java_main_class({"com/example/app/Main.java": "", "app/Main.java": ""}) == "app.Main"
+    assert grading.java_main_class({"Hello.java": "class Hello { public static void main(String[] a) {} }"}) == "Hello"
+    assert grading.java_main_class({"A.java": "class A {}"}) == "Main"
+
+
+def test_java_program_with_packaged_main_runs_by_qualified_name():
+    out = grading.run_program("java", {"app/Main.java": PKG_MAIN, "util/Greeter.java": PKG_GREETER}, mode=MODE)
+    assert out["status"] == "ok" and out["stdout"].strip() == "Hello, Java"
+
+
+def test_java_package_declaration_not_matching_directory_fails_to_launch():
+    """패키지 선언이 디렉터리와 다르면 컴파일은 되지만 정규화된 이름으로 클래스를 찾지 못한다."""
+    wrong = PKG_MAIN.replace("package app;", "package application;")
+    out = grading.run_program("java", {"app/Main.java": wrong, "util/Greeter.java": PKG_GREETER}, mode=MODE)
+    assert out["compile"]["ok"] and out["status"] == "runtime_error"
+    assert "app.Main" in out["stderr"]
+
+
 def test_test_quality_rejects_tests_that_fail_on_reference():
     ex = load_exercise("java-tq")
     bad = ex.solution_files()["MaxFinderTest.java"].replace("assertEquals(3, MaxFinder.max(new int[] {1, 3, 2}))",

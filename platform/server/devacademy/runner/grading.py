@@ -195,6 +195,25 @@ def _java_stem(path: str) -> str:
     return path.rsplit("/", 1)[-1].removesuffix(".java")
 
 
+def java_main_class(files: dict[str, str]) -> str:
+    """실행할 진입점 클래스의 이름을 정한다.
+
+    기본 패키지의 Main.java가 있으면 Main이다. 없고 하위 디렉터리에 Main.java가 있으면 디렉터리 경로를
+    패키지로 본 정규화된 이름을 쓴다(app/Main.java → app.Main). 패키지 선언이 디렉터리와 다르면
+    실제 java 명령과 마찬가지로 클래스를 찾지 못해 실행에 실패한다. 둘 다 없으면 main 메서드가 든
+    첫 파일의 클래스 이름을 쓴다.
+    """
+    if "Main.java" in files:
+        return "Main"
+    nested = sorted((p for p in files if p.endswith("/Main.java")), key=lambda p: (p.count("/"), p))
+    if nested:
+        return nested[0].removesuffix(".java").replace("/", ".")
+    for p, c in files.items():
+        if p.endswith(".java") and re.search(r"static\s+void\s+main\s*\(", c):
+            return _java_stem(p)
+    return "Main"
+
+
 # ───────────────────────── stdio ─────────────────────────
 
 def _build_program(sb: Sandbox, language: str, files: dict[str, str], limits: Limits) -> tuple[tc.CompileResult, list[str]]:
@@ -203,13 +222,7 @@ def _build_program(sb: Sandbox, language: str, files: dict[str, str], limits: Li
         sb.put_files(_java_sources(files, "src"))
         sources = [f"src/{p}" for p in files if p.endswith(".java")]
         comp = tc.java_compile(sb, sources, "out/main", limits)
-        main_class = "Main"
-        if "Main.java" not in files:
-            for p, c in files.items():
-                if p.endswith(".java") and re.search(r"static\s+void\s+main\s*\(", c):
-                    main_class = _java_stem(p)
-                    break
-        argv = ["java", *tc.java_runtime_flags(limits), "-cp", "out/main", main_class]
+        argv = ["java", *tc.java_runtime_flags(limits), "-cp", "out/main", java_main_class(files)]
         return comp, argv
     sb.put_files({"Cargo.toml": tc.CARGO_TOML, **files})
     if "src/main.rs" not in files:
