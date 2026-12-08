@@ -1,0 +1,13 @@
+id: R03-L02-X02
+title: "튜플 패턴으로 두 값을 동시에 분기한다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |2
+     1: 해당 없음
+     3: 3의 배수
+     5: 5의 배수
+    10: 5의 배수
+    15: 3과 5의 배수
+    advice = 2

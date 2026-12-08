@@ -1,0 +1,36 @@
+id: R03-E06
+title: 에라토스테네스의 체로 구간 소수 세기
+language: rust
+unit: R03
+type: algorithm
+tags: [step_by, 에라토스테네스의 체, 누적 합, 범위 반복, 표준 입출력]
+level: 2
+estimated_minutes: 35
+objectives:
+  - step_by와 범위 반복으로 체를 한 번 구성하고 제곱근까지만 지우는 경계와 i * i부터 지우는 이유를 설명한다
+  - 누적 합 배열로 구간 질의 하나를 O(1)에 답하고 구간의 왼쪽 끝이 0일 때를 처리한다
+  - 질의마다 시도 나눗셈을 하는 풀이와 체 풀이의 시간 차이를 설명한다
+prerequisites: [R01-L04, R02-L02, R03-L01]
+related_lessons: [R03-L01]
+grading:
+  mode: stdio
+  compare: lines
+environment:
+  runtime: rust1.96
+  limits:
+    run_timeout_s: 4
+files:
+  editable: [src/main.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "1을 소수가 아니라고 표시하지 않아 1이 소수로 세어진다"}
+  - {id: M2, path: mutants/M2, description: "구간 합을 prefix[b] - prefix[a]로 계산해 왼쪽 끝 a가 소수일 때 하나 적게 센다"}
+  - {id: M3, path: mutants/M3, description: "안쪽 반복을 i * i + i부터 시작해 소수의 제곱(4, 9, 25, ...)을 지우지 않는다"}
+  - {id: M4, path: mutants/M4, description: "바깥 반복을 i * i <= N_MAX / 100에서 끊어(i <= 100) 가장 작은 소수 인수가 100보다 큰 합성수가 소수로 남는다"}
+  - {id: M5, path: mutants/M5, description: "체와 누적 합 없이 질의마다 구간을 훑으며 시도 나눗셈을 해 대규모 입력에서 제한 시간을 넘긴다"}
+version: 1.0.0
+status: published

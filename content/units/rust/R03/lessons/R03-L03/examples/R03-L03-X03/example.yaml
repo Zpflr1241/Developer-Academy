@@ -1,0 +1,11 @@
+id: R03-L03-X03
+title: if let과 let else로 보는 일치하지 않을 수 있는 패턴
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    첫 값이 0이다. y=7
+    일치하지 않는다: (2, 7)
+    9
+    -1

@@ -1,0 +1,168 @@
+id: R03-PRE
+kind: unit_pre
+title: R03 사전 진단
+description: if 표현식과 반복문, match의 패턴과 가드, 구조 분해와 @ 바인딩, 철저성 검사와 never 타입에 대해 단원을 시작하기 전에 이미 알고 있는 내용을 확인한다.
+track: rust
+unit: R03
+questions:
+  - id: R03-PRE-Q01
+    unit: R03
+    concept: else 없는 if 표현식
+    level: 1
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let n = 7;
+          let v = if n > 0 { 5 };
+          println!("{}", v);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 n이 양수이므로 if가 5를 내서 5가 출력된다"}
+      - {id: B, text: "컴파일되지만 n이 0 이하이면 v는 정수 0으로 정해진다"}
+      - {id: C, text: "E0317: else가 없어 거짓일 때 값이 ()라서 타입이 다르다"}
+      - {id: D, text: "경고만 나오고 n이 0 이하인 경우 실행하는 중에 곧바로 panic이 난다"}
+    answer: [C]
+    explanation: if는 값을 내는 표현식이고 else가 없으면 조건이 거짓일 때의 값은 ()다. 참 갈래가 정수 5를 내므로 두 경우의 타입이 맞지 않아 E0317이 난다. n이 실제로 양수라는 사실은 컴파일 시점의 타입 검사와 무관하다. 조건이 거짓일 때 0이 되거나 panic이 나는 일은 없고, 컴파일 자체가 막힌다.
+  - id: R03-PRE-Q02
+    unit: R03
+    concept: rev와 step_by가 붙은 범위 반복
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오. 숫자만 공백 한 칸으로 구분해 쓰시오.
+
+      ```rust
+      fn main() {
+          for i in (2..12).rev().step_by(5) {
+              print!("{} ", i);
+          }
+          println!();
+      }
+      ```
+    answer: ["11 6"]
+    explanation: 2..12는 2부터 11까지이고 rev()가 11, 10, ..., 2의 순서로 뒤집는다. step_by(5)는 앞에서부터 5칸씩 건너뛰어 11, 6을 내고 다음 값 1은 범위(2 이상) 밖이라 나오지 않는다. 따라서 출력은 11 6이다.
+  - id: R03-PRE-Q03
+    unit: R03
+    concept: 레이블 break 값
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오.
+
+      ```rust
+      fn main() {
+          let mut n = 0;
+          let r = 'a: loop {
+              for i in 1..5 {
+                  n += i;
+                  if n > 6 {
+                      break 'a n * 10;
+                  }
+              }
+              break 0;
+          };
+          println!("{}", r);
+      }
+      ```
+    answer: ["100"]
+    explanation: for 안에서 n은 1, 3, 6, 10으로 늘어난다. n이 10이 되어 6을 넘는 순간 break 'a n * 10이 바깥 loop 전체를 끝내며 100이 r이 된다. 안쪽 for를 먼저 끝내고 loop 끝의 break 0에 도달하는 일은 없다.
+  - id: R03-PRE-Q04
+    unit: R03
+    concept: 가드가 있는 갈래의 선택 순서
+    level: 2
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오.
+
+      ```rust
+      fn main() {
+          let t = (7, -2);
+          let r = match t {
+              (0, _) | (_, 0) => 1,
+              (x, y) if x + y > 6 => 2,
+              (x, y) if x > y => 3,
+              _ => 4,
+          };
+          println!("{}", r);
+      }
+      ```
+    answer: ["3"]
+    explanation: 위에서부터 검사한다. (7, -2)는 어느 쪽도 0이 아니라 첫 갈래에 맞지 않는다. 둘째 갈래는 패턴이 맞지만 가드 7 + -2 = 5가 6보다 크지 않아 건너뛴다. 셋째 갈래는 가드 7 > -2가 참이어서 선택되고 3이 출력된다.
+  - id: R03-PRE-Q05
+    unit: R03
+    concept: 튜플 구조 분해와 @ 바인딩
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램의 출력은?
+
+      ```rust
+      fn main() {
+          let p = (3, 12);
+          match p {
+              (a @ 1..=5, b @ 10..=20) => println!("{}", a * b),
+              (a, _) => println!("{}", a),
+          }
+      }
+      ```
+    options:
+      - {id: A, text: "15"}
+      - {id: B, text: "3"}
+      - {id: C, text: "컴파일 오류: 범위 패턴과 이름 바인딩은 함께 쓸 수 없다"}
+      - {id: D, text: "36"}
+    answer: [D]
+    explanation: a @ 1..=5는 값이 1 이상 5 이하인지 검사하면서 그 값을 a에 묶는다. 3은 범위 안이고 12도 10..=20 안이므로 첫 갈래가 선택되어 3 * 12 = 36이 출력된다. 15는 합 3 + 12이고 둘째 갈래의 3은 첫 갈래가 맞지 않을 때의 결과다. 범위 패턴과 @는 함께 쓸 수 있다.
+  - id: R03-PRE-Q06
+    unit: R03
+    concept: 정수 범위의 철저성 검사
+    level: 2
+    type: single
+    prompt: |
+      다음 프로그램을 컴파일하면 어떻게 되는가?
+
+      ```rust
+      fn main() {
+          let v: u8 = 255;
+          let r = match v {
+              0..=99 => 'a',
+              100..=254 => 'b',
+          };
+          println!("{}", r);
+      }
+      ```
+    options:
+      - {id: A, text: "컴파일되고 255는 마지막 갈래에 맞아 b가 출력된다"}
+      - {id: B, text: "E0004: u8의 255가 어느 갈래에도 맞지 않는다"}
+      - {id: C, text: "컴파일되지만 255를 만나면 실행할 때 panic이 난다"}
+      - {id: D, text: "경고만 나오고 255에서는 아무것도 출력하지 않는다"}
+    answer: [B]
+    explanation: match는 타입의 모든 값을 덮어야 하고 컴파일러가 범위를 계산해 검사한다. u8은 0부터 255까지이고 두 범위는 0..=254만 덮으므로 255가 빠져 E0004다. v가 실제로 255라는 것과 무관하게 컴파일 시점에 막히며 실행 중 panic이나 경고로 넘어가지 않는다.
+  - id: R03-PRE-Q07
+    unit: R03
+    concept: match 갈래 안의 break와 never 타입
+    level: 3
+    type: text
+    prompt: |
+      다음 프로그램의 출력을 쓰시오.
+
+      ```rust
+      fn main() {
+          let mut total = 0;
+          for c in ['1', '2', 'x', '3'] {
+              let d = match c {
+                  '0'..='9' => c as u32 - '0' as u32,
+                  _ => break,
+              };
+              total += d;
+          }
+          println!("{}", total);
+      }
+      ```
+    answer: ["3"]
+    explanation: 문자 '1'과 '2'는 숫자라서 d가 1, 2가 되어 total은 3이 된다. 'x'는 첫 갈래에 맞지 않아 _ 갈래의 break가 실행되어 for 전체를 끝낸다. break의 타입은 !라서 다른 갈래의 u32와 함께 있어도 타입이 맞고, 그 뒤의 '3'은 처리되지 않는다. 출력은 3이다.
+version: 1.0.0
+status: published

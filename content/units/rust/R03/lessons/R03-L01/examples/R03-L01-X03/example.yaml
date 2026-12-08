@@ -1,0 +1,11 @@
+id: R03-L01-X03
+title: "loop의 break 값과 루프 레이블로 탐색을 끝낸다"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    100을 처음 넘는 3의 거듭제곱: 243
+    4의 위치: (1, 1)
+    8 이상을 가진 행: 2개
+    6의 위치와 확인한 칸 수: (1, 2, 6)

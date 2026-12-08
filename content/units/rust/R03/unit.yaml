@@ -1,0 +1,28 @@
+id: R03
+track: rust
+title: 제어문과 패턴 매칭
+summary: 표현식으로 동작하는 if와 loop·while·for, 그리고 리터럴·범위·튜플 패턴을 쓰는 기본 match를 익힌다. 컴파일러의 철저성 검사가 빠진 경우를 잡아 주는 원리를 이해하고 Java switch와의 차이를 비교한다. 사용자 정의 열거형 패턴은 R06에서 정식으로 다룬다.
+objectives:
+- if와 loop를 값을 내는 표현식으로 사용하고 break 값과 루프 레이블을 활용한다
+- 범위 a..b와 a..=b, rev, step_by를 이용한 for 반복의 반복 횟수와 경계를 예측한다
+- 리터럴, 범위, 다중 패턴, 가드, 튜플 패턴으로 분기를 구현한다
+- E0004 철저성 오류와 분기 타입 불일치 오류의 원인을 설명하고 수정한다
+- 반복과 분기를 조합해 수 계산과 격자 순회 문제를 해결한다
+lessons:
+- R03-L01
+- R03-L02
+- R03-L03
+- R03-L04
+exercises:
+- R03-E01
+- R03-E02
+- R03-E03
+- R03-E04
+- R03-E05
+- R03-E06
+- R03-E07
+assessments:
+  pre: R03-PRE
+  post: R03-POST
+version: 1.0.0
+status: published

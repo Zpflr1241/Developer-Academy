@@ -1,0 +1,10 @@
+id: R03-L04-X01
+title: for는 카운터가 도는 while과 같은 결과를 낸다
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    for=30, while=30
+    3..7 -> 4회, 3..=7 -> 5회
+    5..5 -> 0회

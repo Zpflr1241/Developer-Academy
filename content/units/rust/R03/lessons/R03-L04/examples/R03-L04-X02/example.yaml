@@ -1,0 +1,11 @@
+id: R03-L04-X02
+title: 끝나지 않는 식의 타입 !이 어떤 자리에도 놓이는 모습
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    70
+    99
+    first_big=243
+    total=19

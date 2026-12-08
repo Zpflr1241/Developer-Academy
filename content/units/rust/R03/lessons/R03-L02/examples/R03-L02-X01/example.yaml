@@ -1,0 +1,16 @@
+id: R03-L02-X01
+title: "범위 패턴만으로 u8 전체를 덮는 match"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    100점 -> A
+     95점 -> A
+     90점 -> A
+     89점 -> B
+     70점 -> C
+     59점 -> F
+      0점 -> F
+    101점 -> ?
+    day=6 kind=1

@@ -1,0 +1,36 @@
+id: R03-E07
+title: 방향 튜플로 나선형 격자 채우기
+language: rust
+unit: R03
+type: algorithm
+tags: [튜플 패턴, 격자 순회, 경계 검사, 2차원 배열, 표준 입출력]
+level: 3
+estimated_minutes: 45
+objectives:
+  - 방향을 (dr, dc) 튜플로 표현하고 방향 전환을 튜플 match로 구현한다
+  - 격자 밖과 이미 채운 칸을 먼저 검사해 인덱스 오류 없이 방향을 바꾼다
+  - 부호 있는 좌표와 usize 인덱스를 as로 오가며 2차원 배열에 값을 채운다
+  - 표준 입력 읽기부터 서식 출력까지 입출력을 직접 작성한다
+prerequisites: [R01-L04, R02-L02, R02-L03, R03-L01, R03-L03]
+related_lessons: [R03-L03, R03-L01]
+grading:
+  mode: stdio
+  compare: lines
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/main.rs]
+starter:
+  state: none
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "처음 방향을 아래로 두고 아래, 오른쪽, 위, 왼쪽 순으로 전환해 반시계 방향(전치된 나선)으로 채운다"}
+  - {id: M2, path: mutants/M2, description: "반복을 1..n * m으로 써서 마지막 칸(가장 큰 수)이 채워지지 않는다"}
+  - {id: M3, path: mutants/M3, description: "방문 여부를 검사하지 않고 경계만 검사해 바깥 한 바퀴를 돈 뒤 이미 채운 칸을 덮어쓴다"}
+  - {id: M4, path: mutants/M4, description: "행 경계를 nr > n으로 검사해(>=가 아니라) 마지막 행 아래로 한 칸 더 내려간다"}
+  - {id: M5, path: mutants/M5, description: "격자를 u8 배열로 선언하고 as u8로 값을 넣어 255를 넘는 값이 잘려 나가(256은 0이 된다) 큰 격자의 뒤쪽 칸이 틀린다"}
+  - {id: M6, path: mutants/M6, description: "왼쪽에서 위로 가야 할 때 위가 아니라 오른쪽으로 전환해 안쪽 겹으로 들어가지 못하고 덮어쓴다"}
+version: 1.0.0
+status: published

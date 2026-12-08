@@ -1,0 +1,55 @@
+id: R03-E03
+title: loop의 break 값과 레이블로 탐색 결과 반환하기
+language: rust
+unit: R03
+type: implementation
+tags: [loop, break 값, 루프 레이블, 중첩 반복, 2차원 배열, 탐색]
+level: 1
+estimated_minutes: 25
+objectives:
+  - loop 표현식의 break 값으로 조건을 처음 만족하는 값을 돌려주는 함수를 작성한다
+  - 레이블 붙은 중첩 반복에서 break '레이블로 바깥 반복까지 한 번에 빠져나와 첫 일치 좌표를 돌려준다
+  - 행 우선 순서와 열 우선 순서, 처음과 마지막 일치의 차이를 구분해 탐색 순서를 명세대로 구현한다
+prerequisites: [R03-L01]
+related_lessons: [R03-L01]
+grading:
+  mode: unit_test
+  static_checks:
+    - id: first-uses-loop-break-value
+      type: require_regex
+      pattern: '(?s)\bfn\s+first_multiple_ending\b(?:(?!\bfn\b).)*?\bloop\b(?:(?!\bfn\b).)*?\bbreak(?:\s+''[A-Za-z_][A-Za-z0-9_]*)?\s*[A-Za-z0-9_(]'
+      description: "first_multiple_ending은 loop와 break 값을 사용한다"
+    - id: grid-uses-labeled-break
+      type: require_regex
+      pattern: '(?s)\bfn\s+find_first_over\b(?:(?!\bfn\b).)*?''[A-Za-z_][A-Za-z0-9_]*\s*:(?:(?!\bfn\b).)*?\bbreak\s+''[A-Za-z_][A-Za-z0-9_]*'
+      description: "find_first_over는 반복에 레이블을 붙이고 break '레이블로 빠져나온다"
+    - id: no-early-return
+      type: forbid_regex
+      pattern: '\breturn\b'
+      description: "return을 쓰지 않는다"
+    - id: no-helper-functions
+      type: max_count
+      pattern: '\bfn\b'
+      max: 2
+      description: "보조 함수를 만들지 않고 두 함수만 둔다"
+  rubric:
+    - {id: break-value-is-result, description: "first_multiple_ending의 결과가 조건을 처음 만족한 순간의 loop의 break 값에서 나온다(형식만 갖춘 loop를 따로 두지 않았다)"}
+    - {id: label-ends-search, description: "find_first_over가 첫 일치 칸에서 break '레이블로 바깥 반복까지 끝내며 그 뒤의 칸은 보지 않는다"}
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "first_multiple_ending이 start 자신을 검사하지 않고 start + 1부터 찾는다"}
+  - {id: M2, path: mutants/M2, description: "first_multiple_ending이 첫 번째가 아니라 두 번째로 조건을 만족하는 수를 돌려준다"}
+  - {id: M3, path: mutants/M3, description: "find_first_over가 열 우선 순서로 칸을 훑는다"}
+  - {id: M4, path: mutants/M4, description: "find_first_over가 안쪽 반복만 빠져나와 마지막으로 일치한 행의 첫 칸을 돌려준다"}
+  - {id: M5, path: mutants/M5, description: "find_first_over가 마지막 열(열 3)을 검사하지 않는다"}
+  - {id: M6, path: mutants/M6, description: "find_first_over가 limit보다 큰 값이 아니라 limit 이상인 값을 찾는다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,19 @@
+id: R03-L04-X03
+title: 철저한 match는 값 공간을 빈틈없이 덮는다
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    255 -> A
+    90 -> A
+    89 -> B
+    70 -> B
+    69 -> C
+    40 -> C
+    39 -> D
+    0 -> D
+    (true, true) -> 3
+    (true, false) -> 2
+    (false, true) -> 1
+    (false, false) -> 0

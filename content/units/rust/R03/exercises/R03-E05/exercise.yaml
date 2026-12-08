@@ -1,0 +1,35 @@
+id: R03-E05
+title: 튜플 패턴으로 상태 전이 표 구현하기
+language: rust
+unit: R03
+type: implementation
+tags: [튜플 패턴, 상태 기계, 상수 패턴, 철저성]
+level: 2
+estimated_minutes: 35
+objectives:
+  - 문자 하나를 종류 코드로 분류하는 함수를 범위 패턴과 다중 패턴으로 구현한다
+  - "(현재 상태, 문자 종류) 튜플을 match해 다음 상태를 돌려주는 전이 함수를 구현한다"
+  - 부호 있는 정수와 소수 표기의 문법을 상태와 수락 상태로 옮긴다
+prerequisites: [R02-L02, R03-L02, R03-L03]
+related_lessons: [R03-L02, R03-L03]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "점 뒤에 숫자가 없는 상태(POINT)도 수락 상태로 취급해 5. 를 수락한다"}
+  - {id: M2, path: mutants/M2, description: "정수부 숫자 뒤에서도 부호를 허용해 1-2 를 수락한다"}
+  - {id: M3, path: mutants/M3, description: "소수부에서 점을 한 번 더 허용해 1.2.3 같은 표기를 수락한다"}
+  - {id: M4, path: mutants/M4, description: "ERROR 상태에서 숫자를 읽으면 INTEGER로 빠져나와 오류가 난 뒤에도 수락한다"}
+  - {id: M5, path: mutants/M5, description: "classify가 숫자 범위를 '0'..='8'로 써서 '9'를 숫자로 보지 않는다"}
+  - {id: M6, path: mutants/M6, description: "START에서 점을 허용해 .5 처럼 정수부 숫자가 없는 표기를 수락한다"}
+  - {id: M7, path: mutants/M7, description: "부호 바로 뒤의 부호를 허용해 +-5 를 수락한다"}
+version: 1.0.0
+status: published

@@ -1,0 +1,33 @@
+id: R03-E04
+title: 철저하지 않은 match와 분기 타입 불일치 수정
+language: rust
+unit: R03
+type: debugging
+tags: [match, if, 컴파일러 진단, 명세 대조, 와일드카드]
+level: 1
+estimated_minutes: 20
+objectives:
+  - 컴파일러 진단이 가리키는 줄과 설명을 읽고 원인을 찾아 고친다
+  - 명세표의 모든 경우가 갈래로 나타나는지 대조해 빠진 경우를 명세대로 채운다
+  - 진단이 사라진 것과 명세를 만족하는 것이 다르다는 점을 테스트로 확인한다
+prerequisites: [R03-L01, R03-L02, R03-L04]
+related_lessons: [R03-L02, R03-L04]
+grading:
+  mode: unit_test
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: compile_error
+  expected_errors: [E0004, E0308]
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "weight_class가 빠진 두 구간을 _ => 로 한꺼번에 덮어 한 구간에서 틀린 값을 돌려준다"}
+  - {id: M2, path: mutants/M2, description: "lane_signal이 빠진 두 조합을 _ => 0 으로 덮어 차량과 보행자가 모두 있을 때 0을 돌려준다"}
+  - {id: M3, path: mutants/M3, description: "average_score가 타입을 맞추려고 정수 나눗셈 결과를 as f64로 바꿔 소수 부분을 잃는다"}
+  - {id: M4, path: mutants/M4, description: "weight_class가 빠진 구간의 코드를 인접 구간 코드로 잘못 채운다 (0~9를 2로, 200 이상을 3으로)"}
+version: 1.0.0
+status: published

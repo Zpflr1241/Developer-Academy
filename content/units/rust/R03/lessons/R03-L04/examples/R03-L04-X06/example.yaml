@@ -1,0 +1,7 @@
+id: R03-L04-X06
+title: 배열 인덱스 경계 검사는 실행 시점에 일어난다
+language: rust
+kind: runtime_error
+files: [main.rs]
+expected:
+  error_contains: ["index out of bounds", "panicked at"]

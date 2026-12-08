@@ -1,0 +1,13 @@
+id: R03-L01-X02
+title: "rev, step_by, 배열 인덱스 반복과 continue"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    rev: 4 3 2 1 0
+    step_by(3): 0 3 6 9
+    (1..=10).rev().step_by(4): 10 6 2
+    합계: 66
+    최댓값: 23
+    1부터 10까지 홀수의 합: 25

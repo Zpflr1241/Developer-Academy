@@ -1,0 +1,13 @@
+id: R03-L03-X01
+title: 구조 분해는 let, 매개변수, for에서 같은 패턴 문법을 쓴다
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    a=3, b=4, len2=25
+    dx=3, dy=4
+    p=10, q=20, r=30
+    first=1, last=5
+    only_y=200
+    total=10

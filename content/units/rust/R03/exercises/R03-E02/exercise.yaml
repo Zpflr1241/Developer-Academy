@@ -1,0 +1,66 @@
+id: R03-E02
+title: 범위 패턴과 가드로 입력 분류하기
+language: rust
+unit: R03
+type: implementation
+tags: [match, 범위 패턴, 다중 패턴, 가드, 철저성 검사, char, u8]
+level: 1
+estimated_minutes: 20
+objectives:
+  - char와 정수를 범위 패턴과 다중 패턴으로 분류하는 match를 작성하고 범위의 양 끝 값을 정확히 쓴다
+  - u8의 모든 값을 범위 패턴만으로 빈틈없이 나눠 와일드카드 없이 철저성 검사를 통과시킨다
+  - 가드가 있는 갈래는 적힌 순서대로 검사된다는 점을 이용해 조건이 겹치는 규칙의 갈래 순서를 정한다
+prerequisites: [R03-L01, R03-L02]
+related_lessons: [R03-L02]
+grading:
+  mode: unit_test
+  static_checks:
+    - id: char-kind-uses-match
+      type: require_regex
+      pattern: '(?s)\bfn\s+char_kind\b(?:(?!\bfn\b).)*?\bmatch\b'
+      description: "char_kind는 match를 사용한다"
+    - id: age-band-uses-match
+      type: require_regex
+      pattern: '(?s)\bfn\s+age_band\b(?:(?!\bfn\b).)*?\bmatch\b'
+      description: "age_band는 match를 사용한다"
+    - id: age-band-arm-per-band
+      type: require_regex
+      pattern: '(?s)\bfn\s+age_band\b(?:(?:(?!\bfn\b).)*?=>){5}'
+      description: "age_band는 구간마다 갈래를 따로 두어 갈래(=>)가 5개 이상이다"
+    - id: age-band-no-wildcard
+      type: forbid_regex
+      pattern: '(?s)\bfn\s+age_band\b(?:(?!\bfn\b).)*?(?<![A-Za-z0-9_])_(?![A-Za-z0-9_])'
+      description: "age_band에는 와일드카드 _ 를 쓰지 않는다"
+    - id: age-band-no-catch-all
+      type: forbid_regex
+      pattern: '(?s)\bfn\s+age_band\b(?:(?!\bfn\b).)*?[{,}(]\s*(?:(?:ref|mut)\s+)*[A-Za-z_][A-Za-z0-9_]*\s*\)?\s*=>'
+      description: "age_band에는 패턴 자리에 이름 하나만 쓴 포괄 갈래를 쓰지 않는다"
+    - id: age-band-no-if
+      type: forbid_regex
+      pattern: '(?s)\bfn\s+age_band\b(?:(?!\bfn\b).)*?\bif\b'
+      description: "age_band에는 if를 쓰지 않는다(가드와 if 식 모두)"
+    - id: no-helper-functions
+      type: max_count
+      pattern: '\bfn\b'
+      max: 3
+      description: "보조 함수를 만들지 않고 세 함수만 둔다"
+    - id: leap-year-uses-match-guard
+      type: require_regex
+      pattern: '(?s)\bfn\s+is_leap_year\b(?:(?!\bfn\b).)*?\bmatch\b(?:(?!\bfn\b).)*?\bif\b[^{};]*?=>'
+      description: "is_leap_year는 match의 갈래에 가드(패턴 if 조건 =>)를 쓴다"
+environment:
+  runtime: rust1.96
+files:
+  editable: [src/lib.rs]
+starter:
+  state: incomplete
+tests:
+  public: tests/public
+  hidden: tests/hidden
+mutants:
+  - {id: M1, path: mutants/M1, description: "age_band의 13~18세 구간이 19세까지 이어지고 다음 구간이 20세부터 시작한다(경계 한 칸 이동)"}
+  - {id: M2, path: mutants/M2, description: "char_kind의 대문자 범위를 'A'..='z'로 써서 [ ` 같은 기호가 대문자로 분류된다"}
+  - {id: M3, path: mutants/M3, description: "is_leap_year가 4의 배수 가드를 맨 앞에 두어 100의 배수 규칙이 가려진다"}
+  - {id: M4, path: mutants/M4, description: "char_kind가 공백 집합에서 줄바꿈을 빼먹는다"}
+version: 1.0.0
+status: published

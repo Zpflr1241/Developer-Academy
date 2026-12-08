@@ -1,0 +1,13 @@
+id: R03-L02-X03
+title: "정수 전체 범위 패턴, 매치 가드, 다중 패턴과 char 범위"
+language: rust
+kind: runnable
+files: [main.rs]
+expected:
+  stdout: |
+    n=  -7 sign=-1 class=17
+    n=   0 sign= 0 class=0
+    n=   5 sign= 1 class=0
+    n= 200 sign= 1 class=1
+    n= 201 sign= 1 class=0
+    k -> 자음

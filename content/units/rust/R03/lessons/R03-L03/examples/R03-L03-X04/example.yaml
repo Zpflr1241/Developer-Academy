@@ -1,0 +1,7 @@
+id: R03-L03-X04
+title: let에 반박 가능한 패턴을 쓰면 컴파일되지 않는다
+language: rust
+kind: compile_error
+files: [main.rs]
+expected:
+  error_contains: ["E0005", "refutable pattern in local binding"]

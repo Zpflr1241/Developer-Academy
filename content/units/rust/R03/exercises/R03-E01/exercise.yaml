@@ -1,0 +1,26 @@
+id: R03-E01
+title: match 분기 선택과 반복 횟수 예측
+language: rust
+unit: R03
+type: concept
+tags: [match, 매치 가드, 범위 반복, step_by, 실행 결과 예측]
+level: 1
+estimated_minutes: 15
+objectives:
+  - 범위 패턴, 다중 패턴, 가드가 섞인 match에서 값이 어느 갈래로 가는지 위에서 아래로 추적한다
+  - 가드가 있는 갈래와 범위 갈래가 모두 맞을 때 먼저 적힌 갈래가 선택되는 이유를 설명한다
+  - a..b, a..=b, 빈 범위, rev, step_by가 만드는 반복 횟수와 값을 계산해 출력을 예측한다
+prerequisites: [R03-L01, R03-L02]
+related_lessons: [R03-L01, R03-L02]
+grading:
+  mode: quiz
+  pass_score: 80
+environment:
+  runtime: none
+files:
+  editable: []
+starter:
+  state: none
+tests: {}
+version: 1.0.0
+status: published
