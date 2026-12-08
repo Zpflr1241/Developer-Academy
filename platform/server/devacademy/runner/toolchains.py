@@ -222,7 +222,8 @@ def cargo(sb: Sandbox, args: list[str], limits: Limits, target_dir: str | None =
     return res
 
 
-_TEST_LINE = re.compile(r"^test (\S+) \.\.\. (ok|FAILED|ignored)\s*$", re.MULTILINE)
+# libtest 결과 줄. `#[should_panic]` 테스트는 이름 뒤에 " - should panic"이 붙고, 사유가 있는 무시는 "ignored, 사유"로 나온다.
+_TEST_LINE = re.compile(r"^test (\S+)(?: - should panic)? \.\.\. (ok|FAILED|ignored)(?:,[^\n]*)?\s*$", re.MULTILINE)
 _FAIL_BLOCK = re.compile(r"^---- (\S+) stdout ----\n(.*?)(?=^---- \S+ stdout ----\n|^failures:\n|\Z)", re.MULTILINE | re.DOTALL)
 _DOC_TEST = re.compile(r"((?:^[ \t]*///[^\n]*\n)+)(?:^[ \t]*#\[[^\n]*\]\s*\n)*^[ \t]*(?:pub\s+)?fn\s+(\w+)", re.MULTILINE)
 

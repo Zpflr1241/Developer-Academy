@@ -215,6 +215,16 @@ def test_stdio_reports_expected_and_actual_for_wrong_answer():
     assert first["status"] == "failed" and first["expected"].strip() == "합계: 6" and first["actual"].strip() == "합계: 3"
 
 
+def test_libtest_result_lines_include_should_panic_and_ignored_with_reason():
+    out = ("running 4 tests\n"
+           "test adds ... ok\n"
+           "test rejects_zero - should panic ... ok\n"
+           "test wrong_panic - should panic ... FAILED\n"
+           "test slow_case ... ignored, takes too long\n")
+    found = dict(toolchains._TEST_LINE.findall(out))
+    assert found == {"adds": "ok", "rejects_zero": "ok", "wrong_panic": "FAILED", "slow_case": "ignored"}
+
+
 PKG_MAIN = ('package app;\n\nimport util.Greeter;\n\npublic class Main {\n    public static void main(String[] args) {\n'
             '        System.out.println(Greeter.greet("Java"));\n    }\n}\n')
 PKG_GREETER = ('package util;\n\npublic class Greeter {\n    public static String greet(String name) {\n'
